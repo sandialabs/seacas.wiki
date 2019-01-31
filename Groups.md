@@ -1,3 +1,4 @@
+```
 dimensions:
 	num_group = 3 ;
 	num_group_members = 11 ; # num_group + num_elem_blk
@@ -57,3 +58,4 @@ variables:
 #    + can access all groups and all group names with single calls
      	int group(num_group, num_group_members) ;  # `num_group_members = num_group + num_elem_blk`
         char group_names(num_group, len_name) ;
+```
