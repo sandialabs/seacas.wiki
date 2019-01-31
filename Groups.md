@@ -1,3 +1,7 @@
+# API
+`int num_groups = ex_inquire_int(exoid, EX_NUM_GROUP);`
+
+# CDF Representation options
 ```
 dimensions:
 	num_group = 3 ;
