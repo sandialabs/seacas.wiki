@@ -1,7 +1,67 @@
-# API
-`int num_groups = ex_inquire_int(exoid, EX_NUM_GROUP);`
+## Motivation
+The primary entity in an exodus model is the element block which describes  a collection of one or more elements of homogenous topology (i.e., all hexes or all tets or all quads). The model also contains nodes, and various node, edge, face, element sets and blocks; however, the element block is the primary grouping mechanism.  
 
-# CDF Representation options
+As model complexity increases, a mesh (or exodus model) can contain hundreds to thousands of element blocks.  As geometric model complexity increases, it may be necessary to split geometric volumes include multiple "meshable volumes" each of which becomes an individual element block.  It can become very difficult for an analyst to remember the mapping from element block back to geometric volume.
+
+Another issue is that any model or assembly hierarchy in the original solid model or geometry is lost in the exodus file where there is simply a bunch of element blocks. 
+
+The `group` concept described herein is an attempt to solve both of these issues in the exodus model.  A group will be a homogenous collection of one or more element blocks OR one or more groups.  Note that a mixed collection of element blocks AND groups is not allowed. [may be relaxed depending on representation chosen in file].  A group cannot contain itself, either directly or indirectly. 
+
+A group will have:
+* Member list. Either:
+  * list of element blocks belonging to group
+  * list of groups belonging to group.
+* unique id (required)
+* unique name (required)
+* one or more named floating point attributes (optional)
+  * [todo] is attribute a single value per group, or a value for each entity in the group?
+* transient data, one or more real variables which are output on each timestep. (optional)
+  * The variables can be unique to a specific group
+  * Not all variables must be on all groups.
+
+Note that although the `group` feature can represent a directed acyclic graph of groups / element blocks, the exodus file might not know how to manipulate this graph or do any queries based on the graph. Exodus might not know about parent-child relations or roots or leaves of the tree/graph.  The structure of this graph; however, will be able to be constructed based on the data stored in the file.
+
+## Undecided
+* Can a group or element block be in more than one group.  Is this a tree or a graph?
+* Is there a benefit to supporting non-homogenous groups -- containing BOTH groups and element blocks.
+* Do we need to include other entity types (node sets, side sets, ...) in the groups [I would prefer just element blocks]
+
+## API
+
+### Determine number of groups on an exodus file:
+`int num_groups = ex_inquire_int(exoid, EX_INQ_GROUP);`
+
+### Define number of groups which will be defined in an exodus file:
+The `ex_init_params` struct will be extended with an additional field `int64_t num_groups;`
+The call to the `ex_put_init_ext()` function with that struct will then define the number of groups.
+
+### Get / Put names of all groups or an individual group:
+May only be called after call to `ex_put_init_ext()` for output file.
+* `ex_put_name(exoid, EX_GROUP, group_id, name);`
+* `ex_put_names(exoid, EX_GROUP,  names[]);`
+* `ex_get_name(exoid, EX_GROUP, group_id, name);`
+* `ex_get_names(exoid, EX_GROUP,  names[]);`
+
+### Define a group
+
+### Output a group
+
+### Query a group
+
+### Read group membership
+
+### Define/Query group attributes and attribute names
+### Read/Write group attribute
+
+### Define number of variables on a group
+### Define names of variables on a group
+### Query number of variables on a group
+### Query names of variables on a group
+### Write data for group variable(s) at a time step
+### Read data for group variable(s) at a time step
+
+
+## CDF Representation options
 ```
 dimensions:
 	num_group = 3 ;
