@@ -132,7 +132,16 @@ dimensions:
 	num_assembly_members = 11 ; # num_assembly + num_elem_blk
 
 variables:
+        # Option 1: All assemblies in single variable
+        # more efficient if define one-by-one; wasteful in space
 	int assembly(num_assembly, num_assembly_members) ;
+
+        # Option 2: Each assembly separate variable
+        # efficient if define all at once; efficient in space.
+        int assembly_1(num_entities_1);
+                assembly_1:entity_type = "element_block" ;
+                assembly_1:name = "My Name" ;
+
 	char name_assembly(num_assembly, len_name) ;
 		name_assembly:_FillValue = "" ;
 	# Option 1 -- assembly vars per assembly per variable
