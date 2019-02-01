@@ -5,155 +5,155 @@ As model complexity increases, a mesh (or exodus model) can contain hundreds to 
 
 Another issue is that any model or assembly hierarchy in the original solid model or geometry is lost in the exodus file where there is simply a bunch of element blocks. 
 
-The `group` concept described herein is an attempt to solve both of these issues in the exodus model.  A group will be a homogenous collection of one or more element blocks OR one or more groups.  Note that a mixed collection of element blocks AND groups is not allowed. [may be relaxed depending on representation chosen in file].  A group cannot contain itself, either directly or indirectly. 
+The `assembly` concept described herein is an attempt to solve both of these issues in the exodus model.  An assembly will be a homogenous collection of one or more element blocks OR one or more assemblies.  Note that a mixed collection of element blocks AND assemblies is not allowed. [may be relaxed depending on representation chosen in file].  An assembly cannot contain itself, either directly or indirectly. 
 
-A group will have:
+A assembly will have:
 * Member list. Either:
-  * list of element blocks belonging to group
-  * list of groups belonging to group.
+  * list of element blocks belonging to assembly
+  * list of assemblies belonging to the assembly.
 * unique id (required)
 * unique name (required)
 * one or more named floating point attributes (optional)
-  * attribute is a single value per group, not a value for each entity in the group?
+  * attribute is a single value per assembly, not a value for each entity in the assembly?
 * transient data, one or more real variables which are output on each timestep. (optional)
-  * The variables can be unique to a specific group
-  * Not all variables must be on all groups.
-  * Value is per group, not per entity in the group. Reduction variable
+  * The variables can be unique to a specific assembly
+  * Not all variables must be on all assemblies.
+  * Value is per assembly, not per entity in the assembly. Reduction variable
   * [future] Also add _reduction variables_ to other blocks and sets.
 
-_Note that although the `group` feature will represent a directed acyclic graph of groups / element blocks, the exodus file might not know how to manipulate this graph or do any queries based on the graph. Exodus might not know about parent-child relations or roots or leaves of the tree/graph.  The structure of this graph; however, will be able to be constructed based on the data stored in the file._
+_Note that although the `assembly` feature will represent a directed acyclic graph of assemblies / element blocks, the exodus file might not know how to manipulate this graph or do any queries based on the graph. Exodus might not know about parent-child relations or roots or leaves of the tree/graph.  The structure of this graph; however, will be able to be constructed based on the data stored in the file._
 
-_Note that, conceptually, there is a "global group" which contains all element blocks in the model.  The current "global variables" are in essence the reduction variables for this global group.  Not sure yet if this provides any benefit in the implementation..._
+_Note that, conceptually, there is a "global assembly" which contains all element blocks in the model.  The current "global variables" are in essence the reduction variables for this global assembly.  Not sure yet if this provides any benefit in the implementation..._
 
 ## Undecided
-* Can a group or element block be in more than one group.  Is this a tree or a graph?
-* Is there a benefit to supporting non-homogenous groups -- containing BOTH groups and element blocks.
-* Do we need to include other entity types (node sets, side sets, ...) in the groups [I would prefer just element blocks]
+* Can a assembly or element block be in more than one assembly.  Is this a tree or a graph?
+* Is there a benefit to supporting non-homogenous assemblies -- containing BOTH assemblies and element blocks.
+* Do we need to include other entity types (node sets, side sets, ...) in the assemblies [I would prefer just element blocks]
 
 ## API
 
-### Determine number of groups on an exodus file:
-`int num_groups = ex_inquire_int(exoid, EX_INQ_GROUP);`
+### Determine number of assemblies on an exodus file:
+`int num_assembly = ex_inquire_int(exoid, EX_INQ_ASSEMBLY);`
 
-### Define number of groups which will be defined in an exodus file:
-The `ex_init_params` struct will be extended with an additional field `int64_t num_groups;`
-The call to the `ex_put_init_ext()` function with that struct will then define the number of groups.
+### Define number of assemblies which will be defined in an exodus file:
+The `ex_init_params` struct will be extended with an additional field `int64_t num_assembly;`
+The call to the `ex_put_init_ext()` function with that struct will then define the number of assemblies.
 
-_Note that possible that an older code will not know about added argument and therefore not initialize it so possible that uninitialized value will result in large number of unintended groups.  Maybe add a function which enables use of groups (and future extensions).  If not set, then the group field is ignored..._
+_Note that possible that an older code will not know about added argument and therefore not initialize it so possible that uninitialized value will result in large number of unintended assemblies.  Maybe add a function which enables use of assemblies (and future extensions).  If not set, then the assembly field is ignored..._
 
-### Get / Put names of all groups or an individual group:
+### Get / Put names of all assemblies or an individual assembly:
 May only be called after call to `ex_put_init_ext()` for output file.
-* `ex_put_name(exoid, EX_GROUP, group_id, name);`
-* `ex_put_names(exoid, EX_GROUP,  names[]);`
-* `ex_get_name(exoid, EX_GROUP, group_id, name);`
-* `ex_get_names(exoid, EX_GROUP,  names[]);`
+* `ex_put_name(exoid, EX_ASSEMBLY, assembly_id, name);`
+* `ex_put_names(exoid, EX_ASSEMBLY,  names[]);`
+* `ex_get_name(exoid, EX_ASSEMBLY, assembly_id, name);`
+* `ex_get_names(exoid, EX_ASSEMBLY,  names[]);`
 
-### Define and output group
+### Define and output assembly
 ```c
-typedef struct ex_group
+typedef struct ex_assembly
 {
   int64_t        id;
   char           *name;
-  ex_entity_type type; /* EX_ELEM_BLOCK or EX_GROUP */
+  ex_entity_type type; /* EX_ELEM_BLOCK or EX_ASSEMBLY */
   int64_t        entity_count;
   void_int       *entity_list;
-} ex_group;
+} ex_assembly;
 
-ex_put_group(exoid, ex_group group);
-ex_put_groups(exoid, num_group, ex_group *groups);
+ex_put_assembly(exoid, ex_assembly assembly);
+ex_put_assemblies(exoid, num_assembly, ex_assembly *assemblies);
 ```
 
-Defines and outputs a group with id `id` and name `name` consisting of `entity_count` entities of type `entity_type` (EX_GROUP or EX_ELEM_BLOCK).  The list of `entity_count` entities is given by the ids in `entity_id_list`.
+Defines and outputs a assembly with id `id` and name `name` consisting of `entity_count` entities of type `entity_type` (EX_ASSEMBLY or EX_ELEM_BLOCK).  The list of `entity_count` entities is given by the ids in `entity_id_list`.
 
 ```c
    ex_init_params init;
-   init.num_group = 3;
+   init.num_assembly = 3;
    ex_put_init_ext(exoid, init);
 
    /* conceptual; not real C code */
-   ex_group group[3];
-   group.id = {11, 22, 3};
-   group.name = {"Fred";
-   group.type = {EX_ELEM_BLOCK, EX_ELEM_BLOCK, EX_GROUP};
-   group.entity_count = {2, 2, 2};
-   group[0].entity_list = {10, 20};
-   group[1].entity_list = {30, 40};
-   group[2].entity_list = {11, 22};
-   ex_put_groups(exoid, 3, group);
+   ex_assembly assembly[3];
+   assembly.id = {11, 22, 3};
+   assembly.name = {"Fred";
+   assembly.type = {EX_ELEM_BLOCK, EX_ELEM_BLOCK, EX_ASSEMBLY};
+   assembly.entity_count = {2, 2, 2};
+   assembly[0].entity_list = {10, 20};
+   assembly[1].entity_list = {30, 40};
+   assembly[2].entity_list = {11, 22};
+   ex_put_assemblies(exoid, 3, assembly);
 ```
 
-### Read group
-`ex_get_group(exoid, 
-### Define/Query group attributes and attribute names
-### Read/Write group attribute
+### Read assembly
+`ex_get_assembly(exoid, 
+### Define/Query assembly attributes and attribute names
+### Read/Write assembly attribute
 
-### Define number of variables on a group
-### Define names of variables on a group
-### Query number of variables on a group
-### Query names of variables on a group
-### Write data for group variable(s) at a time step
-### Read data for group variable(s) at a time step
+### Define number of variables on a assembly
+### Define names of variables on a assembly
+### Query number of variables on a assembly
+### Query names of variables on a assembly
+### Write data for assembly variable(s) at a time step
+### Read data for assembly variable(s) at a time step
 
 
 ## CDF Representation options
 ```properties
 dimensions:
-	num_group = 3 ;
-	num_group_members = 11 ; # num_group + num_elem_blk
+	num_assembly = 3 ;
+	num_assembly_members = 11 ; # num_assembly + num_elem_blk
 
 variables:
-	int group(num_group, num_group_members) ;
-	char name_group(num_group, len_name) ;
-		name_group:_FillValue = "" ;
-	# Option 1 -- group vars per group per variable
-	# + Can specify only vars that exist on a group
+	int assembly(num_assembly, num_assembly_members) ;
+	char name_assembly(num_assembly, len_name) ;
+		name_assembly:_FillValue = "" ;
+	# Option 1 -- assembly vars per assembly per variable
+	# + Can specify only vars that exist on a assembly
 	# + best granularity for type, dimension, unit [if ever supported in exodus]
-	# - Verbose O(#group * #var) variables
+	# - Verbose O(#assembly * #var) variables
 	# - small output size -- double / timestep
-	double vals_group_var1g1(time_step) ;
-	double vals_group_var2g1(time_step) ;
-	double vals_group_var3g1(time_step) ;
-	double vals_group_var1g2(time_step) ;
-	double vals_group_var3g2(time_step) ;
-	double vals_group_var1g3(time_step) ;
-	double vals_group_var2g3(time_step) ;
+	double vals_assembly_var1g1(time_step) ;
+	double vals_assembly_var2g1(time_step) ;
+	double vals_assembly_var3g1(time_step) ;
+	double vals_assembly_var1g2(time_step) ;
+	double vals_assembly_var3g2(time_step) ;
+	double vals_assembly_var1g3(time_step) ;
+	double vals_assembly_var2g3(time_step) ;
 
-	# Option 2 -- group vars blob of all vars on all groups -- zero-fill if not valid for particular group
-	# - Data for a variable even if doesn't exist on a specific group
+	# Option 2 -- assembly vars blob of all vars on all assemblies -- zero-fill if not valid for particular assembly
+	# - Data for a variable even if doesn't exist on a specific assembly
 	# + Compact O(1) variable
-	# - All vars on all groups are of same type, dimension, unit [if ever supported in exodus]
-	# + largest output size -- num_var * num_group doubles / timestep
-	double vals_group(time_step, num_group, num_var) ;
+	# - All vars on all assemblies are of same type, dimension, unit [if ever supported in exodus]
+	# + largest output size -- num_var * num_assembly doubles / timestep
+	double vals_assembly(time_step, num_assembly, num_var) ;
 
-	# Option 3 -- group vars -- all vars on a particular group.
-	# + Can specify only vars that exist on a group
+	# Option 3 -- assembly vars -- all vars on a particular assembly.
+	# + Can specify only vars that exist on a assembly
 	# - All vars are of same type, dimension, unit [if ever supported in exodus]
-	# + can have different variables on each group
-	# o Somewhat Compact O(#groups) variables
+	# + can have different variables on each assembly
+	# o Somewhat Compact O(#assemblies) variables
 	# o smallish output size -- num_var / timestep
-	double vals_group1(time_step, num_vars_group1) ;
+	double vals_assembly1(time_step, num_vars_assembly1) ;
 
-	# Option 3 -- group vars -- all vars on a particular group.
-	# + Can specify only vars that exist on a group
-	# + var for all groups are of same type, dimension, unit [if ever supported in exodus]
-	# o Somewhat Compact O(#groups) variables
-	# o smallish output size -- num_group / timestep
-	double vals_group_var1(time_step, num_groups) ;
+	# Option 3 -- assembly vars -- all vars on a particular assembly.
+	# + Can specify only vars that exist on a assembly
+	# + var for all assemblies are of same type, dimension, unit [if ever supported in exodus]
+	# o Somewhat Compact O(#assemblies) variables
+	# o smallish output size -- num_assembly / timestep
+	double vals_assembly_var1(time_step, num_assemblies) ;
 
-# How do we represent a group in the file:
-# Note that groups are homogenous, so members are either all element blocks or all groups
-# 1. Define each group individually.  Either a set of element blocks or a set of groups
+# How do we represent a assembly in the file:
+# Note that assemblies are homogenous, so members are either all element blocks or all assemblies
+# 1. Define each assembly individually.  Either a set of element blocks or a set of assemblies
 
-	int group1(num_elem_blk) ;
-	    group1:name = "Fireset" ;
-	    group1:type = "element" ;
+	int assembly1(num_elem_blk) ;
+	    assembly1:name = "Fireset" ;
+	    assembly1:type = "element" ;
 
-	int group2(num_group) ;
-	    group2:name = "Stronglink" ;
-	    group2:type = "group" ;
+	int assembly2(num_assembly) ;
+	    assembly2:name = "Stronglink" ;
+	    assembly2:type = "assembly" ;
 	    
-# 2. Define all groups at one time.
-#    + can access all groups and all group names with single calls
-     	int group(num_group, num_group_members) ;  # `num_group_members = num_group + num_elem_blk`
-        char group_names(num_group, len_name) ;
+# 2. Define all assemblies at one time.
+#    + can access all assemblies and all assembly names with single calls
+     	int assembly(num_assembly, num_assembly_members) ;  # `num_assembly_members = num_assembly + num_elem_blk`
+        char assembly_names(num_assembly, len_name) ;
 ```
