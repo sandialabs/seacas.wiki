@@ -1,3 +1,8 @@
+## NOTE:
+The logical name of this concept would be `group`, but there is already an experimental `group` use in Exodus which use the NetCDF group implementation.  This grouping is basically a hierarchy of Exodus (NetCDF) files inside an Exodus file.  This `group` has never been officially released and I am probably the only one to use it, so an option would be to rename the existing experimental `group` use in Exodus to be `file_group` or `db_group` and then use `group` for the concept described below.
+
+For now, the exodus grouping concept will be called an `assembly`
+
 ## Motivation
 The primary entity in an exodus model is the element block which describes  a collection of one or more elements of homogenous topology (i.e., all hexes or all tets or all quads). The model also contains nodes, and various node, edge, face, element sets and blocks; however, the element block is the primary grouping mechanism.  
 
@@ -7,7 +12,7 @@ Another issue is that any model or assembly hierarchy in the original solid mode
 
 The `assembly` concept described herein is an attempt to solve both of these issues in the exodus model.  An assembly will be a homogenous collection of one or more element blocks OR one or more assemblies.  Note that a mixed collection of element blocks AND assemblies is not allowed. [may be relaxed depending on representation chosen in file].  An assembly cannot contain itself, either directly or indirectly. 
 
-A assembly will have:
+An assembly will have:
 * Member list. Either:
   * list of element blocks belonging to assembly
   * list of assemblies belonging to the assembly.
@@ -26,7 +31,7 @@ _Note that although the `assembly` feature will represent a directed acyclic gra
 _Note that, conceptually, there is a "global assembly" which contains all element blocks in the model.  The current "global variables" are in essence the reduction variables for this global assembly.  Not sure yet if this provides any benefit in the implementation..._
 
 ## Undecided
-* Can a assembly or element block be in more than one assembly.  Is this a tree or a graph?
+* Can an assembly or element block be in more than one assembly.  Is this a tree or a graph?
 * Is there a benefit to supporting non-homogenous assemblies -- containing BOTH assemblies and element blocks.
 * Do we need to include other entity types (node sets, side sets, ...) in the assemblies [I would prefer just element blocks]
 
@@ -63,7 +68,7 @@ ex_put_assembly(exoid, ex_assembly assembly);
 ex_put_assemblies(exoid, num_assembly, ex_assembly *assemblies);
 ```
 
-Defines and outputs a assembly with id `id` and name `name` consisting of `entity_count` entities of type `entity_type` (EX_ASSEMBLY or EX_ELEM_BLOCK).  The list of `entity_count` entities is given by the ids in `entity_id_list`.
+Defines and outputs an assembly with id `id` and name `name` consisting of `entity_count` entities of type `entity_type` (EX_ASSEMBLY or EX_ELEM_BLOCK).  The list of `entity_count` entities is given by the ids in `entity_id_list`.
 
 ```c
    ex_init_params init;
@@ -82,15 +87,38 @@ Defines and outputs a assembly with id `id` and name `name` consisting of `entit
    ex_put_assemblies(exoid, 3, assembly);
 ```
 
-### Read assembly
-`ex_get_assembly(exoid, 
+### Read all assemblies
+```c
+   int num_assembly = ex_inquire_int(exoid, EX_INQ_ASSEMBLY);
+   int64_t ids[num_assembly];
+   ex_get_ids(exoid, EX_ASSEMBLY, ids);
+
+   struct ex_assembly assemblies[num_assembly];
+   for (int i=0; i < num_assembly; i++) {
+      assemblies[i].id = ids[i];
+      assemblies[i].entity_list = NULL;
+      assemblies[i].name = NULL;
+   } 
+   /* Get parameters for all assemblies, but not entity_list or names */
+   ex_get_assemblies(exoid, num_assembly, assemblies);
+
+   for (i = 0; i < num_assembly; i++) {
+      int entity_count = assemblies[i].entity_count;
+      assemblies[i].entity_list = malloc(entity_count * sizeof(INT));
+   }
+
+   /* Now get the entity_lists */
+   ex_get_assemblies(exoid, num_assembly, assemblies);
+```
+
+
 ### Define/Query assembly attributes and attribute names
 ### Read/Write assembly attribute
 
-### Define number of variables on a assembly
-### Define names of variables on a assembly
-### Query number of variables on a assembly
-### Query names of variables on a assembly
+### Define number of variables on an assembly
+### Define names of variables on an assembly
+### Query number of variables on an assembly
+### Query names of variables on an assembly
 ### Write data for assembly variable(s) at a time step
 ### Read data for assembly variable(s) at a time step
 
@@ -106,7 +134,7 @@ variables:
 	char name_assembly(num_assembly, len_name) ;
 		name_assembly:_FillValue = "" ;
 	# Option 1 -- assembly vars per assembly per variable
-	# + Can specify only vars that exist on a assembly
+	# + Can specify only vars that exist on an assembly
 	# + best granularity for type, dimension, unit [if ever supported in exodus]
 	# - Verbose O(#assembly * #var) variables
 	# - small output size -- double / timestep
@@ -126,7 +154,7 @@ variables:
 	double vals_assembly(time_step, num_assembly, num_var) ;
 
 	# Option 3 -- assembly vars -- all vars on a particular assembly.
-	# + Can specify only vars that exist on a assembly
+	# + Can specify only vars that exist on an assembly
 	# - All vars are of same type, dimension, unit [if ever supported in exodus]
 	# + can have different variables on each assembly
 	# o Somewhat Compact O(#assemblies) variables
@@ -134,13 +162,13 @@ variables:
 	double vals_assembly1(time_step, num_vars_assembly1) ;
 
 	# Option 3 -- assembly vars -- all vars on a particular assembly.
-	# + Can specify only vars that exist on a assembly
+	# + Can specify only vars that exist on an assembly
 	# + var for all assemblies are of same type, dimension, unit [if ever supported in exodus]
 	# o Somewhat Compact O(#assemblies) variables
 	# o smallish output size -- num_assembly / timestep
 	double vals_assembly_var1(time_step, num_assemblies) ;
 
-# How do we represent a assembly in the file:
+# How do we represent an assembly in the file:
 # Note that assemblies are homogenous, so members are either all element blocks or all assemblies
 # 1. Define each assembly individually.  Either a set of element blocks or a set of assemblies
 
