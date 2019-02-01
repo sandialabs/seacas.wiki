@@ -14,12 +14,16 @@ A group will have:
 * unique id (required)
 * unique name (required)
 * one or more named floating point attributes (optional)
-  * [todo] is attribute a single value per group, or a value for each entity in the group?
+  * attribute is a single value per group, not a value for each entity in the group?
 * transient data, one or more real variables which are output on each timestep. (optional)
   * The variables can be unique to a specific group
   * Not all variables must be on all groups.
+  * Value is per group, not per entity in the group. Reduction variable
+  * [future] Also add _reduction variables_ to other blocks and sets.
 
-Note that although the `group` feature can represent a directed acyclic graph of groups / element blocks, the exodus file might not know how to manipulate this graph or do any queries based on the graph. Exodus might not know about parent-child relations or roots or leaves of the tree/graph.  The structure of this graph; however, will be able to be constructed based on the data stored in the file.
+_Note that although the `group` feature will represent a directed acyclic graph of groups / element blocks, the exodus file might not know how to manipulate this graph or do any queries based on the graph. Exodus might not know about parent-child relations or roots or leaves of the tree/graph.  The structure of this graph; however, will be able to be constructed based on the data stored in the file._
+
+_Note that, conceptually, there is a "global group" which contains all element blocks in the model.  The current "global variables" are in essence the reduction variables for this global group.  Not sure yet if this provides any benefit in the implementation..._
 
 ## Undecided
 * Can a group or element block be in more than one group.  Is this a tree or a graph?
@@ -35,6 +39,8 @@ Note that although the `group` feature can represent a directed acyclic graph of
 The `ex_init_params` struct will be extended with an additional field `int64_t num_groups;`
 The call to the `ex_put_init_ext()` function with that struct will then define the number of groups.
 
+_Note that possible that an older code will not know about added argument and therefore not initialize it so possible that uninitialized value will result in large number of unintended groups.  Maybe add a function which enables use of groups (and future extensions).  If not set, then the group field is ignored..._
+
 ### Get / Put names of all groups or an individual group:
 May only be called after call to `ex_put_init_ext()` for output file.
 * `ex_put_name(exoid, EX_GROUP, group_id, name);`
@@ -42,14 +48,42 @@ May only be called after call to `ex_put_init_ext()` for output file.
 * `ex_get_name(exoid, EX_GROUP, group_id, name);`
 * `ex_get_names(exoid, EX_GROUP,  names[]);`
 
-### Define a group
+### Define and output group
+```c
+typedef struct ex_group
+{
+  int64_t        id;
+  char           *name;
+  ex_entity_type type; /* EX_ELEM_BLOCK or EX_GROUP */
+  int64_t        entity_count;
+  void_int       *entity_list;
+} ex_group;
 
-### Output a group
+ex_put_group(exoid, ex_group group);
+ex_put_groups(exoid, num_group, ex_group *groups);
+```
 
-### Query a group
+Defines and outputs a group with id `id` and name `name` consisting of `entity_count` entities of type `entity_type` (EX_GROUP or EX_ELEM_BLOCK).  The list of `entity_count` entities is given by the ids in `entity_id_list`.
 
-### Read group membership
+```c
+   ex_init_params init;
+   init.num_group = 3;
+   ex_put_init_ext(exoid, init);
 
+   /* conceptual; not real C code */
+   ex_group group[3];
+   group.id = {11, 22, 3};
+   group.name = {"Fred";
+   group.type = {EX_ELEM_BLOCK, EX_ELEM_BLOCK, EX_GROUP};
+   group.entity_count = {2, 2, 2};
+   group[0].entity_list = {10, 20};
+   group[1].entity_list = {30, 40};
+   group[2].entity_list = {11, 22};
+   ex_put_groups(exoid, 3, group);
+```
+
+### Read group
+`ex_get_group(exoid, 
 ### Define/Query group attributes and attribute names
 ### Read/Write group attribute
 
@@ -62,7 +96,7 @@ May only be called after call to `ex_put_init_ext()` for output file.
 
 
 ## CDF Representation options
-```
+```properties
 dimensions:
 	num_group = 3 ;
 	num_group_members = 11 ; # num_group + num_elem_blk
