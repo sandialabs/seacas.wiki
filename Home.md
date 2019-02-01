@@ -5,4 +5,4 @@ Welcome to the seacas wiki!
 
 
 ## Brainstorming potential extensions to Exodus format
- * [Groups](https://github.com/gsjaardema/seacas/wiki/Groups)
+ * [Assemblies](https://github.com/gsjaardema/seacas/wiki/Assemblies)
