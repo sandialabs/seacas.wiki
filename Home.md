@@ -1,7 +1,7 @@
 Welcome to the seacas wiki!
 
  * [Parallel-ID-Issues](https://github.com/gsjaardema/seacas/wiki/Parallel-ID-Issues) ID Mapping issues in parallel 
- * [How Do I](https://github.com/gsjaardema/seacas/wiki/How-Do-I-...).  A few examples of what code and command to use to accomplish certain tasks.  (Not much yet)
+ * [How Do I](https://github.com/gsjaardema/seacas/wiki/How-Do-I).  A few examples of what code and command to use to accomplish certain tasks.  (Not much yet)
 
 
 ## Brainstorming potential extensions to Exodus format
