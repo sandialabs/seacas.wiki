@@ -31,6 +31,8 @@ _Note that although the `assembly` feature will represent a directed acyclic gra
 
 _Note that, conceptually, there is a "global assembly" which contains all element blocks in the model.  The current "global variables" are in essence the reduction variables for this global assembly.  Not sure yet if this provides any benefit in the implementation..._
 
+_Note. If the assembly structure defines a tree, then each assembly / element block will be in at most one assembly.  We could then define an assembly tree just by specifying an optional parent for element block and assembly.  Could require a single root or have a _forest of trees_ with multiple roots.  If we use a directed acyclic graph, then need to represent each assembly by its explicit membership list._
+
 ## Undecided
 * Can an assembly or element block be in more than one assembly.  Is this a tree or a graph?
 * Is there a benefit to supporting non-homogenous assemblies -- containing BOTH assemblies and element blocks.
@@ -96,13 +98,14 @@ Defines and outputs an assembly with id `id` and name `name` consisting of `enti
    int64_t ids[num_assembly];
    ex_get_ids(exoid, EX_ASSEMBLY, ids);
 
+   int name_len = ex_inquire_int(exoid, EX_INQ_DB_MAX_USED_NAME_LENGTH);
    struct ex_assembly assemblies[num_assembly];
    for (int i=0; i < num_assembly; i++) {
       assemblies[i].id = ids[i];
       assemblies[i].entity_list = NULL;
-      assemblies[i].name = NULL;
+      assemblies[i].name = malloc(name_len + 1);
    } 
-   /* Get parameters for all assemblies, but not entity_list or names */
+   /* Get parameters for all assemblies, but not entity_list */
    ex_get_assemblies(exoid, num_assembly, assemblies);
 
    for (i = 0; i < num_assembly; i++) {
@@ -118,13 +121,29 @@ Defines and outputs an assembly with id `id` and name `name` consisting of `enti
 ### Define/Query assembly attributes and attribute names
 ### Read/Write assembly attribute
 
-### Define number of variables on an assembly
-### Define names of variables on an assembly
-### Query number of variables on an assembly
-### Query names of variables on an assembly
-### Write data for assembly variable(s) at a time step
-### Read data for assembly variable(s) at a time step
+### Define/Query number of variables on an assembly
+`ex_put_variable_param(exoid, EX_ASSEMBLY, num_variables)`
+`ex_put_all_var_param_ext(exoid, &variable_params)`
+`ex_get_variable_param(exoid, EX_ASSEMBLY, &num_variables)`
 
+Can also define and query the assembly truth table which will specify which variables are defined on which assemblies.  Note that there will be a value written to and read from the database for all variables on all assemblies, but only the values corresponding to a defined variable will be valid values.  This is done so that we can access the chunk of `num_vars * num_assemblies` in a single write/read per timestep instead of doing `num_vars * num_assemblies` individual writes.  [Is it possible / wanted to write / read the variables on an assembly by assembly basis...]
+
+### Define / Query names of variables on an assembly
+`ex_put_variable_names(exoid, EX_ASSEMBLY, num_variables, names)`
+`ex_get_variable_names(exoid, EX_ASSEMBLY, num_variables, names)`
+`ex_put_variable_name(exoid, EX_ASSEMBLY, index, name)`
+`ex_get_variable_name(exoid, EX_ASSEMBLY, index, name)`
+
+### Write / Read data for assembly variable(s) at a time step
+All variables for all assemblies at one time:
+   `ex_put_var(exoid, step, EX_ASSEMBLY, 0, 0, num_assem_vars, values)`
+   `ex_get_var(exoid, step, EX_ASSEMBLY, 0, 0, num_assem_vars, values);
+
+All variables for a single assembly (with id `id`): 
+   `ex_put_var(exoid, step, EX_ASSEMBLY, id, id, num_assem_vars, values)`
+   `ex_put_var(exoid, step, EX_ASSEMBLY, id, id, num_assem_vars, values)`
+
+[Not sure which or both of these should be supported.  Need to distinguish somehow whether client is specifying all assemblies, or only a specific assembly.  For blocks and sets, the first argument following type is variable index and the second is the entity id.  Above I am using convention that if index is 0, then we are accessing all variables on all assemblies.  In second use, using the convention that if index and id match and are non-zero, then specifying all values on a certain assembly.  Is this flexibility worth the complexity...]
 
 ## CDF Representation options
 ```properties
@@ -136,15 +155,18 @@ variables:
         # Option 1: All assemblies in single variable
         # more efficient if define one-by-one; wasteful in space
 	int assembly(num_assembly, num_assembly_members) ;
+	char name_assembly(num_assembly, len_name) ;
+		name_assembly:_FillValue = "" ;
 
         # Option 2: Each assembly separate variable
         # efficient if define all at once; efficient in space.
+        # easier to define per-assembly attributes.
         int assembly_1(num_entities_1);
                 assembly_1:entity_type = "element_block" ;
                 assembly_1:name = "My Name" ;
+                assembly_1:my_double_attribute = 3.14159, 42.0 ;
+                assembly_1:part_number = 1239484764 ;
 
-	char name_assembly(num_assembly, len_name) ;
-		name_assembly:_FillValue = "" ;
 	# Option 1 -- assembly vars per assembly per variable
 	# + Can specify only vars that exist on an assembly
 	# + best granularity for type, dimension, unit [if ever supported in exodus]
@@ -196,4 +218,5 @@ variables:
 #    + can access all assemblies and all assembly names with single calls
      	int assembly(num_assembly, num_assembly_members) ;  # `num_assembly_members = num_assembly + num_elem_blk`
         char assembly_names(num_assembly, len_name) ;
+
 ```
