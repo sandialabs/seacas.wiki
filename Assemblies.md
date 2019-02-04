@@ -119,29 +119,46 @@ Defines and outputs an assembly with id `id` and name `name` consisting of `enti
 
 
 ### Define/Query assembly attributes and attribute names
-### Read/Write assembly attribute
+An assembly `attribute` is similar to an IOSS property consisting of a name, a type, and a value or values.  It is not a value per entity in the assembly, but a value for the assembly.  For now, they types will be limited to text, integer, and double to provide capability without the complexity of supporting the many types available in NetCDF-4 including user-defined types.  Note that an attribute can have multiple values, for example if the attribute is a range, it could have the value {1.0, 100.0}
+
+_NOTE: This type of attribute (value on entity instead of value per entities members, for example nodes in a nodeset) will also be added to the other entity types (blocks and sets) when implemented for assemblies._
+
+_NOTE: Need a better name or way of distinguishing from the attributes which are currently supported in Exodus._
+ * define and output a double attribute `ex_put_double_attribute(exoid, EX_ASSEMBLY, id, name, num_values, values)`
+ * define and output an integer attribute `ex_put_integer_attribute(exoid, EX_ASSEMBLY, id, name, num_values, values)` [Size of integer is based on int-size of the database]
+ * define and output a text attribute....
+ * Query number of attributes on an assembly
+ * Query names of attributes on an assembly
+ * Query names of a specific attribute on an assembly
+ * Query types of attributes on an assembly
+ * Query type of a specific attributed on an assembly
+ * Query size / length of attributes on an assembly
+ * Query size / length of a specific attribute on an assembly
+ * Query value of a specific attribute on an assembly
+
+_NOTE: is there benefit to getting all attribute names/types/size in single call, or can we simplify API and just provide the query of individual attribute.  Can do this in single call if only fill in non-NULL arguments_
 
 ### Define/Query number of variables on an assembly
-`ex_put_variable_param(exoid, EX_ASSEMBLY, num_variables)`
-`ex_put_all_var_param_ext(exoid, &variable_params)`
-`ex_get_variable_param(exoid, EX_ASSEMBLY, &num_variables)`
+ * `ex_put_variable_param(exoid, EX_ASSEMBLY, num_variables)`
+ * `ex_put_all_var_param_ext(exoid, &variable_params)`
+ * `ex_get_variable_param(exoid, EX_ASSEMBLY, &num_variables)`
 
 Can also define and query the assembly truth table which will specify which variables are defined on which assemblies.  Note that there will be a value written to and read from the database for all variables on all assemblies, but only the values corresponding to a defined variable will be valid values.  This is done so that we can access the chunk of `num_vars * num_assemblies` in a single write/read per timestep instead of doing `num_vars * num_assemblies` individual writes.  [Is it possible / wanted to write / read the variables on an assembly by assembly basis...]
 
 ### Define / Query names of variables on an assembly
-`ex_put_variable_names(exoid, EX_ASSEMBLY, num_variables, names)`
-`ex_get_variable_names(exoid, EX_ASSEMBLY, num_variables, names)`
-`ex_put_variable_name(exoid, EX_ASSEMBLY, index, name)`
-`ex_get_variable_name(exoid, EX_ASSEMBLY, index, name)`
+ * `ex_put_variable_names(exoid, EX_ASSEMBLY, num_variables, names)`
+ * `ex_get_variable_names(exoid, EX_ASSEMBLY, num_variables, names)`
+ * `ex_put_variable_name(exoid, EX_ASSEMBLY, index, name)`
+ * `ex_get_variable_name(exoid, EX_ASSEMBLY, index, name)`
 
 ### Write / Read data for assembly variable(s) at a time step
 All variables for all assemblies at one time:
-   `ex_put_var(exoid, step, EX_ASSEMBLY, 0, 0, num_assem_vars, values)`
-   `ex_get_var(exoid, step, EX_ASSEMBLY, 0, 0, num_assem_vars, values);
+  * `ex_put_var(exoid, step, EX_ASSEMBLY, 0, 0, num_assem_vars, values)`
+  * `ex_get_var(exoid, step, EX_ASSEMBLY, 0, 0, num_assem_vars, values);
 
 All variables for a single assembly (with id `id`): 
-   `ex_put_var(exoid, step, EX_ASSEMBLY, id, id, num_assem_vars, values)`
-   `ex_put_var(exoid, step, EX_ASSEMBLY, id, id, num_assem_vars, values)`
+  * `ex_put_var(exoid, step, EX_ASSEMBLY, id, id, num_assem_vars, values)`
+  * `ex_put_var(exoid, step, EX_ASSEMBLY, id, id, num_assem_vars, values)`
 
 [Not sure which or both of these should be supported.  Need to distinguish somehow whether client is specifying all assemblies, or only a specific assembly.  For blocks and sets, the first argument following type is variable index and the second is the entity id.  Above I am using convention that if index is 0, then we are accessing all variables on all assemblies.  In second use, using the convention that if index and id match and are non-zero, then specifying all values on a certain assembly.  Is this flexibility worth the complexity...]
 
