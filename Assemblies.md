@@ -169,15 +169,28 @@ dimensions:
 	num_assembly_members = 11 ; # num_assembly + num_elem_blk
 
 variables:
-        # Option 1: All assemblies in single variable
-        # more efficient if define one-by-one; wasteful in space
-	int assembly(num_assembly, num_assembly_members) ;
+# How do we represent an assembly in the file:
+# Note that assemblies are homogenous, so members are either all element blocks or all assemblies
+# 1. Define each assembly individually.  Either a set of element blocks or a set of assemblies
+#    Similar to option 3, but not as many NetCDF dimensions needed, but a little wasteful in space.
+	int assembly1(num_elem_blk) ;
+	    assembly1:name = "Fireset" ;
+	    assembly1:type = "element" ;
+
+	int assembly2(num_assembly) ;
+	    assembly2:name = "Stronglink" ;
+	    assembly2:type = "assembly" ;
+	    
+# 2. Define all assemblies at one time.
+#    + can access all assemblies and all assembly names with single calls
+     	int assembly(num_assembly, num_assembly_members) ;  # `num_assembly_members = num_assembly + num_elem_blk`
+        char assembly_names(num_assembly, len_name) ;
 	char name_assembly(num_assembly, len_name) ;
 		name_assembly:_FillValue = "" ;
 
-        # Option 2: Each assembly separate variable
-        # efficient if define all at once; efficient in space.
-        # easier to define per-assembly attributes.
+# Option 3: Each assembly individually with a dimension for each giving member count.
+# o efficient if define all at once; efficient in space.
+# + easier to define per-assembly attributes.
         int assembly_1(num_entities_1);
                 assembly_1:entity_type = "element_block" ;
                 assembly_1:name = "My Name" ;
@@ -218,22 +231,5 @@ variables:
 	# o Somewhat Compact O(#assemblies) variables
 	# o smallish output size -- num_assembly / timestep
 	double vals_assembly_var1(time_step, num_assemblies) ;
-
-# How do we represent an assembly in the file:
-# Note that assemblies are homogenous, so members are either all element blocks or all assemblies
-# 1. Define each assembly individually.  Either a set of element blocks or a set of assemblies
-
-	int assembly1(num_elem_blk) ;
-	    assembly1:name = "Fireset" ;
-	    assembly1:type = "element" ;
-
-	int assembly2(num_assembly) ;
-	    assembly2:name = "Stronglink" ;
-	    assembly2:type = "assembly" ;
-	    
-# 2. Define all assemblies at one time.
-#    + can access all assemblies and all assembly names with single calls
-     	int assembly(num_assembly, num_assembly_members) ;  # `num_assembly_members = num_assembly + num_elem_blk`
-        char assembly_names(num_assembly, len_name) ;
 
 ```
