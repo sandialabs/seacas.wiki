@@ -4,9 +4,9 @@ The logical name of this concept would be `group`, but there is already an exper
 For now, the exodus grouping concept will be called an `assembly`
 
 ## Motivation
-The primary entity in an exodus model is the element block which describes  a collection of one or more elements of homogenous topology (i.e., all hexes or all tets or all quads). The model also contains nodes, and various node, edge, face, element sets and blocks; however, the element block is the primary grouping mechanism.  
+Currently, the primary "grouping" entity in an exodus model is an element block which describes  a collection of one or more elements of homogenous topology (i.e., all hexes or all tets or all quads). The model also contains nodes, and various node, edge, face, element sets and blocks; however, the element block is the primary grouping mechanism.  
 
-As model complexity increases, a mesh (or exodus model) can contain hundreds to thousands of element blocks.  As geometric model complexity increases, it may be necessary to split geometric volumes include multiple "meshable volumes" each of which becomes an individual element block.  It can become very difficult for an analyst to remember the mapping from element block back to geometric volume.
+As model complexity increases, a mesh (or exodus model) can contain hundreds to thousands of element blocks.  As geometric model complexity increases, it may be necessary to split geometric volumes include multiple "meshable volumes" each of which becomes an individual element block.  It can become very difficult for an analyst to remember the mapping from element block back to the geometric volume in the solid model.
 
 Another issue is that any model or assembly hierarchy in the original solid model or geometry is lost in the exodus file where there is simply a bunch of element blocks. 
 
@@ -18,12 +18,13 @@ An assembly will have:
   * list of assemblies belonging to the assembly.
 * unique id (required)
 * unique name (required)
-* one or more named floating point attributes (optional)
-  * attribute is a single value per assembly, not a value for each entity in the assembly?
+* one or more named attributes (optional)
+  * attribute is a single value per assembly, not a value for each entity in the assembly.
+  * attribute can be of any supported NetCDF type (integer, char*, double, float)
 * transient data, one or more real variables which are output on each timestep. (optional)
   * The variables can be unique to a specific assembly
   * Not all variables must be on all assemblies.
-  * Value is per assembly, not per entity in the assembly. Reduction variable
+  * Value is _per assembly_, not per entity in the assembly. Reduction variable
   * [future] Also add _reduction variables_ to other blocks and sets.
 
 _Note that although the `assembly` feature will represent a directed acyclic graph of assemblies / element blocks, the exodus file might not know how to manipulate this graph or do any queries based on the graph. Exodus might not know about parent-child relations or roots or leaves of the tree/graph.  The structure of this graph; however, will be able to be constructed based on the data stored in the file._
@@ -44,7 +45,7 @@ _Note that, conceptually, there is a "global assembly" which contains all elemen
 The `ex_init_params` struct will be extended with an additional field `int64_t num_assembly;`
 The call to the `ex_put_init_ext()` function with that struct will then define the number of assemblies.
 
-_Note that possible that an older code will not know about added argument and therefore not initialize it so possible that uninitialized value will result in large number of unintended assemblies.  Maybe add a function which enables use of assemblies (and future extensions).  If not set, then the assembly field is ignored..._
+_Note that possible that an older code will not know about added struct field and therefore will not initialize it so it is possible that uninitialized value will result in large number of unintended assemblies.  Maybe add a function which enables use of assemblies (and future extensions).  If not set, then the assembly field is ignored..._
 
 ### Get / Put names of all assemblies or an individual assembly:
 **NOTE: Assembly names can also be set and queried via the `ex_put_assemblies` and `ex_get_assemblies` functions.
