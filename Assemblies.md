@@ -162,6 +162,45 @@ All variables for a single assembly (with id `id`):
 
 [Not sure which or both of these should be supported.  Need to distinguish somehow whether client is specifying all assemblies, or only a specific assembly.  For blocks and sets, the first argument following type is variable index and the second is the entity id.  Above I am using convention that if index is 0, then we are accessing all variables on all assemblies.  In second use, using the convention that if index and id match and are non-zero, then specifying all values on a certain assembly.  Is this flexibility worth the complexity...]
 
+## Representation options
+In the examples that follow, assume for illustration that there are 3 assemblies and 4 element blocks.  Assembly 1 is blocks 1 and 3; Assembly 2 is blocks 2 and 4; Assembly 3 is assemblies 1 and 2. Assume blocks hasve ids 10, 20, 30, 40 and assemblies have ids 11, 22, and 33.]
+
+There are a few ways to represent an assembly:
+* Boolean membership in union of assemblies + element blocks.  Every assembly would have a list that is num_assemblies + num_elem_blk in length; the list would have a 1 if the corresponding entity is in the assembly.  Ordering is assemblies followed by element blocks and ordering is based on file order:
+
+ |  |A1|A2|A3|E1|E2|E3|E4|
+ |--|--|--|--|--|--|--|--|
+ |A1| 0| 0| 0| 1| 0| 1| 0|
+ |A2| 0| 0| 0| 0| 1| 0| 1|
+ |A3| 1| 1| 0| 0| 0| 0| 0|
+
+* Boolean membership in a list of either element blocks or assemblies. Each assembly would have a type of either `EX_ELEM_BLOCK` or `EX_ASSEMBLY` which would determine the length of the entity list and the type of entities represented by the list.
+
+ |  | type   |1|2|3|4|
+ |--|--------|-|-|-|-|
+ |A1|element |1|0|1|0|
+ |A2|element |0|1|0|1|
+ |A3|assembly|1|1|0|
+
+* Explicit listing of the entity type (`EX_ELEM_BLOCK` or `EX_ASSEMBLY`), count, and a list of the ids of the entities.
+
+ |  | type   |count| members |
+ |--|--------|-----|---------|
+ |A1|element |  2  | 10, 30  |
+ |A2|element |  2  | 20, 40  |
+ |A3|assembly|  2  | 11, 22  |
+
+* If we have a tree or forest instead of a directed graph, then each element block and assembly would have an optional attribute listing the id of the assembly it is a member of. 
+
+ |  |parent|
+ |--|------|
+ |E1| 11   |
+ |E2| 22   |
+ |E3| 11   |
+ |E4| 22   |
+ |A1| 33   |
+ |A2| 33   |
+
 ## CDF Representation options
 ```properties
 dimensions:
