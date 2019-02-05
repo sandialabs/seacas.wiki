@@ -43,7 +43,7 @@ _Note. If the assembly structure defines a tree, then each assembly / element bl
 ## API
 
 ### Determine number of assemblies on an exodus file:
-`int num_assembly = ex_inquire_int(exoid, EX_INQ_ASSEMBLY);`
+ * `int num_assembly = ex_inquire_int(exoid, EX_INQ_ASSEMBLY);`
 
 ### Define number of assemblies which will be defined in an exodus file:
 The `ex_init_params` struct will be extended with an additional field `int64_t num_assembly;`
@@ -126,17 +126,29 @@ An assembly `attribute` is similar to an IOSS property consisting of a name, a t
 _NOTE: This type of attribute (value on entity instead of value per entities members, for example nodes in a nodeset) will also be added to the other entity types (blocks and sets) when implemented for assemblies._
 
 _NOTE: Need a better name or way of distinguishing from the attributes which are currently supported in Exodus._
- * define and output a double attribute `ex_put_double_attribute(exoid, EX_ASSEMBLY, id, name, num_values, values)`
- * define and output an integer attribute `ex_put_integer_attribute(exoid, EX_ASSEMBLY, id, name, num_values, values)` [Size of integer is based on int-size of the database]
+ * define and output a double attribute 
+   * `ex_put_double_attribute(exoid, EX_ASSEMBLY, id, name, num_values, values)`
+ * define and output an integer attribute 
+   * `ex_put_integer_attribute(exoid, EX_ASSEMBLY, id, name, num_values, values)` 
+   * [The size of the integers used in `values` is based on int-size of the database]
  * define and output a text attribute....
+   * `ex_put_text_attribute(exoid, EX_ASSEMBLY, id, name, num_values, char **values)`
  * Query number of attributes on an assembly
- * Query names of attributes on an assembly
- * Query names of a specific attribute on an assembly
- * Query types of attributes on an assembly
- * Query type of a specific attributed on an assembly
- * Query size / length of attributes on an assembly
- * Query size / length of a specific attribute on an assembly
- * Query value of a specific attribute on an assembly
+ * Query names, types, size/length, values of attributes on an assembly
+   * `ex_get_attributes(exoid, EX_ASSEMBLY, *ex_attribute)`
+ * Query name, type, size/length, and value of a specific attribute on an assembly
+   * `ex_get_attribute(exoid, EX_ASSEMBLY, id, att_index, ex_attribute)`
+
+The `ex_attribute` argument is a struct similar to:
+```c
+typedef struct ex_attribute
+{
+  char  *name; /* not accessed if NULL */
+  ???   type; /* int, double, text */
+  int   value_count;
+  void* values; /* not accessed if NULL */
+} ex_attribute;
+```
 
 _NOTE: is there benefit to getting all attribute names/types/size in single call, or can we simplify API and just provide the query of individual attribute.  Can do this in single call if only fill in non-NULL arguments_
 
@@ -243,13 +255,13 @@ variables:
 	# + best granularity for type, dimension, unit [if ever supported in exodus]
 	# - Verbose O(#assembly * #var) variables
 	# - small output size -- double / timestep
-	double vals_assembly_var1g1(time_step) ;
-	double vals_assembly_var2g1(time_step) ;
-	double vals_assembly_var3g1(time_step) ;
-	double vals_assembly_var1g2(time_step) ;
-	double vals_assembly_var3g2(time_step) ;
-	double vals_assembly_var1g3(time_step) ;
-	double vals_assembly_var2g3(time_step) ;
+	double vals_assembly_var1a1(time_step) ;
+	double vals_assembly_var2a1(time_step) ;
+	double vals_assembly_var3a1(time_step) ;
+	double vals_assembly_var1a2(time_step) ;
+	double vals_assembly_var3a2(time_step) ;
+	double vals_assembly_var1a3(time_step) ;
+	double vals_assembly_var2a3(time_step) ;
 
 	# Option 2 -- assembly vars blob of all vars on all assemblies -- zero-fill if not valid for particular assembly
 	# - Data for a variable even if doesn't exist on a specific assembly
