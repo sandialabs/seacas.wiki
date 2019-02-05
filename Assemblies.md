@@ -18,11 +18,12 @@ An assembly will have:
 * Member list. Either:
   * list of element blocks belonging to assembly
   * list of assemblies belonging to the assembly.
-* unique id (required)
-* unique name (required)
+* unique id (required, positive, unique among assemblies)
+* unique name (required, unique among all blocks/sets/assemblies)
 * one or more named attributes (optional)
-  * attribute is a single value per assembly, not a value for each entity in the assembly.
-  * attribute can be of any supported NetCDF type (integer, char*, double, float)
+  * attribute is per assembly, not a value for each entity in the assembly.
+  * attribute can be of any supported NetCDF type (integer, char*, double)
+  * [future] Also add to other blocks and sets.
 * transient data, one or more real variables which are output on each timestep. (optional)
   * The variables can be unique to a specific assembly
   * Not all variables must be on all assemblies.
