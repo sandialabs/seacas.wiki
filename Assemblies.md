@@ -1,14 +1,14 @@
-## NOTE:
-The logical name of this concept would be `group`, but there is already an experimental `group` use in Exodus which use the NetCDF group implementation.  This grouping is basically a hierarchy of Exodus (NetCDF) files inside an Exodus file.  This `group` has never been officially released and I am probably the only one to use it, so an option would be to rename the existing experimental `group` use in Exodus to be `file_group` or `db_group` and then use `group` for the concept described below.
+### NOTE:
+The logical name of this concept would be `group`, but there is already an experimental `group` use in Exodus which use the NetCDF group implementation.  This grouping is basically a hierarchy of Exodus (NetCDF) files inside an Exodus file.  This `group` has never been officially released and I am probably the only one to use it, so an option would be to rename the existing Exodus experimental `group` to be `file_group` or `db_group` and then use `group` instead of `assembly`.
 
-For now, the exodus grouping concept will be called an `assembly`
+For now, the exodus grouping concept will be called `assembly`
 
 ## Motivation
-Currently, the primary "grouping" entity in an exodus model is an element block which describes  a collection of one or more elements of homogenous topology (i.e., all hexes or all tets or all quads). The model also contains nodes, and various node, edge, face, element sets and blocks; however, the element block is the primary grouping mechanism.  
+Currently, the primary "grouping" entity in an exodus model is an element block which describes  a collection of one or more elements of homogenous topology (i.e., all hexes or all tets or all quads). The model also contains nodes, and various sets and blocks consisting of nodes, edges, faces, and elements; however, the element block is the primary grouping mechanism.  
 
-As model complexity increases, a mesh (or exodus model) can contain hundreds to thousands of element blocks.  As geometric model complexity increases, it may be necessary to split geometric volumes include multiple "meshable volumes" each of which becomes an individual element block.  It can become very difficult for an analyst to remember the mapping from element block back to the geometric volume in the solid model.
+As model complexity increases, a mesh (or exodus model) can contain hundreds to thousands of element blocks.  As geometric model complexity increases, it may be necessary to split geometric volumes into multiple "meshable volumes" each of which becomes an individual element block.  It can become very difficult for an analyst to remember the mapping from element blocks back to the geometric volume in the solid model.
 
-Another issue is that any model or assembly hierarchy in the original solid model or geometry is lost in the exodus file where there is simply a bunch of element blocks. 
+Another issue is that the assembly hierarchy in the original solid model or geometry is lost in the exodus file where there is simply a bunch of element blocks. 
 
 The `assembly` concept described herein is an attempt to solve both of these issues in the exodus model.  An assembly will be a homogenous collection of one or more element blocks OR one or more assemblies.  Note that a mixed collection of element blocks AND assemblies is not allowed. [may be relaxed depending on representation chosen in file].  An assembly cannot contain itself, either directly or indirectly. 
 
