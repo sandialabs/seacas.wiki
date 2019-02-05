@@ -11,3 +11,15 @@ Welcome to the seacas wiki!
    * (node block per element block with explicit contiguous node lists between blocks)
  * [Geometry Association](https://github.com/gsjaardema/seacas/wiki/Geometry_Association)
  * [Dynamic Topology](https://github.com/gsjaardema/seacas/wiki/Dynamic_Topology)
+
+ * Non-scalar fields – Displacement is a vector; Stress is a symmetric tensor.  Currently done via naming conventions.
+ * Integer field data – Currently handled by conversion to/from double floating point data.  OK up to about 48-bits, but won’t work for larger integers
+ * Separation of transient data from the mesh data—useful for Burst Buffer or other output methods; possibly for topology changes. [Experimental implementation currently in IOSS]
+ * Arbitrary “provenance” or annotation data on entities and fields.  Perhaps in the form of “key=value” or arbitrary string.
+ * Better support for discontinuous fields.
+ * Structured Mesh storage; Hybrid (structured / unstructured) mesh.
+
+Evolutionary instead of Revolutionary – Better to evolve current format in a hopefully backward-compatible manner instead of coming up with a new format which is “Exodus III” and would require translators back and forth and creation of completely new toolset…
+
+Perhaps native mapping down to HDF5 instead of to NetCDF (Not sure of this since there are benefits having NetCDF layer).
+
