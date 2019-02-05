@@ -9,3 +9,5 @@ Welcome to the seacas wiki!
  * [Units / Dimensions](https://github.com/gsjaardema/seacas/wiki/Units_Dimensions)
  * [Block-Dominant Models](https://github.com/gsjaardema/seacas/wiki/Block_Dominant) 
    * (node block per element block with explicit contiguous node lists between blocks)
+ * [Geometry Association](https://github.com/gsjaardema/seacas/wiki/Geometry_Association)
+ * [Dynamic Topology](https://github.com/gsjaardema/seacas/wiki/Dynamic_Topology)
