@@ -6,5 +6,5 @@ Welcome to the seacas wiki!
 
 ## Brainstorming potential extensions to Exodus format
  * [Assemblies](https://github.com/gsjaardema/seacas/wiki/Assemblies)
- * Units / Dimensions
- * Block-Dominant models (node block per element block with explicit contiguous node lists between blocks)
+ * [Units / Dimensions](https://github.com/gsjaardema/seacas/wiki/Units_Dimensions)
+ * [Block-Dominant](https://github.com/gsjaardema/seacas/wiki/Block_Dominant) models (node block per element block with explicit contiguous node lists between blocks)
