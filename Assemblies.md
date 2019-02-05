@@ -50,7 +50,7 @@ The call to the `ex_put_init_ext()` function with that struct will then define t
 _Note that possible that an older code will not know about added struct field and therefore will not initialize it so it is possible that uninitialized value will result in large number of unintended assemblies.  Maybe add a function which enables use of assemblies (and future extensions).  If not set, then the assembly field is ignored..._
 
 ### Get / Put names of all assemblies or an individual assembly:
-**NOTE: Assembly names can also be set and queried via the `ex_put_assemblies` and `ex_get_assemblies` functions.
+_NOTE: Assembly names can also be set and queried via the `ex_put_assemblies` and `ex_get_assemblies` functions._
 
 May only be called after call to `ex_put_init_ext()` for output file.
 * `ex_put_name(exoid, EX_ASSEMBLY, assembly_id, name);`
