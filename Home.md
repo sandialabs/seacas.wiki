@@ -4,7 +4,7 @@ Welcome to the seacas wiki!
  * [How Do I](https://github.com/gsjaardema/seacas/wiki/How-Do-I).  A few examples of what code and command to use to accomplish certain tasks.  (Not much yet)
 
 
-## Brainstorming potential extensions to Exodus format
+## Potential extensions to Exodus format
  * [Assemblies](https://github.com/gsjaardema/seacas/wiki/Assemblies)
  * [Units / Dimensions](https://github.com/gsjaardema/seacas/wiki/Units_Dimensions)
  * [Block-Dominant Models](https://github.com/gsjaardema/seacas/wiki/Block_Dominant) 
