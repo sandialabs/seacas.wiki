@@ -154,7 +154,7 @@ Can also define and query the assembly truth table which will specify which vari
 ### Write / Read data for assembly variable(s) at a time step
 All variables for all assemblies at one time:
   * `ex_put_var(exoid, step, EX_ASSEMBLY, 0, 0, num_assem_vars, values)`
-  * `ex_get_var(exoid, step, EX_ASSEMBLY, 0, 0, num_assem_vars, values);
+  * `ex_get_var(exoid, step, EX_ASSEMBLY, 0, 0, num_assem_vars, values)`
 
 All variables for a single assembly (with id `id`): 
   * `ex_put_var(exoid, step, EX_ASSEMBLY, id, id, num_assem_vars, values)`
