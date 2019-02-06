@@ -1,7 +1,13 @@
+## Motivation
+
+In some instances, in particular with Burst Buffers, it is advantageous to create a new exodus file per timestep.  Once the file at time `t` is closed, it can be migrated to the permanent file store or it can no longer be corrupted by a crash at time `t+`.  If we just close the file and then create a new one, we need to replicate all of the model portion (coordinates, connectivity, BC definition) in each new file.  This can result in an overhead especially in the cases where the model topology is not changing.
+
+In this document, we investigate the possibility of extending Exodus such that we can have a "model" output file and then a separate "transient" output file for each time step (or multiple time steps).  We would either provide a tool that could "join" selected timesteps onto the "model" file at the end of the run, or we could modify exodus such that it would recognize these "split" files and be able to read the data from separate files.
+
 ### Mesh Portion of file:
 
-Assume double precision (64-bit) floats, 32-bit integers
-Assume Hex elements...
+ * Assume double precision (64-bit) floats, 32-bit integers
+ * Assume Hex elements...
 
 ```
 coordinates: 3 * number of nodes * 2
@@ -10,11 +16,11 @@ map:         1 * number of nodes
 connectivity 8 * number of elements
 map:         1 * number of elements
 
-7 * number of nodes + 9 * number of elements
 
-If using 64-bit integers, then:
-8 * number of nodes + 18 * number of elements
 ```
+Then the model portion of the exodus file will require (in 4-byte words of data):
+ * 32-bit integers: `7 * number of nodes +  9 * number of elements`
+ * 64-bit integers: `8 * number of nodes + 18 * number of elements`
 
 ### Transient Portion of File:
 
@@ -26,11 +32,11 @@ If using 64-bit integers, then:
 ```
 
 Therefore, the mesh portion of the file is approximately equivalent to
- * about 4 nodal and 4 element variables with 32-bit integers or
+ * about 3.5 nodal and 3.5 element variables with 32-bit integers or
  * about 4 nodal and 9 element variables with 64-bit integers
 
 
-## What is needed in file:
+## What is needed in "transient" file:
 
 ```
 dimensions:
@@ -52,3 +58,10 @@ variables:
 	double vals_elem_var?eb?(time_step, num_el_in_blk?) ; -- for each element variable for each block
 	int elem_var_tab(num_el_blk, num_elem_var) ; -- Truth table... Needed?
 ```
+
+## Proof of concept
+* The IOSS and exodus library and the `io_shell` executable have been modified to permit this type of execution.  In `io_shell`, there is now the `-file_per_state` option which will put the model data in one file and then each timestep's transient data will be put in a separate "reduced" exodus file. [There is currently no tool to join the files].
+
+* In the IOSS library, there is the property `FILE_PER_STATE` which defaults to false, but if set to true, then it will create a separate file for the model and then a separate file for each transient state.
+
+* The exodus library was modified such that the `ex_create` call does not add NetCDF dims and vars that are not needed for the state file.  The main change was for QA and Informational records.
