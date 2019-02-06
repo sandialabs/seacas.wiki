@@ -83,8 +83,8 @@ The units system would be specified as an a `global attribute`:
                 :file_size = 1 ;
                 :maximum_name_length = 8 ;
                 // One of the following two lines:
-                :units_system = "SI" ;
-                :units_system = "kilogram", "meter", "second", "kelvin", "radian" ;
+     --->       :units_system = "SI" ;
+     --->       :units_system = "kilogram", "meter", "second", "kelvin", "radian" ;
                 :int64_status = 0 ;
                 :title = "This is the Title of the file" ;
                 :last_written_time = 0.100000001490116 ;
