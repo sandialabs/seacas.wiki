@@ -15,7 +15,7 @@ Welcome to the seacas wiki!
 
  * Non-scalar fields – Displacement is a vector; Stress is a symmetric tensor.  Currently done via naming conventions.
  * Integer field data – Currently handled by conversion to/from double floating point data.  OK up to about 48-bits, but won’t work for larger integers
- * Separation of transient data from the mesh data—useful for Burst Buffer or other output methods; possibly for topology changes. [Experimental implementation currently in IOSS]
+ * [Separate Transient](https://github.com/gsjaardema/seacas/wiki/Separate-Transient) Separation of transient data from the mesh data—useful for Burst Buffer or other output methods; possibly for topology changes. [Experimental implementation currently in IOSS]
  * Arbitrary “provenance” or annotation data on entities and fields.  Perhaps in the form of “key=value” or arbitrary string.
  * Better support for discontinuous fields.
  * Structured Mesh storage; Hybrid (structured / unstructured) mesh.
