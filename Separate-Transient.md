@@ -1,6 +1,6 @@
 ### Mesh Portion of file:
 
-Assume double precision floats, 32-bit integers
+Assume double precision (64-bit) floats, 32-bit integers
 Assume Hex elements...
 
 ```
