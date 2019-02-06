@@ -67,6 +67,6 @@ variables:
 * The exodus library was modified such that the `ex_create` call does not add NetCDF dims and vars that are not needed for the state file.  The main change was for QA and Informational records.
 
 ## TODO
-* Determine whether this is a viable and useful extension
-* Modify `io_shell` to be able to join all or a selected subset of the "transient" files onto the "model" file to create an exodus file that is readable to legacy applications.
-* Modify the IOSS or exodus libraries to enable them to read the "slit" files without the need to join them into a single file.
+[ ] Determine whether this is a viable and useful extension
+[ ] Modify `io_shell` to be able to join all or a selected subset of the "transient" files onto the "model" file to create an exodus file that is readable to legacy applications.
+[ ] Modify the IOSS or exodus libraries to enable them to read the "slit" files without the need to join them into a single file.
