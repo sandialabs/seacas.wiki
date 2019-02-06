@@ -8,7 +8,7 @@ Welcome to the seacas wiki!
 ## Potential extensions to Exodus format
  * [Assemblies](https://github.com/gsjaardema/seacas/wiki/Assemblies)
  * [Units / Dimensions](https://github.com/gsjaardema/seacas/wiki/Units-Dimensions)
- * [Block-Dominant Models](https://github.com/gsjaardema/seacas/wiki/Block_Dominant) 
+ * [Block-Dominant Models](https://github.com/gsjaardema/seacas/wiki/Block-Dominant) 
    * (node block per element block with explicit contiguous node lists between blocks)
  * [Geometry Association](https://github.com/gsjaardema/seacas/wiki/Geometry_Association)
  * [Dynamic Topology](https://github.com/gsjaardema/seacas/wiki/Dynamic_Topology)
