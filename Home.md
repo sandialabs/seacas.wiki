@@ -23,5 +23,3 @@ Welcome to the seacas wiki!
 Evolutionary instead of Revolutionary – Better to evolve current format in a hopefully backward-compatible manner instead of coming up with a new format which is “Exodus III” and would require translators back and forth and creation of completely new toolset…
 
 Perhaps native mapping down to HDF5 instead of to NetCDF (Not sure of this since there are benefits having NetCDF layer).
-
-## [Build dependencies](https://github.com/gsjaardema/seacas/wiki/Build-Dependencies)
