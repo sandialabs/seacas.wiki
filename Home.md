@@ -24,3 +24,4 @@ Evolutionary instead of Revolutionary – Better to evolve current format in a h
 
 Perhaps native mapping down to HDF5 instead of to NetCDF (Not sure of this since there are benefits having NetCDF layer).
 
+## [Build dependencies](https://github.com/gsjaardema/seacas/wiki/Build-Dependencies)
