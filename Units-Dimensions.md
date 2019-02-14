@@ -49,7 +49,7 @@ An Exodus file will have a single consistent set of units which can either be sp
 
 Each variable within the Exodus file will have an optional specification of the dimensionality of the data by defining the exponents associated with each of the fundamental units.  The exponents will be real (floating point) values to permit non-integral exponents.
 
-The units for a particular variable can be derived from the unit system of the file combined with the dimensional exponents of the variable.  As an example:
+The _units_ for a particular variable can be derived from the _unit system_ of the file combined with the _dimensional exponents_ of the variable.  As an example:
  * File unit system is "SI"
  * Variable "accel" has dimensional exponents are "0, 1, -2, 0, 0, 0, 0, 0"
  * The variable's units would be "meter / second^2"
@@ -74,7 +74,7 @@ vars:
    double vals_elem_var3eb2(time_step, num_el_in_blk2) ;
       vals_elem_var3eb2:dimensional_exponents = "0, 1, -2, 0, 0" ;
 ```
-The units system would be specified as an a `global attribute`:
+The units system would be specified as a `global attribute`. There will be only one units system defined as either a predefined system or a set of five or eight "units".  The use of a predefined units system is recommended unless the listing of the five or eight individual units is needed for some specific use:
 ```
 // global attributes:
                 :api_version = 7.1f ;
