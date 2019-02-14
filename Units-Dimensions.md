@@ -33,16 +33,17 @@
  mass, length, time, temperature, angle, electric current, substance amount, and luminous intensity
 
 ## Unit Systems
-```
-    "si"
-    "cgs"
-    "cgs-ev"
-    "shock"
-    "swap"
-    "ft-lbf-s"
-    "ft-lbm-s"
-    "in-lbf-s"
-```
+| system  | mass | length | time | temperature | angle |
+|---------|------|--------|------|-------------|-------|
+|**si**      | kilogram| meter| second | degK     | radian|
+|**cgs**     | gram |centimeter| second | degK    | radian|
+|**cgs-ev**  | gram |centimeter| second | eV      | radian|  
+|**shock**   | gram |centimeter| microsecond|degK | radian|
+|**swap**    | 1e-4 gram | millimeter | microsecond | degK | radian |
+|**ft-lbf-s**| slug | foot   | second | degR | radian |
+|**ft-lbm-s**| lbm  | foot   | second | degR | radian |
+|**in-lbf-s**| lbf-sec^2/in | inch | second |degR | radian |
+
 ## Representation
 
 An Exodus file will have a single consistent set of units which can either be specified by the eight individual units for each dimension (mass, length, time, temperature, angle, electric current, substance amount, and luminous intensity) or the specification of a predefined units system (si, cgs, cgs-ev, shock, swap, ft-lbf-s,   ft-lbm-s, in-lbf-s). 
