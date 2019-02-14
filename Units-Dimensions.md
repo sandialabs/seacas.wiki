@@ -63,6 +63,18 @@ If a variable has any dimensional exponents attribute defined, then there must b
 The exodus file and API provide a mechanism for storing, retrieving and defining the units and dimensions, but there is no validity checking or conversion from one system to another.
 
 ## API
+### Unit system
+Need to query number of units defined (five or eight), could do with `ex_inquire_int`
+* `ex_put_units_system(int exoid, const char *type)` Five Base Units
+* `ex_put_units_system_extended(int exoid, const char *type)` Eight Base Units
+* `ex_put_units(int exoid, int count, const char *units[])`
+* `ex_put_units(int exoid, const char *units[])` Five Base Units
+* `ex_put_units_extended(int exoid, const char *units[])` Eight Base Units
+* `ex_get_units_system(int exoid, const char **type)`
+* `ex_get_units(int exoid, int &count, char **units)`
+
+### Variable dimensional exponents
+* `ex_put_dimensional_exponents(int exoid, entity_type, int index, int *exponents)` **Do we need real exponents**
 
 ## CDF Representation
 
