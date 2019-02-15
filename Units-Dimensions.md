@@ -22,13 +22,13 @@
  | wave number	        |0|-1|0|0|0|0|0|0| reciprocal meter	m^-1
  | mass density	        |1|-3|0|0|0|0|0|0| kilogram per cubic meter	kg/m^3
  | specific volume	|-1|3|0|0|0|0|0|0| cubic meter per kilogram	m^3/kg
- | force                |1|1|-2|0|0|0|0|0| newton 
- | power                |1|2|-3|0|0|0|0|0| watt 
+ | force                |1|1|-2|0|0|0|0|0| Newton 
+ | power                |1|2|-3|0|0|0|0|0| Watt 
  | pressure, stress     |1|-1|-2|0|0|0|0|0| Pascal
  | energy, work, torque |1|2|-2|0|0|0|0|0| Joule 
  | quantity of heat     |1|2|-2|0|0|0|0|0| Joule
- | current density	|0|-2|0|0|0|1|0|0| ampere per square meter	A/m^2
- | magnetic field strength|0|-1|0|0|0|1|0|0| ampere per meter	A/m
+ | current density	|0|-2|0|0|0|1|0|0| Ampere per square meter	A/m^2
+ | magnetic field strength|0|-1|0|0|0|1|0|0| Ampere per meter	A/m
  | amount-of-substance concentration	|0|0|-3|0|0|0|1|0| mole per cubic meter	mol/m^3
  | luminance	        |0|-2|0|0|0|0|0|1| candela per square meter	cd/m^2
  | mass fraction	|0|0|0|0|0|0|0|0| kilogram per kilogram, which may be represented by the number 1 kg/kg = 1
