@@ -1,32 +1,36 @@
 ## Base Units
 
- |    Dimension      | Units |
- |-------------------|-------|
- | Mass              | Kilogram, Gram, Slug, PoundMass
- | Length            | Meter, Centimeter, Millimeter, Foot, Inch
- | Time              | Second, Minute, Hour
- | Temperature       | Kelvin, Celsius, Rankine, Fahrenheit
- | Angle [not base]  | Degree, Radian
+ |    Dimension      | Units | Abbreviation |
+ |-------------------|-------|:------------:|
+ | Mass              | Kilogram, Gram, Slug, PoundMass | M |
+ | Length            | Meter, Centimeter, Millimeter, Foot, Inch | L |
+ | Time              | Second, Minute, Hour | t |
+ | Temperature       | Kelvin, Celsius, Rankine, Fahrenheit | T |
+ | Angle [not base]  | Degree, Radian | A |
  ||
- | ElectricCurrent   | Ampere, Abampere, Statampere, Edison, auCurrent
- | SubstanceAmount   | Mole, Entities, StandardCubicFoot, StandardCubicMeter
- | LuminousIntensity | Candela, Candle, Carcel, Hefner, Violle
+ | ElectricCurrent   | Ampere, Abampere, Statampere, Edison, auCurrent |C | 
+ | SubstanceAmount   | Mole, Entities, StandardCubicFoot, StandardCubicMeter | a |
+ | LuminousIntensity | Candela, Candle, Carcel, Hefner, Violle | I |
 
 ## Derived Units
- | Derived Dimension    | SI Derived Unit 
- |----------------------|-------------------------------|
- | area	                | square meter	 m^2
- | volume	        | cubic meter	m^3
- | speed, velocity	| meter per second	m/s
- | acceleration	        | meter per second squared  	m/s^2
- | wave number	        | reciprocal meter	m^-1
- | mass density	        | kilogram per cubic meter	kg/m^3
- | specific volume	| cubic meter per kilogram	m^3/kg
- | current density	| ampere per square meter	A/m^2
- | magnetic field strength	| ampere per meter	A/m
- | amount-of-substance concentration	| mole per cubic meter	mol/m^3
- | luminance	        | candela per square meter	cd/m^2
- | mass fraction	| kilogram per kilogram, which may be represented by the number 1	kg/kg = 1
+  | Derived Dimension    |M|L|t|T|A|C|a|I| SI Derived Unit 
+ |----------------------|-|-|-|-|-|-|-|-|-----------------|
+ | area	                |0|2|0|0|0|0|0|0| square meter	 m^2
+ | volume	        |0|3|0|0|0|0|0|0| cubic meter	m^3
+ | speed, velocity	|0|1|-1|0|0|0|0|0| meter per second	m/s
+ | acceleration	        |0|1|-2|0|0|0|0|0| meter per second squared  	m/s^2
+ | wave number	        |0|-1|0|0|0|0|0|0| reciprocal meter	m^-1
+ | mass density	        |1|-3|0|0|0|0|0|0| kilogram per cubic meter	kg/m^3
+ | specific volume	|-1|3|0|0|0|0|0|0| cubic meter per kilogram	m^3/kg
+ | force                |1|1|-2|0|0|0|0|0| newton 
+ | power                |1|2|-3|0|0|0|0|0| watt 
+ | pressure             |1|-1|-2|0|0|0|0|0| Pascal
+ | energy               |1|2|-2|0|0|0|0|0| Joule -- work, torque, quantity of heat
+ | current density	|0|-2|0|0|0|1|0|0| ampere per square meter	A/m^2
+ | magnetic field strength|0|-1|0|0|0|1|0|0| ampere per meter	A/m
+ | amount-of-substance concentration	|0|0|-3|0|0|0|1|0| mole per cubic meter	mol/m^3
+ | luminance	        |0|-2|0|0|0|0|0|1| candela per square meter	cd/m^2
+ | mass fraction	|0|0|0|0|0|0|0|0| kilogram per kilogram, which may be represented by the number 1 kg/kg = 1
 
 ## Dimensions
 
