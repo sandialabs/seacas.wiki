@@ -106,3 +106,4 @@ The units system would be specified as a `global attribute`. There will be only 
 ### Extensions:
 * Would be possible to add offset and scale on a per-variable basis.  Value would be `val = db_val * scale + offset`.  Would this be done by library, or library client?
 * Is there a need to override the units system on a specific variable.  For example, default is in "SI", but a specific variable is in "feet".  This is not desirable as it removes consistency from the database.
+* Should the "english" systems have an option to use "Kelvin" as the temperature unit.  Is "Rankine" used?
