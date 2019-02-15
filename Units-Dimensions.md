@@ -14,7 +14,7 @@
 
 ## Derived Units
   | Derived Dimension    |M|L|t|T|A|C|a|I| SI Derived Unit 
- |----------------------|-|-|-|-|-|-|-|-|-----------------|
+ |----------------------|-:|-:|-:|-:|-:|-:|-:|-:|-----------------|
  | area	                |0|2|0|0|0|0|0|0| square meter	 m^2
  | volume	        |0|3|0|0|0|0|0|0| cubic meter	m^3
  | speed, velocity	|0|1|-1|0|0|0|0|0| meter per second	m/s
@@ -38,7 +38,7 @@
 
 ## Unit Systems
 | system  | mass | length | time | temperature | angle |
-|---------|------|--------|------|-------------|-------|
+|:-------:|:----:|:------:|:----:|:-----------:|:-----:|
 |**si**      | kilogram| meter| second | degK     | radian|
 |**cgs**     | gram |centimeter| second | degK    | radian|
 |**cgs-ev**  | gram |centimeter| second | eV      | radian|  
@@ -52,7 +52,7 @@
 
 An Exodus file will have a single consistent set of units which can either be specified by the eight individual units for each dimension (mass, length, time, temperature, angle, electric current, substance amount, and luminous intensity) or the specification of a predefined units system (si, cgs, cgs-ev, shock, swap, ft-lbf-s,   ft-lbm-s, in-lbf-s). 
 
-Each variable within the Exodus file will have an optional specification of the dimensionality of the data by defining the exponents associated with each of the fundamental units.  The exponents will be real (floating point) values to permit non-integral exponents.
+Each variable within the Exodus file will have an optional specification of the dimensionality of the data by defining the exponents associated with each of the fundamental units.  The exponents will be 32-bit integers no matter what size integers are used for data in the file.
 
 The _units_ for a particular variable can be derived from the _unit system_ of the file combined with the _dimensional exponents_ of the variable.  As an example:
  * File unit system is "SI"
@@ -79,7 +79,12 @@ Need to query number of units defined (five or eight), could do with `ex_inquire
 * `ex_get_units(int exoid, int &count, char **units)`
 
 ### Variable dimensional exponents
-* `ex_put_dimensional_exponents(int exoid, entity_type, int index, int *exponents)` **Do we need real exponents**
+* `ex_put_dimensional_exponents(int exoid, entity_type, int index, int *exponents)`
+  * The `index` is a 1-based index to the defined variables of that type.
+  * -[ ] Need to figure out how to represent this since all block/set variables do not exist for all blocks or sets.  Truth table can help, but it is optional and if it doesn't exist, the `var` is created when data is first output to is which is too late for this...  Unless the exponents are stored internally by the library and then when the variable is created, we check whether they are defined for this variable and if so, they are applied to the newly created `var`
+* `ex_put_coord_dimensional_exponents(int exoid, int index, int *exponents)`
+  * If `index` is `0` it applies to all `ndim` coordinates; otherwise it is a value from 1 to `ndim` specifying a specific coordinate. 
+  * If the user specifies a units system for the file, but does not define the dimensional exponents for the coordinates, they will default to `length`.
 
 ## CDF Representation
 
@@ -108,6 +113,7 @@ The units system would be specified as a `global attribute`. There will be only 
 ```
 
 ### Extensions:
-* Would be possible to add offset and scale on a per-variable basis.  Value would be `val = db_val * scale + offset`.  Would this be done by library, or library client?
-* Is there a need to override the units system on a specific variable.  For example, default is in "SI", but a specific variable is in "feet".  This is not desirable as it removes consistency from the database.
-* Should the "english" systems have an option to use "Kelvin" as the temperature unit.  Is "Rankine" used?
+* -[ ] Would be possible to add offset and scale on a per-variable basis.  Value would be `val = db_val * scale + offset`.  Would this be done by library, or library client?
+* -[ ] Is there a need to override the units system on a specific variable.  For example, default is in "SI", but a specific variable is in "feet".  This is not desirable as it removes consistency from the database.
+* -[ ] Should the "english" systems have an option to use "Kelvin" as the temperature unit.  Is "Rankine" used?
+* -[ ] Is there a need to provide real dimensional exponents, or is integer the 99% solution.
