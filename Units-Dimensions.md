@@ -24,8 +24,9 @@
  | specific volume	|-1|3|0|0|0|0|0|0| cubic meter per kilogram	m^3/kg
  | force                |1|1|-2|0|0|0|0|0| newton 
  | power                |1|2|-3|0|0|0|0|0| watt 
- | pressure             |1|-1|-2|0|0|0|0|0| Pascal
- | energy               |1|2|-2|0|0|0|0|0| Joule -- work, torque, quantity of heat
+ | pressure, stress     |1|-1|-2|0|0|0|0|0| Pascal
+ | energy, work, torque |1|2|-2|0|0|0|0|0| Joule 
+ | quantity of heat     |1|2|-2|0|0|0|0|0| Joule
  | current density	|0|-2|0|0|0|1|0|0| ampere per square meter	A/m^2
  | magnetic field strength|0|-1|0|0|0|1|0|0| ampere per meter	A/m
  | amount-of-substance concentration	|0|0|-3|0|0|0|1|0| mole per cubic meter	mol/m^3
