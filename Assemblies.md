@@ -1,53 +1,56 @@
 
 
-### NOTE:
-The logical name of this concept would be `group`, but there is already an experimental `group` use in Exodus which use the NetCDF group implementation.  This grouping is basically a hierarchy of Exodus (NetCDF) files inside an Exodus file.  This `group` has never been officially released and I am probably the only one to use it, so an option would be to rename the existing Exodus experimental `group` to be `file_group` or `db_group` and then use `group` instead of `assembly`.
+**NOTE:** The logical name of this concept would be `group`, but there is already an experimental `group` use in Exodus which use the NetCDF group implementation.  
 
-For now, the exodus grouping concept will be called `assembly`
+The existing experimental grouping concept is basically a hierarchy of Exodus (NetCDF) files inside an Exodus file.  This `group` has never been officially released and I am probably the only one to use it, so an option would be to rename the existing Exodus experimental `group` to be `file_group` or `db_group` and then use `group` instead of `assembly`.
 
-## Motivation
-Currently, the primary "grouping" entity in an exodus model is an element block which describes  a collection of one or more elements of homogenous topology (i.e., all hexes or all tets or all quads). The model also contains nodes, and various sets and blocks consisting of nodes, edges, faces, and elements; however, the element block is the primary grouping mechanism.  
+**For now, the exodus grouping concept will be called `assembly`**
 
-As model complexity increases, a mesh (or exodus model) can contain hundreds to thousands of element blocks.  As geometric model complexity increases, it may be necessary to split geometric volumes into multiple "meshable volumes" each of which becomes an individual element block.  It can become very difficult for an analyst to remember the mapping from element blocks back to the geometric volume in the solid model.
+# Motivation
+Currently, the primary "grouping" entity in an exodus model is an element block which describes  a collection of one or more elements of homogenous topology (i.e., all hexes or all tets or all quads). The model also contains a global "block" of nodes, and various sets and blocks consisting of nodes (sets only), edges, faces, and elements; however, the element block is the primary grouping mechanism.  
 
-Another issue is that the assembly hierarchy in the original solid model or geometry is lost in the exodus file where there is simply a bunch of element blocks. 
+As model complexity increases, a mesh (or exodus model) can contain tens to hundreds to thousands of element blocks.  As geometric model complexity increases, it may be necessary to split geometric volumes into multiple "meshable volumes" each of which becomes an individual element block (for example a complicated volume may be mostly meshable using hexes, but may in addition have a few areas that require tets and then some transition wedges from the tets to hexes.  Since element blocks are homogenous topology, that volume would consist of at least three element blocks).  It can become very difficult for an analyst to remember the mapping from element blocks back to the geometric volume in the solid model.
 
-The `assembly` concept described herein is an attempt to solve both of these issues in the exodus model.  An assembly will be a homogenous collection of one or more element blocks OR one or more assemblies.  Note that a mixed collection of element blocks AND assemblies is not allowed. [may be relaxed depending on representation chosen in file].  An assembly cannot contain itself, either directly or indirectly. 
+Another issue is that the assembly hierarchy in the original solid model or geometry is lost in the exodus file where there is simply a flat list of element blocks. 
+
+The `assembly` concept described herein is an attempt to solve these issues in the exodus model.  An assembly will be a homogenous collection of one or more element blocks OR one or more assemblies.  Note that a mixed collection of element blocks AND assemblies is not allowed. An assembly cannot contain itself, either directly or indirectly. 
 
 An assembly will have:
 * Member list. Either:
-  * list of element blocks belonging to assembly
-  * list of assemblies belonging to the assembly.
+  * non-empty list of element blocks belonging to assembly
+  * non-empty list of assemblies belonging to the assembly.
 * unique id (required, positive, unique among assemblies)
 * unique name (required, unique among all blocks/sets/assemblies)
-* one or more named attributes (optional)
+* zero or more named attributes (optional)
   * attribute is per assembly, not a value for each entity in the assembly.
   * attribute can be of any supported NetCDF type (integer, char*, double)
-  * [future] Also add to other blocks and sets.
-* transient data, one or more real variables which are output on each timestep. (optional)
+  * [future] Also add named entity attributes to other blocks and sets.
+* transient data, zero or more named real variables which are output on each timestep. (optional)
   * The variables can be unique to a specific assembly
   * Not all variables must be on all assemblies.
+  * Names _should_ be unique across all transient variable names in the model.
   * Value is _per assembly_, not per entity in the assembly. Reduction variable
-  * [future] Also add _reduction variables_ to other blocks and sets.
+  * [future] Also add _transient reduction variables_ to other blocks and sets.
 
 _Note that although the `assembly` feature will represent a directed acyclic graph of assemblies / element blocks, the exodus file might not know how to manipulate this graph or do any queries based on the graph. Exodus might not know about parent-child relations or roots or leaves of the tree/graph.  The structure of this graph; however, will be able to be constructed based on the data stored in the file._
 
 _Note that, conceptually, there is a "global assembly" which contains all element blocks in the model.  The current "global variables" are in essence the reduction variables for this global assembly.  Not sure yet if this provides any benefit in the implementation..._
 
-_Note. If the assembly structure defines a tree, then each assembly / element block will be in at most one assembly.  We could then define an assembly tree just by specifying an optional parent for element block and assembly.  Could require a single root or have a _forest of trees_ with multiple roots.  If we use a directed acyclic graph, then need to represent each assembly by its explicit membership list._
+* An assembly or element block can be in multiple assemblies.  The structure is a _directed acyclic graph_
+* Assemblies will be homogenous -- all member of a specific assembly will be **all** element blocks or **all** assemblies.
 
 ## Undecided
-* Can an assembly or element block be in more than one assembly.  Is this a tree or a graph?
-  * There seem to be benefits to using a graph -- assembly or element block can be in multiple assemblies.
-* Is there a benefit to supporting non-homogenous assemblies -- containing BOTH assemblies and element blocks.
-  * Assemblies will be homogenous.
 * Do we need to include other entity types (node sets, side sets, ...) in the assemblies [I would prefer just element blocks]
   * There are benefits to allowing assemblies of side sets, especially if move to using the [Block Dominant](https://github.com/gsjaardema/seacas/wiki/Block-Dominant) models.
+  * Will look at implementation to determine how much complication this adds.
+  * What is _homogenous_ in this case.  Can an assembly contain an "assembly of element blocks" and an "assembly of sidesets" or is that a non-homogenous collection...?
 
-## API
+# API
 
 ### Determine number of assemblies on an exodus file:
- * `int num_assembly = ex_inquire_int(exoid, EX_INQ_ASSEMBLY);`
+```c
+ int num_assembly = ex_inquire_int(exoid, EX_INQ_ASSEMBLY);
+```
 
 ### Define number of assemblies which will be defined in an exodus file:
 The `ex_init_params` struct will be extended with an additional field `int64_t num_assembly;`
@@ -59,10 +62,12 @@ _Note that possible that an older code will not know about added struct field an
 _NOTE: Assembly names can also be set and queried via the `ex_put_assemblies` and `ex_get_assemblies` functions._
 
 May only be called after call to `ex_put_init_ext()` for output file.
-* `ex_put_name(exoid, EX_ASSEMBLY, assembly_id, name);`
-* `ex_put_names(exoid, EX_ASSEMBLY,  names[]);`
-* `ex_get_name(exoid, EX_ASSEMBLY, assembly_id, name);`
-* `ex_get_names(exoid, EX_ASSEMBLY,  names[]);`
+```c
+ ex_put_name(exoid, EX_ASSEMBLY, assembly_id, name);
+ ex_put_names(exoid, EX_ASSEMBLY,  names[]);
+ ex_get_name(exoid, EX_ASSEMBLY, assembly_id, name);
+ ex_get_names(exoid, EX_ASSEMBLY,  names[]);
+```
 
 ### Define and output assembly
 ```c
@@ -131,17 +136,27 @@ _NOTE: This type of attribute (value on entity instead of value per entities mem
 
 _NOTE: Need a better name or way of distinguishing from the attributes which are currently supported in Exodus._
  * define and output a double attribute 
-   * `ex_put_double_attribute(exoid, EX_ASSEMBLY, id, name, num_values, values)`
- * define and output an integer attribute 
-   * `ex_put_integer_attribute(exoid, EX_ASSEMBLY, id, name, num_values, values)` 
+```c
+   ex_put_double_attribute(exoid, EX_ASSEMBLY, id, name, num_values, values);
+```
+ * define and output an integer attribute
+```c
+   ex_put_integer_attribute(exoid, EX_ASSEMBLY, id, name, num_values, values);
+```
    * [The size of the integers used in `values` is based on int-size of the database]
  * define and output a text attribute....
-   * `ex_put_text_attribute(exoid, EX_ASSEMBLY, id, name, num_values, char **values)`
+```c
+   ex_put_text_attribute(exoid, EX_ASSEMBLY, id, name, num_values, char **values);
+```
  * Query number of attributes on an assembly
  * Query names, types, size/length, values of attributes on an assembly
-   * `ex_get_attributes(exoid, EX_ASSEMBLY, *ex_attribute)`
+```c
+   ex_get_attributes(exoid, EX_ASSEMBLY, *ex_attribute);
+```
  * Query name, type, size/length, and value of a specific attribute on an assembly
-   * `ex_get_attribute(exoid, EX_ASSEMBLY, id, att_index, ex_attribute)`
+```c
+   ex_get_attribute(exoid, EX_ASSEMBLY, id, att_index, ex_attribute);
+```
 
 The `ex_attribute` argument is a struct similar to:
 ```c
@@ -157,26 +172,33 @@ typedef struct ex_attribute
 _NOTE: is there benefit to getting all attribute names/types/size in single call, or can we simplify API and just provide the query of individual attribute.  Can do this in single call if only fill in non-NULL arguments_
 
 ### Define/Query number of variables on an assembly
- * `ex_put_variable_param(exoid, EX_ASSEMBLY, num_variables)`
- * `ex_put_all_var_param_ext(exoid, &variable_params)`
- * `ex_get_variable_param(exoid, EX_ASSEMBLY, &num_variables)`
+```c
+ ex_put_variable_param(exoid, EX_ASSEMBLY, num_variables);
+ ex_put_all_var_param_ext(exoid, &variable_params);
+ ex_get_variable_param(exoid, EX_ASSEMBLY, &num_variables);
+```
 
 Can also define and query the assembly truth table which will specify which variables are defined on which assemblies.  Note that there will be a value written to and read from the database for all variables on all assemblies, but only the values corresponding to a defined variable will be valid values.  This is done so that we can access the chunk of `num_vars * num_assemblies` in a single write/read per timestep instead of doing `num_vars * num_assemblies` individual writes.  [Is it possible / wanted to write / read the variables on an assembly by assembly basis...]
 
 ### Define / Query names of variables on an assembly
- * `ex_put_variable_names(exoid, EX_ASSEMBLY, num_variables, names)`
- * `ex_get_variable_names(exoid, EX_ASSEMBLY, num_variables, names)`
- * `ex_put_variable_name(exoid, EX_ASSEMBLY, index, name)`
- * `ex_get_variable_name(exoid, EX_ASSEMBLY, index, name)`
-
+```c
+ ex_put_variable_names(exoid, EX_ASSEMBLY, num_variables, names);
+ ex_get_variable_names(exoid, EX_ASSEMBLY, num_variables, names);
+ ex_put_variable_name(exoid, EX_ASSEMBLY, index, name);
+ ex_get_variable_name(exoid, EX_ASSEMBLY, index, name);
+```
 ### Write / Read data for assembly variable(s) at a time step
 All variables for all assemblies at one time:
-  * `ex_put_var(exoid, step, EX_ASSEMBLY, 0, 0, num_assem_vars, values)`
-  * `ex_get_var(exoid, step, EX_ASSEMBLY, 0, 0, num_assem_vars, values)`
+```c
+  ex_put_var(exoid, step, EX_ASSEMBLY, 0, 0, num_assem_vars, values);
+  ex_get_var(exoid, step, EX_ASSEMBLY, 0, 0, num_assem_vars, values);
+```
 
 All variables for a single assembly (with id `id`): 
-  * `ex_put_var(exoid, step, EX_ASSEMBLY, id, id, num_assem_vars, values)`
-  * `ex_put_var(exoid, step, EX_ASSEMBLY, id, id, num_assem_vars, values)`
+```c
+  ex_put_var(exoid, step, EX_ASSEMBLY, id, id, num_assem_vars, values);
+  ex_put_var(exoid, step, EX_ASSEMBLY, id, id, num_assem_vars, values);
+```
 
 [Not sure which or both of these should be supported.  Need to distinguish somehow whether client is specifying all assemblies, or only a specific assembly.  For blocks and sets, the first argument following type is variable index and the second is the entity id.  Above I am using convention that if index is 0, then we are accessing all variables on all assemblies.  In second use, using the convention that if index and id match and are non-zero, then specifying all values on a certain assembly.  Is this flexibility worth the complexity...]
 
@@ -208,16 +230,6 @@ There are a few ways to represent an assembly:
  |A2|element |  2  | 20, 40  |
  |A3|assembly|  2  | 11, 22  |
 
-* If we have a tree or forest instead of a directed graph, then each element block and assembly would have an optional attribute listing the id of the assembly it is a member of. 
-
- |  |parent|
- |--|------|
- |E1| 11   |
- |E2| 22   |
- |E3| 11   |
- |E4| 22   |
- |A1| 33   |
- |A2| 33   |
 
 ## CDF Representation options
 ```properties
