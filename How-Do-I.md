@@ -17,6 +17,9 @@ How Do I
   * grepos … `delete step 1 to 29`
   * algebra … `save all<newline>nintv 1`
   * epu -- `epu -auto -steps LAST {filename.##.00}` (If files are decomposed for parallel)
+  * io_shell -- `io_shell --Minimum_Time {time}`
+* ### Delete all timesteps from an exodus file
+  * `io_shell --delete_timesteps {in_file} {out_file}`
 * ### write an input file that can be read by `{codename}`.
   * You can just redirect input:   `{codename} < {input_file}`
 * ### Determine which element blocks are adjacent (share nodes) or which sidesets touch which element blocks?
