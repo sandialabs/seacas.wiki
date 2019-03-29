@@ -7,3 +7,5 @@ Mark S. Shephard. 2000. Meshing environment for geometry-based analysis. Interna
 Engrg. 47, 1–3 (jan 2000), 169–190.
 
 https://www.scorec.rpi.edu/REPORTS/2015-4.pdf
+
+https://scorec.rpi.edu/pumi/PUMI.pdf
