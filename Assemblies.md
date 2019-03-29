@@ -37,7 +37,10 @@ _Note that although the `assembly` feature will represent a directed acyclic gra
 _Note that, conceptually, there is a "global assembly" which contains all element blocks in the model.  The current "global variables" are in essence the reduction variables for this global assembly.  Not sure yet if this provides any benefit in the implementation..._
 
 * An assembly or element block can be in multiple assemblies.  The structure is a _directed acyclic graph_
-* Assemblies will be homogenous -- all member of a specific assembly will be **all** element blocks or **all** assemblies.
+* Assemblies will be homogenous -- all members of a specific assembly will be **all** element blocks or **all** assemblies.
+
+# Parallel
+  The assembly data will be replicated on all processors--Each processor will have the same data.
 
 ## Undecided
 * Do we need to include other entity types (node sets, side sets, ...) in the assemblies [I would prefer just element blocks]
@@ -45,7 +48,8 @@ _Note that, conceptually, there is a "global assembly" which contains all elemen
   * Will look at implementation to determine how much complication this adds.
   * What is _homogenous_ in this case.  Can an assembly contain an "assembly of element blocks" and an "assembly of sidesets" or is that a non-homogenous collection...?
 
-# API
+# C API
+ * Will also have to provide wrapper functions for the fortran API.
 
 ### Determine number of assemblies on an exodus file:
 ```c
@@ -324,3 +328,8 @@ Applications will need to be modified to support assemblies.  Unless noted below
    * EXPLORE: Scope what is needed to show assembly structure. 
    * GREPOS: what is needed to replicate assembly structure to output file. 
    * APREPRO: Is there a benefit to having aprepro access to assembly data.
+
+# Creation / Modification of Assemblies
+ * [ ] Could modify grepos to add assembly information to the output file
+ * [ ] Could modify io_shell
+ * [ ] Create new application which adds assembly information to existing file without rewriting.
