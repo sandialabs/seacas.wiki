@@ -17,3 +17,6 @@ EXODUS_EXPORT int ex_get_group_id(int parent_id, const char *group_name, int *gr
 EXODUS_EXPORT int ex_get_group_ids(int parent_id, int *num_groups, int *group_ids);
 #define EX_NOTROOTID -1002    /**< file id is not the root id; it is a subgroup id */
 ```
+
+## See Also:
+[Efficient Storage of Adaptive Topological Meshes](https://scorec.rpi.edu/~dibanez/mds.pdf)
