@@ -53,3 +53,17 @@ This will make the job run significantly faster.
 
 The other modification is that if epu is built in a parallel build and is run via "mpirun" or "mpiexec", then epu will behave as if the `-subcycle {np}` option were specified and will run `{np}`
 joins simultaneously followed by a single run on processor 0 to join the files output from the `subcycle` runs.
+
+### Change the timestep time on a large database
+> I have a large mesh with a single time stamp with a time value of 0.05. I would rather have the initial time be 0.0 to make an initial condition restart simpler. What is the easiest way to change the exodus result from `time_whole = 0.05` to `time_whole = 0.0`?  I would rather not copy the entire file if possible.
+
+The simplest method is using the `exodus.py` Python Exodus interface:
+``` 
+#!/usr/bin/env python
+import exodus
+ 
+e = exodus.exodus('your_filename_here', array_type = 'ctype', mode=’a’)
+e.put_time(1, 0.0) #argument is step number (1-based) and time at that step.
+e.close()
+```
+This will update the file in place so is efficient for large files.
