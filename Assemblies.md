@@ -116,12 +116,11 @@ Defines and outputs an assembly with id `id` and name `name` consisting of `enti
    int name_len = ex_inquire_int(exoid, EX_INQ_DB_MAX_USED_NAME_LENGTH);
    struct ex_assembly assemblies[num_assembly];
    for (int i=0; i < num_assembly; i++) {
-      assemblies[i].id = ids[i];
       assemblies[i].entity_list = NULL;
       assemblies[i].name = malloc(name_len + 1);
    } 
    /* Get parameters for all assemblies, but not entity_list */
-   ex_get_assemblies(exoid, num_assembly, assemblies);
+   ex_get_assemblies(exoid, assemblies);
 
    for (i = 0; i < num_assembly; i++) {
       int entity_count = assemblies[i].entity_count;
@@ -129,7 +128,7 @@ Defines and outputs an assembly with id `id` and name `name` consisting of `enti
    }
 
    /* Now get the entity_lists */
-   ex_get_assemblies(exoid, num_assembly, assemblies);
+   ex_get_assemblies(exoid, assemblies);
 ```
 
 
