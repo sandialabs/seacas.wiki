@@ -146,7 +146,7 @@ _NOTE: Need a better name or way of distinguishing from the attributes which are
  * define and output multiple attributes
 ```c
    ex_attribute attributes[10];
-   /* ... Initialize `attributes`
+   /* ... Initialize `attributes` */
    ex_put_attributes(exoid, 10, attributes);
 ```
 
