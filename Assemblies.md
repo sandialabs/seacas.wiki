@@ -161,22 +161,37 @@ _NOTE: Need a better name or way of distinguishing from the attributes which are
    * [The size of the integers used in `values` is based on int-size of the database]
  * define and output a text attribute....
 ```c
-   ex_put_text_attribute(exoid, EX_ASSEMBLY, id, name, num_values, char **values);
+   ex_put_text_attribute(exoid, EX_ASSEMBLY, id, name, char *values);
 ```
  * Query number of attributes on an assembly
- * Query names, types, size/length, values of attributes on an assembly
 ```c
-   ex_get_attributes(exoid, EX_ASSEMBLY, *ex_attribute);
+   int num_attr = ex_get_attribute_count(exoid, EX_ASSEMBLY, id);
 ```
- * Query name, type, size/length, and value of all attributes on the specified entity (ASSEMBLY 100)
+ * Query names, types, size/length, values of all attributes on an assembly
+```c
+   int num_attr = ex_get_attribute_count(exoid, EX_ASSEMBLY, id);
+   ex_attribute attributes[num_attr];
+   ex_get_attributes(exoid, EX_ASSEMBLY, id, attributes);
+```
+ * Get values of all attributes on the specified entity (ASSEMBLY 100)
 ```c
    int count = ex_get_attribute_count(exoid, EX_ASSEMBLY, 100)
-   ex_attributes[count];
-   ex_get_attribute_param(exoid, EX_ASSEMBLY, 100, ex_attributes);
+   ex_attribute attributes[count];
+   ex_get_attribute_param(exoid, EX_ASSEMBLY, 100, attributes);
    /* ... iterate each attribute in `attributes` and allocate space to store values */
 
-   /* Get attribute values for all attributes listed in `ex_attributes` */
-   ex_get_attributes(exoid, count, ex_attributes);
+   /* Get attribute values for all attributes listed in `attributes` */
+   ex_get_attributes(exoid, count, attributes);
+```
+ * Get value of specific attribute on the specified entity (ASSEMBLY 100)
+```c
+   int count = ex_get_attribute_count(exoid, EX_ASSEMBLY, 100)
+   ex_attribute attributes[count];
+   ex_get_attribute_param(exoid, EX_ASSEMBLY, 100, attributes);
+   /* ... allocate space on specific attribute to store values */
+   attributes[3].values = calloc(attributes[3].value_count, sizeof(double));
+   /* Get attribute values for attribute at index 3 */
+   ex_get_attribute(exoid, attributes[3]);
 ```
 
 The `ex_attribute` argument is a struct similar to:
