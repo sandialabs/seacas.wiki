@@ -24,7 +24,7 @@ An assembly will have:
 * zero or more named attributes (optional)
   * attribute is per assembly, not a value for each entity in the assembly.
   * attribute can be of any supported NetCDF type (integer, char*, double)
-  * [future] Also add named entity attributes to other blocks and sets.
+  * Also add named entity attributes to other blocks and sets and GLOBAL.
 * transient data, zero or more named real variables which are output on each timestep. (optional)
   * The variables can be unique to a specific assembly
   * Not all variables must be on all assemblies.
@@ -38,15 +38,15 @@ _Note that, conceptually, there is a "global assembly" which contains all elemen
 
 * An assembly or element block can be in multiple assemblies.  The structure is a _directed acyclic graph_
 * Assemblies will be homogenous -- all members of a specific assembly will be **all** element blocks or **all** assemblies.
+* An assembly or element block can appear multiple times in a single assembly.  Potentially useful for a part containing multiple copies of a part -- perhaps offset for each instance.  Example is a bolt circle of multiple instances of the same bolt each offset by a specified angle from a specified center point.
 
 ### Parallel
   The assembly data will be replicated on all processors--Each processor will have the same data.
 
 ## Undecided
-* Do we need to include other entity types (node sets, side sets, ...) in the assemblies [I would prefer just element blocks]
+* As implemented, any entity type can be in an assembly.  Must be homogenous type within an assembly.
   * There are benefits to allowing assemblies of side sets, especially if move to using the [Block Dominant](https://github.com/gsjaardema/seacas/wiki/Block-Dominant) models.
-  * Will look at implementation to determine how much complication this adds.
-  * What is _homogenous_ in this case.  Can an assembly contain an "assembly of element blocks" and an "assembly of sidesets" or is that a non-homogenous collection...?
+  * What is _homogenous_ in this case.  Can an assembly contain an "assembly of element blocks" and an "assembly of sidesets" or is that a non-homogenous collection...?  As implemented, can have an assembly containing an assembly of element blocks and an assembly of sidesets.
 
 # C API
  * Will also have to provide wrapper functions for the fortran API.
@@ -138,6 +138,18 @@ An assembly `attribute` is similar to an IOSS property consisting of a name, a t
 _NOTE: This type of attribute (value on entity instead of value per entities members, for example nodes in a nodeset) will also be added to the other entity types (blocks and sets) when implemented for assemblies._
 
 _NOTE: Need a better name or way of distinguishing from the attributes which are currently supported in Exodus._
+ * define and output an attribute
+```c
+   ex_attribute attribute = {EX_ASSEMBLY, 100, "Offset", EX_DOUBLE, 3, {1.1, 2.2, 3.3}};
+   ex_put_attribute(exoid, attribute);
+```
+ * define and output multiple attributes
+```c
+   ex_attribute attributes[10];
+   /* ... Initialize `attributes`
+   ex_put_attributes(exoid, 10, attributes);
+```
+
  * define and output a double attribute 
 ```c
    ex_put_double_attribute(exoid, EX_ASSEMBLY, id, name, num_values, values);
@@ -156,17 +168,25 @@ _NOTE: Need a better name or way of distinguishing from the attributes which are
 ```c
    ex_get_attributes(exoid, EX_ASSEMBLY, *ex_attribute);
 ```
- * Query name, type, size/length, and value of a specific attribute on an assembly
+ * Query name, type, size/length, and value of all attributes on the specified entity (ASSEMBLY 100)
 ```c
-   ex_get_attribute(exoid, EX_ASSEMBLY, id, att_index, ex_attribute);
+   int count = ex_get_attribute_count(exoid, EX_ASSEMBLY, 100)
+   ex_attributes[count];
+   ex_get_attribute_param(exoid, EX_ASSEMBLY, 100, ex_attributes);
+   /* ... iterate each attribute in `attributes` and allocate space to store values */
+
+   /* Get attribute values for all attributes listed in `ex_attributes` */
+   ex_get_attributes(exoid, count, ex_attributes);
 ```
 
 The `ex_attribute` argument is a struct similar to:
 ```c
 typedef struct ex_attribute
 {
-  char  *name; /* not accessed if NULL */
-  ???   type; /* int, double, text */
+  ex_entity_type entity_type,
+  ex_entity_id   entity_id,
+  char  name[EX_MAX_NAME];
+  ex_type type; /* EX_INTEGER, EX_DOUBLE, EX_CHAR */
   int   value_count;
   void* values; /* not accessed if NULL */
 } ex_attribute;
