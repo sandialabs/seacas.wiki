@@ -6,7 +6,7 @@ Welcome to the seacas wiki!
 
 
 ## Potential extensions to Exodus format
- * [ ] [Assemblies](https://github.com/gsjaardema/seacas/wiki/Assemblies) Also known as _Groups_
+ * [x] [Assemblies](https://github.com/gsjaardema/seacas/wiki/Assemblies) Also known as _Groups_
  * [Units / Dimensions](https://github.com/gsjaardema/seacas/wiki/Units-Dimensions)
  * [Block-Dominant Models](https://github.com/gsjaardema/seacas/wiki/Block-Dominant) 
    * (node block per element block with explicit contiguous node lists between blocks)
