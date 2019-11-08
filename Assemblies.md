@@ -352,26 +352,26 @@ variables:
 ```
 ## Additional Changes
 ### IOSS
-* Add an `Assembly` Ioss::GroupingEntity class
-* Read assembly information from Exodus file and create the assembly graph in an Ioss Region.
-* IOSS will know parent/child information so could support graph-structure queries.
-* Client can modify assembly structure which will be persisted to the output database.
+* [ ] Add an `Assembly` Ioss::GroupingEntity class
+* [ ] Read assembly information from Exodus file and create the assembly graph in an Ioss Region.
+* [ ] IOSS will know parent/child information so could support graph-structure queries.
+* [ ] Client can modify assembly structure which will be persisted to the output database.
   * Modifying assembly structure of an input database will not modify structure in existing exodus file.
 
 ### SEACAS Applications
 Applications will need to be modified to support assemblies.  Unless noted below, a SEACAS application will not know about assemblies or replicate them to an output file the application creates (i.e., assembly information will be lost).
- * EPU: Assume assembly structure the same on all processor files; replicate to the output file(s)
- * CONJOIN: Assembly structure in the first database will be replicated to output file.  If any part subsetting, then the part will be removed from any assemblies it was in.
- * EJOIN: Output file will have merged assemblies from input files. 
+ * [ ] EPU: Assume assembly structure the same on all processor files; replicate to the output file(s)
+ * [ ] CONJOIN: Assembly structure in the first database will be replicated to output file.  If any part subsetting, then the part will be removed from any assemblies it was in.
+ * [ ] EJOIN: Output file will have merged assemblies from input files. 
    * Maybe create new assembly consisting of element blocks from each input file to make it easy to see where blocks came from...
- * EXODIFF: Can do diff of assembly attributes and transient data.
- * IO_INFO: Show assembly graph.
- * IO_SHELL: replicate to output file.
+ * [ ] EXODIFF: Can do diff of assembly attributes and transient data.
+ * [ ] IO_INFO: Show assembly graph.
+ * [ ] IO_SHELL: replicate to output file.
 
  * Scoping Needed:
-   * EXPLORE: Scope what is needed to show assembly structure. 
-   * GREPOS: what is needed to replicate assembly structure to output file. 
-   * APREPRO: Is there a benefit to having aprepro access to assembly data.
+   * [ ] EXPLORE: Scope what is needed to show assembly structure. 
+   * [ ] GREPOS: what is needed to replicate assembly structure to output file. 
+   * [ ] APREPRO: Is there a benefit to having aprepro access to assembly data.
 
 ### Creation / Modification of Assemblies
  * [ ] Could modify grepos to add assembly information to the output file
