@@ -60,7 +60,13 @@ _Note that, conceptually, there is a "global assembly" which contains all elemen
 The `ex_init_params` struct will be extended with an additional field `int64_t num_assembly;`
 The call to the `ex_put_init_ext()` function with that struct will then define the number of assemblies.
 
-_Note that possible that an older code will not know about added struct field and therefore will not initialize it so it is possible that uninitialized value will result in large number of unintended assemblies.  Maybe add a function which enables use of assemblies (and future extensions).  If not set, then the assembly field is ignored..._
+### Enable use of assemblies in created file
+Older codes will not know about added `num_assembly` field in the `ex_init_params` struct and therefore will not initialize it so it is possible that uninitialized value will result in garbage number of unintended assemblies.  To avoid this for assemblies (and future added features), the client that wants to use assembiles in a created file must call the `ex_set_option()` function to enable this feature. 
+```c
+  ex_set_option(exoid, EX_OPT_ENABLE_FEATURE, EX_ENABLE_ASSEMBLY);
+```
+If this is not called and the client attempts to define or use assemblies, the library will throw an error.
+Note that it is OK to set this option even if the file contains no assemblies; it just informs the library that the client knows that assemblies have been added to the exodus library.
 
 ### Get / Put names of all assemblies or an individual assembly:
 _NOTE: Assembly names can also be set and queried via the `ex_put_assemblies` and `ex_get_assemblies` functions._
