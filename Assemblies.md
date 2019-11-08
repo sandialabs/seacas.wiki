@@ -177,10 +177,12 @@ _NOTE: Need a better name or way of distinguishing from the attributes which are
 ```c
    int count = ex_get_attribute_count(exoid, EX_ASSEMBLY, 100)
    ex_attribute attributes[count];
+   memset(attributes, 0, sizeof(ex_attribute)*count);
    ex_get_attribute_param(exoid, EX_ASSEMBLY, 100, attributes);
-   /* ... iterate each attribute in `attributes` and allocate space to store values */
-
-   /* Get attribute values for all attributes listed in `attributes` */
+   /* Get attribute values for all attributes listed in `attributes`
+      `ex_get_attributes()` will allocate memory for `attributes[i].values` 
+      which must be freed by caller.
+    */
    ex_get_attributes(exoid, count, attributes);
 ```
  * Get value of specific attribute on the specified entity (ASSEMBLY 100)
@@ -188,7 +190,9 @@ _NOTE: Need a better name or way of distinguishing from the attributes which are
    int count = ex_get_attribute_count(exoid, EX_ASSEMBLY, 100)
    ex_attribute attributes[count];
    ex_get_attribute_param(exoid, EX_ASSEMBLY, 100, attributes);
-   /* ... allocate space on specific attribute to store values */
+   /* ... allocate space on specific attribute to store values. If
+    *     not allocated, it will be allocated by `ex_get_attribute()`
+    */
    attributes[3].values = calloc(attributes[3].value_count, sizeof(double));
    /* Get attribute values for attribute at index 3 */
    ex_get_attribute(exoid, attributes[3]);
