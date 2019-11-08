@@ -104,7 +104,7 @@ Defines and outputs an assembly with id `id` and name `name` consisting of `enti
    /* conceptual; not real C code */
    ex_assembly assembly[3];
    assembly.id = {11, 22, 3};
-   assembly.name = {"Fred";
+   assembly.name = {"Fred", "Wilma", "BamBam"};
    assembly.type = {EX_ELEM_BLOCK, EX_ELEM_BLOCK, EX_ASSEMBLY};
    assembly.entity_count = {2, 2, 2};
    assembly[0].entity_list = {10, 20};
