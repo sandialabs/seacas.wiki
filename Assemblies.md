@@ -5,11 +5,12 @@
 The existing experimental grouping concept is basically a hierarchy of Exodus (NetCDF) files inside an Exodus file.  This `group` has never been officially released and I am probably the only one to use it, so an option would be to rename the existing Exodus experimental `group` to be `file_group` or `db_group` and then use `group` instead of `assembly`.
 
 **For now, the exodus grouping concept will be called `assembly`**
+** NOTE: In the description below, _object type_ refers to a node, edge, face, side, or element set; or an edge face, or element block.
 
 # Motivation
 Currently, the primary "grouping" entity in an exodus model is an element block which describes  a collection of one or more elements of homogenous topology (i.e., all hexes or all tets or all quads). The model also contains a global "block" of nodes, and various sets and blocks consisting of nodes (sets only), edges, faces, and elements; however, the element block is the primary grouping mechanism.  
 
-As model complexity increases, a mesh (or exodus model) can contain tens to hundreds to thousands of element blocks.  As geometric model complexity increases, it may be necessary to split geometric volumes into multiple "meshable volumes" each of which becomes an individual element block (for example a complicated volume may be mostly meshable using hexes, but may in addition have a few areas that require tets and then some transition wedges from the tets to hexes.  Since element blocks are homogenous topology, that volume would consist of at least three element blocks).  It can become very difficult for an analyst to remember the mapping from element blocks back to the geometric volume in the solid model.
+As model complexity increases, a mesh (or exodus model) can contain tens to hundreds to thousands of element blocks.  As geometric model complexity increases, it may be necessary to split geometric volumes or "parts" into multiple "meshable volumes" each of which becomes an individual element block (for example a complicated volume may be mostly meshable using hexes, but may in addition have a few areas that require tets and then some transition wedges from the tets to hexes.  Since element blocks are homogenous topology, that part would consist of at least three element blocks).  It can become very difficult for an analyst to remember the mapping from element blocks back to the geometric part in the solid model.
 
 Another issue is that the assembly hierarchy in the original solid model or geometry is lost in the exodus file where there is simply a flat list of element blocks. 
 
@@ -19,37 +20,41 @@ An assembly will have:
 * Member list. Either:
   * non-empty list of element blocks belonging to assembly
   * non-empty list of assemblies belonging to the assembly.
+  * non-empty homogeneous list of node, edge, face, side, or element sets is also allowed.
+  * non-empty homogeneous list of edge or face blocks is also allowed.
 * unique id (required, positive, unique among assemblies)
 * unique name (required, unique among all blocks/sets/assemblies)
 * zero or more named attributes (optional)
   * attribute is per assembly, not a value for each entity in the assembly.
-  * attribute can be of any supported NetCDF type (integer, char*, double)
-  * Also add named entity attributes to other blocks and sets and GLOBAL.
+  * attribute can be of type--integer, char*, double.  
+  * if type is integer or double, then there can be multiple values per attribute.
+  * NOTE: Named entity attributes can also be applied to other blocks and sets and GLOBAL.
 * transient data, zero or more named real variables which are output on each timestep. (optional)
-  * The variables can be unique to a specific assembly
-  * Not all variables must be on all assemblies.
-  * Names _should_ be unique across all transient variable names in the model.
-  * Value is _per assembly_, not per entity in the assembly. Reduction variable
-  * [future] Also add _transient reduction variables_ to other blocks and sets.
+  * The variables are termed "reduction variables" since they are a single value per assembly.
+  * [UNDECIDED] The reduction variables can be unique to a specific assembly
+  * [UNDECIDED] Not all reduction variables must be on all assemblies.
+  * Names _should_ be unique across all transient reduction variable names in the model.
+  * Value is _per assembly_, not per entity in the assembly.
+  * NOTE: _transient reduction variables_ are also supported on all block and set objects.
 
-_Note that although the `assembly` feature will represent a directed acyclic graph of assemblies / element blocks, the exodus file might not know how to manipulate this graph or do any queries based on the graph. Exodus might not know about parent-child relations or roots or leaves of the tree/graph.  The structure of this graph; however, will be able to be constructed based on the data stored in the file._
+_Note that although the `assembly` feature will represent a directed acyclic graph of assemblies, blocks, and sets, the exodus file does not know how to manipulate this graph, do any queries based on the graph, or validate the graph. Exodus does not know about parent-child relations or roots or leaves of the tree/graph.  The structure of this graph; however, will be able to be constructed based on the data stored in the exodus file._
 
 _Note that, conceptually, there is a "global assembly" which contains all element blocks in the model.  The current "global variables" are in essence the reduction variables for this global assembly.  Not sure yet if this provides any benefit in the implementation..._
 
-* An assembly or element block can be in multiple assemblies.  The structure is a _directed acyclic graph_
-* Assemblies will be homogenous -- all members of a specific assembly will be **all** element blocks or **all** assemblies.
-* An assembly or element block can appear multiple times in a single assembly.  Potentially useful for a part containing multiple copies of a part -- perhaps offset for each instance.  Example is a bolt circle of multiple instances of the same bolt each offset by a specified angle from a specified center point.
+* An assembly or object type can be in multiple assemblies.  The structure is a _directed acyclic graph_
+* Assemblies will be homogenous -- all members of a specific assembly will be **all** element blocks or **all** assemblies  or **all** same object type.
+* [UNDECIDED] An assembly or object type can appear multiple times in a single assembly.  Potentially useful for a part containing multiple copies of a part -- perhaps offset for each instance.  Example is a bolt circle of multiple instances of the same bolt each offset by a specified angle from a specified center point.
 
 ### Parallel
   The assembly data will be replicated on all processors--Each processor will have the same data.
 
 ## Undecided
-* As implemented, any entity type can be in an assembly.  Must be homogenous type within an assembly.
+* As implemented, any object type can be in an assembly.  Must be homogenous type within an assembly.
   * There are benefits to allowing assemblies of side sets, especially if move to using the [Block Dominant](https://github.com/gsjaardema/seacas/wiki/Block-Dominant) models.
   * What is _homogenous_ in this case.  Can an assembly contain an "assembly of element blocks" and an "assembly of sidesets" or is that a non-homogenous collection...?  As implemented, can have an assembly containing an assembly of element blocks and an assembly of sidesets.
 
 # C API
- * Will also have to provide wrapper functions for the fortran API.
+ * [NOT YET IMPLEMENTED] Will also have to provide wrapper functions for the fortran API.
 
 ### Determine number of assemblies on an exodus file:
 ```c
@@ -57,24 +62,13 @@ _Note that, conceptually, there is a "global assembly" which contains all elemen
 ```
 
 ### Define number of assemblies which will be defined in an exodus file:
-The `ex_init_params` struct will be extended with an additional field `int64_t num_assembly;`
-The call to the `ex_put_init_ext()` function with that struct will then define the number of assemblies.
-
-### Enable use of assemblies in created file
-Older codes will not know about added `num_assembly` field in the `ex_init_params` struct and therefore will not initialize it so it is possible that uninitialized value will result in garbage number of unintended assemblies.  To avoid this for assemblies (and future added features), the client that wants to use assembiles in a created file must call the `ex_set_option()` function to enable this feature. 
-```c
-  ex_set_option(exoid, EX_OPT_ENABLE_FEATURE, EX_ENABLE_ASSEMBLY);
-```
-If this is not called and the client attempts to define or use assemblies, the library will throw an error.
-Note that it is OK to set this option even if the file contains no assemblies; it just informs the library that the client knows that assemblies have been added to the exodus library.
+The number of assemblies does not need to be specified prior to defining an assembly.
 
 ### Get / Put names of all assemblies or an individual assembly:
-_NOTE: Assembly names can also be set and queried via the `ex_put_assemblies` and `ex_get_assemblies` functions._
+_Assembly names are set and queried via the `ex_put_assemblies` and `ex_get_assemblies` functions._
+They are somewhat different from other object types in that the names are *not* defined via the `ex_put_name` calls.  However, the names can be queried using `ex_get_name()` although it is recommended to use the `ex_get_assembly()` function.
 
-May only be called after call to `ex_put_init_ext()` for output file.
 ```c
- ex_put_name(exoid, EX_ASSEMBLY, assembly_id, name);
- ex_put_names(exoid, EX_ASSEMBLY,  names[]);
  ex_get_name(exoid, EX_ASSEMBLY, assembly_id, name);
  ex_get_names(exoid, EX_ASSEMBLY,  names[]);
 ```
@@ -85,7 +79,7 @@ typedef struct ex_assembly
 {
   int64_t        id;
   char           *name;
-  ex_entity_type type; /* EX_ELEM_BLOCK or EX_ASSEMBLY */
+  ex_entity_type type; /* EX_ELEM_BLOCK or EX_ASSEMBLY or other valid object type */
   int64_t        entity_count;
   void_int       *entity_list;
 } ex_assembly;
@@ -94,13 +88,11 @@ ex_put_assembly(exoid, ex_assembly assembly);
 ex_put_assemblies(exoid, num_assembly, ex_assembly *assemblies);
 ```
 
-Defines and outputs an assembly with id `id` and name `name` consisting of `entity_count` entities of type `entity_type` (EX_ASSEMBLY or EX_ELEM_BLOCK).  The list of `entity_count` entities is given by the ids in `entity_id_list`.
+Defines and outputs an assembly with id `id` and name `name` consisting of `entity_count` entities of type `entity_type` (EX_ASSEMBLY or EX_ELEM_BLOCK).  The list of `entity_count` entities is given by the ids in `entity_list`. If `entity_list` is NULL, then only the "metadata" of the assembly is defined. A subsequent call to `ex_put_assembly` or `ex_put_assemblies` with a non-NULL `entity_list` is required to fully define the assembly.
+
+_NOTE: Efficiency -- it is more efficient to define multiple assemblies via a call to `ex_put_assemblies()` then to call `ex_put_assembly()` multiple times._
 
 ```c
-   ex_init_params init;
-   init.num_assembly = 3;
-   ex_put_init_ext(exoid, init);
-
    /* conceptual; not real C code */
    ex_assembly assembly[3];
    assembly.id = {11, 22, 3};
@@ -139,9 +131,9 @@ Defines and outputs an assembly with id `id` and name `name` consisting of `enti
 
 
 ### Define/Query assembly attributes and attribute names
-An assembly `attribute` is similar to an IOSS property consisting of a name, a type, and a value or values.  It is not a value per entity in the assembly, but a value for the assembly.  For now, they types will be limited to text, integer, and double to provide capability without the complexity of supporting the many types available in NetCDF-4 including user-defined types.  Note that an attribute can have multiple values, for example if the attribute is a range, it could have the value {1.0, 100.0}
+An assembly `attribute` is similar to an IOSS property consisting of a name, a type, and a value or values.  It is not a value per entity in the assembly, but a value for the assembly.  For now, they types will be limited to text, integer, and double to provide capability without the complexity of supporting the many types available in NetCDF-4 including user-defined types.  Note that an attribute can have multiple values, for example if the attribute is a range, a single attributed could have two double values -- {1.0, 100.0}
 
-_NOTE: This type of attribute (value on entity instead of value per entities members, for example nodes in a nodeset) will also be added to the other entity types (blocks and sets) when implemented for assemblies._
+_NOTE: This type of attribute (value on entity instead of value per entities members, for example nodes in a nodeset) has also be added to the other entity types (blocks and sets)._
 
 _NOTE: Need a better name or way of distinguishing from the attributes which are currently supported in Exodus._
  * define and output an attribute
@@ -204,15 +196,15 @@ _NOTE: Need a better name or way of distinguishing from the attributes which are
    ex_get_attribute(exoid, attributes[3]);
 ```
 
-The `ex_attribute` argument is a struct similar to:
+The `ex_attribute` argument is the struct:
 ```c
 typedef struct ex_attribute
 {
   ex_entity_type entity_type,
-  ex_entity_id   entity_id,
+  int64_t   entity_id,
   char  name[EX_MAX_NAME];
   ex_type type; /* EX_INTEGER, EX_DOUBLE, EX_CHAR */
-  int   value_count;
+  size_t   value_count;
   void* values; /* not accessed if NULL */
 } ex_attribute;
 ```
@@ -221,56 +213,33 @@ _NOTE: is there benefit to getting all attribute names/types/size in single call
 
 ### Define/Query number of variables on an assembly
 ```c
- ex_put_variable_param(exoid, EX_ASSEMBLY, num_variables);
- ex_put_all_var_param_ext(exoid, &variable_params);
- ex_get_variable_param(exoid, EX_ASSEMBLY, &num_variables);
+ ex_put_reduction_variable_param(exoid, EX_ASSEMBLY, num_variables);
+ ex_get_reduction_variable_param(exoid, EX_ASSEMBLY, &num_variables);
 ```
 
-Can also define and query the assembly truth table which will specify which variables are defined on which assemblies.  Note that there will be a value written to and read from the database for all variables on all assemblies, but only the values corresponding to a defined variable will be valid values.  This is done so that we can access the chunk of `num_vars * num_assemblies` in a single write/read per timestep instead of doing `num_vars * num_assemblies` individual writes.  [Is it possible / wanted to write / read the variables on an assembly by assembly basis...]
+[UNDECIDED] Can also define and query the assembly truth table which will specify which variables are defined on which assemblies.  
+
+Note that there will be a value written to and read from the database for all variables on all assemblies, but only the values corresponding to a defined variable will be valid values.  
 
 ### Define / Query names of variables on an assembly
 ```c
- ex_put_variable_names(exoid, EX_ASSEMBLY, num_variables, names);
- ex_get_variable_names(exoid, EX_ASSEMBLY, num_variables, names);
- ex_put_variable_name(exoid, EX_ASSEMBLY, index, name);
- ex_get_variable_name(exoid, EX_ASSEMBLY, index, name);
+ ex_put_reduction_variable_names(exoid, EX_ASSEMBLY, num_variables, names);
+ ex_get_reduction_variable_names(exoid, EX_ASSEMBLY, num_variables, names);
+ ex_put_reduction_variable_name(exoid, EX_ASSEMBLY, index, name);
+ ex_get_reduction_variable_name(exoid, EX_ASSEMBLY, index, name);
 ```
 ### Write / Read data for assembly variable(s) at a time step
-All variables for all assemblies at one time:
-```c
-  ex_put_var(exoid, step, EX_ASSEMBLY, 0, 0, num_assem_vars, values);
-  ex_get_var(exoid, step, EX_ASSEMBLY, 0, 0, num_assem_vars, values);
-```
 
 All variables for a single assembly (with id `id`): 
 ```c
-  ex_put_var(exoid, step, EX_ASSEMBLY, id, id, num_assem_vars, values);
-  ex_put_var(exoid, step, EX_ASSEMBLY, id, id, num_assem_vars, values);
+  ex_get_reduction_vars(exoid, step, EX_ASSEMBLY, id, num_assem_vars, values);
+  ex_put_reduction_vars(exoid, step, EX_ASSEMBLY, id, num_assem_vars, values);
 ```
 
-[Not sure which or both of these should be supported.  Need to distinguish somehow whether client is specifying all assemblies, or only a specific assembly.  For blocks and sets, the first argument following type is variable index and the second is the entity id.  Above I am using convention that if index is 0, then we are accessing all variables on all assemblies.  In second use, using the convention that if index and id match and are non-zero, then specifying all values on a certain assembly.  Is this flexibility worth the complexity...]
-
 ## Representation options
-In the examples that follow, assume for illustration that there are 3 assemblies and 4 element blocks.  Assembly 1 is blocks 1 and 3; Assembly 2 is blocks 2 and 4; Assembly 3 is assemblies 1 and 2. Assume blocks hasve ids 10, 20, 30, 40 and assemblies have ids 11, 22, and 33.]
+In the examples that follow, assume for illustration that there are 3 assemblies and 4 element blocks.  Assembly 11 is blocks 10 and 30; Assembly 22 is blocks 20 and 40; Assembly 33 is assemblies 11 and 22.
 
-There are a few ways to represent an assembly:
-* Boolean membership in union of assemblies + element blocks.  Every assembly would have a list that is num_assemblies + num_elem_blk in length; the list would have a 1 if the corresponding entity is in the assembly.  Ordering is assemblies followed by element blocks and ordering is based on file order:
-
- |  |A1|A2|A3|E1|E2|E3|E4|
- |--|--|--|--|--|--|--|--|
- |A1| 0| 0| 0| 1| 0| 1| 0|
- |A2| 0| 0| 0| 0| 1| 0| 1|
- |A3| 1| 1| 0| 0| 0| 0| 0|
-
-* Boolean membership in a list of either element blocks or assemblies. Each assembly would have a type of either `EX_ELEM_BLOCK` or `EX_ASSEMBLY` which would determine the length of the entity list and the type of entities represented by the list.
-
- |  | type   |1|2|3|4|
- |--|--------|-|-|-|-|
- |A1|element |1|0|1|0|
- |A2|element |0|1|0|1|
- |A3|assembly|1|1|0|
-
-* Explicit listing of the entity type (`EX_ELEM_BLOCK` or `EX_ASSEMBLY`), count, and a list of the ids of the entities.
+The assembly is represented with an explicit listing of the entity type (`EX_ELEM_BLOCK` or `EX_ASSEMBLY`), count, and a list of the ids of the entities.
 
  |  | type   |count| members |
  |--|--------|-----|---------|
@@ -280,76 +249,58 @@ There are a few ways to represent an assembly:
 
 
 ## CDF Representation options
+### Assembly definition
+```properties
+variables:
+# How are assemblies represented in the file:
+# Note that assemblies are homogenous, so members are either all element blocks or all assemblies
+# Each assembly is defined individually.  Either a set of element blocks or a set of assemblies
+# Currently the assembly id is used in the names of the `dim` and `var` representing assemblies.
+# This makes it easier to add new assemblies to an existing file.
+# NOTE: Currently redundancy in `id` and in `_type` and `_typename`
+	int assembly_entity100(num_entity_assembly100) ;
+		assembly_entity100:_id = 100 ;
+		assembly_entity100:_type = 16 ;
+		assembly_entity100:_name = "Root" ;
+		assembly_entity100:_typename = "assembly" ;
+```
+### Assembly Attributes
+```properties
+variables:
+	int assembly_entity100(num_entity_assembly100) ;
+		assembly_entity100:_id = 100 ;
+		assembly_entity100:_type = 16 ;
+		assembly_entity100:_name = "Root" ;
+		assembly_entity100:_typename = "assembly" ;
+		assembly_entity100:Scale = 1.5 ;
+		assembly_entity100:Units = 1, 0, 0, -1 ;
+```
+In the above, there are two user-defined attributes `Scale` which is a single double value and `Units` which is a set of 4 integers.	    
+
+### Assembly Reduction Variables
 ```properties
 dimensions:
-	num_assembly = 3 ;
-	num_assembly_members = 11 ; # num_assembly + num_elem_blk
-
+	num_assembly_red_var = 4 ;
 variables:
-# How do we represent an assembly in the file:
-# Note that assemblies are homogenous, so members are either all element blocks or all assemblies
-# 1. Define each assembly individually.  Either a set of element blocks or a set of assemblies
-#    Similar to option 3, but not as many NetCDF dimensions needed, but a little wasteful in space.
-	int assembly1(num_elem_blk) ;
-	    assembly1:name = "Fireset" ;
-	    assembly1:type = "element" ;
-
-	int assembly2(num_assembly) ;
-	    assembly2:name = "Stronglink" ;
-	    assembly2:type = "assembly" ;
-	    
-# 2. Define all assemblies at one time.
-#    + can access all assemblies and all assembly names with single calls
-     	int assembly(num_assembly, num_assembly_members) ;  # `num_assembly_members = num_assembly + num_elem_blk`
-        char assembly_names(num_assembly, len_name) ;
-	char name_assembly(num_assembly, len_name) ;
-		name_assembly:_FillValue = "" ;
-
-# Option 3: Each assembly individually with a dimension for each giving member count.
-# o efficient if define all at once; efficient in space.
-# + easier to define per-assembly attributes.
-        int assembly_1(num_entities_1);
-                assembly_1:entity_type = "element_block" ;
-                assembly_1:name = "My Name" ;
-                assembly_1:my_double_attribute = 3.14159, 42.0 ;
-                assembly_1:part_number = 1239484764 ;
-
-	# Option 1 -- assembly vars per assembly per variable
-	# + Can specify only vars that exist on an assembly
-	# + best granularity for type, dimension, unit [if ever supported in exodus]
-	# - Verbose O(#assembly * #var) variables
-	# - small output size -- double / timestep
-	double vals_assembly_var1a1(time_step) ;
-	double vals_assembly_var2a1(time_step) ;
-	double vals_assembly_var3a1(time_step) ;
-	double vals_assembly_var1a2(time_step) ;
-	double vals_assembly_var3a2(time_step) ;
-	double vals_assembly_var1a3(time_step) ;
-	double vals_assembly_var2a3(time_step) ;
-
-	# Option 2 -- assembly vars blob of all vars on all assemblies -- zero-fill if not valid for particular assembly
-	# - Data for a variable even if doesn't exist on a specific assembly
-	# + Compact O(1) variable
-	# - All vars on all assemblies are of same type, dimension, unit [if ever supported in exodus]
-	# + largest output size -- num_var * num_assembly doubles / timestep
-	double vals_assembly(time_step, num_assembly, num_var) ;
-
-	# Option 3 -- assembly vars -- all vars on a particular assembly.
-	# + Can specify only vars that exist on an assembly
-	# - All vars are of same type, dimension, unit [if ever supported in exodus]
-	# + can have different variables on each assembly
-	# o Somewhat Compact O(#assemblies) variables
-	# o smallish output size -- num_var / timestep
-	double vals_assembly1(time_step, num_vars_assembly1) ;
-
-	# Option 3 -- assembly vars -- all vars on a particular assembly.
-	# + Can specify only vars that exist on an assembly
-	# + var for all assemblies are of same type, dimension, unit [if ever supported in exodus]
-	# o Somewhat Compact O(#assemblies) variables
-	# o smallish output size -- num_assembly / timestep
-	double vals_assembly_var1(time_step, num_assemblies) ;
-
+	char name_assembly_red_var(num_assembly_red_var, len_name) ;
+		name_assembly_red_var:_FillValue = "" ;
+	double vals_red_var_assembly100(time_step, num_assembly_red_var) ;
+data:
+ vals_red_var_assembly100 =
+  0.02, 0.03, 0.04, 0.05,
+  0.04, 0.06, 0.08, 0.1,
+  0.06, 0.09, 0.12, 0.15,
+  0.08, 0.12, 0.16, 0.2,
+  0.1, 0.15, 0.2, 0.25,
+  0.12, 0.18, 0.24, 0.3,
+  0.14, 0.21, 0.28, 0.35,
+  0.16, 0.24, 0.32, 0.4,
+  0.18, 0.27, 0.36, 0.45,
+  0.2, 0.3, 0.4, 0.5 ;
 ```
+## Example Assembly Output/Input Code
+See the files `testwt-assembly.c`, `testrd-assembly.c` and `test-add-assembly.c` in the packages/seacas/libraries/exodus/test directory.
+
 ## Additional Changes
 ### IOSS
 * [ ] Add an `Assembly` Ioss::GroupingEntity class
