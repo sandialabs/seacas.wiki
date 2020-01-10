@@ -303,8 +303,8 @@ See the files `testwt-assembly.c`, `testrd-assembly.c` and `test-add-assembly.c`
 
 ## Additional Changes
 ### IOSS
-* [ ] Add an `Assembly` Ioss::GroupingEntity class
-* [ ] Read assembly information from Exodus file and create the assembly graph in an Ioss Region.
+* [x] Add an `Assembly` Ioss::GroupingEntity class
+* [x] Read assembly information from Exodus file and create the assembly graph in an Ioss Region.
 * [ ] IOSS will know parent/child information so could support graph-structure queries.
 * [ ] Client can modify assembly structure which will be persisted to the output database.
   * Modifying assembly structure of an input database will not modify structure in existing exodus file.
@@ -316,7 +316,7 @@ Applications will need to be modified to support assemblies.  Unless noted below
  * [ ] EJOIN: Output file will have merged assemblies from input files. 
    * Maybe create new assembly consisting of element blocks from each input file to make it easy to see where blocks came from...
  * [ ] EXODIFF: Can do diff of assembly attributes and transient data.
- * [ ] IO_INFO: Show assembly graph.
+ * [p] IO_INFO: Show assembly graph. (Understands assemblies; shows assembly contents)
  * [ ] IO_SHELL: replicate to output file.
 
  * Scoping Needed:
