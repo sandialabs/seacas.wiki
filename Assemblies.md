@@ -316,7 +316,7 @@ Applications will need to be modified to support assemblies.  Unless noted below
  * [ ] EJOIN: Output file will have merged assemblies from input files. 
    * Maybe create new assembly consisting of element blocks from each input file to make it easy to see where blocks came from...
  * [ ] EXODIFF: Can do diff of assembly attributes and transient data.
- * [p] IO_INFO: Show assembly graph. (Understands assemblies; shows assembly contents)
+ * [ ] IO_INFO: Show assembly graph. (Currently understands assemblies; shows assembly contents)
  * [ ] IO_SHELL: replicate to output file.
 
  * Scoping Needed:
