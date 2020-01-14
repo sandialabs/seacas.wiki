@@ -24,8 +24,7 @@ The blob concept would allow one or more arbitrarily sized objects to be defined
 ### Parallel Considerations
 * Client will be responsible for handling all parallel issues. 
 * Assume that blobs will only be used in the "1->N->1" mode -- parallel application reads and writes from/to a single file on a parallel filesystem.
-
-[ ] Will need to provide partial read/write functions for variables and maps so client can efficiently read/write blob data in a parallel execution.
+* Will need to provide partial read/write functions for variables and maps so client can efficiently read/write blob data in a parallel execution.
 
 # C API
 
