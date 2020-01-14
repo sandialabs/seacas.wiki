@@ -21,6 +21,11 @@ The blob concept would allow one or more arbitrarily sized objects to be defined
   * The map entries will be 32- or 64-bit integers (based on exodus integer size)
   * The value of the entries in the map(s) is arbitrary and it is the responsibility of the writer/reader to agree on the map conventions and the meaning of the values.
 
+### Parallel Considerations
+* Client will be responsible for handling all parallel issues. 
+* Assume that blobs will only be used in the "1->N->1" mode -- parallel application reads and writes from/to a single file on a parallel filesystem.
+[ ] Will need to provide partial read/write functions for variables and maps so client can efficiently read/write blob data in a parallel execution.
+
 # C API
 
 ### Determine number of blobs on an exodus file:
@@ -164,6 +169,9 @@ typedef struct ex_attribute
 
 _NOTE: is there benefit to getting all attribute names/types/size in single call, or can we simplify API and just provide the query of individual attribute.  Can do this in single call if only fill in non-NULL arguments_
 
+### Define/Query maps and map data
+[ ] TODO: Add api functions
+
 ### Define/Query number of transient variables on an blob
 ```c
  ex_put_variable_param(exoid, EX_BLOB, num_variables);
@@ -203,6 +211,7 @@ All variables for a single blob (with id `id`):
   ex_get_vars(exoid, step, EX_BLOB, id, num_assem_vars, values);
   ex_put_vars(exoid, step, EX_BLOB, id, num_assem_vars, values);
 ```
+[ ] Need partial get/put functions.
 
 ### Write / Read data for blob reduction variable(s) at a time step
 
