@@ -182,12 +182,29 @@ Note that there will be a value written to and read from the database for all va
 
 ### Define / Query names of variables on an blob
 ```c
+ ex_put_variable_names(exoid, EX_BLOB, num_variables, names);
+ ex_get_variable_names(exoid, EX_BLOB, num_variables, names);
+ ex_put_variable_name(exoid, EX_BLOB, index, name);
+ ex_get_variable_name(exoid, EX_BLOB, index, name);
+```
+
+### Define / Query names of reduction variables on an blob
+```c
  ex_put_reduction_variable_names(exoid, EX_BLOB, num_variables, names);
  ex_get_reduction_variable_names(exoid, EX_BLOB, num_variables, names);
  ex_put_reduction_variable_name(exoid, EX_BLOB, index, name);
  ex_get_reduction_variable_name(exoid, EX_BLOB, index, name);
 ```
+
 ### Write / Read data for blob variable(s) at a time step
+
+All variables for a single blob (with id `id`): 
+```c
+  ex_get_vars(exoid, step, EX_BLOB, id, num_assem_vars, values);
+  ex_put_vars(exoid, step, EX_BLOB, id, num_assem_vars, values);
+```
+
+### Write / Read data for blob reduction variable(s) at a time step
 
 All variables for a single blob (with id `id`): 
 ```c
@@ -196,8 +213,14 @@ All variables for a single blob (with id `id`):
 ```
 
 # CDF Representation
+* Not yet designed.
+* A little different than the normal block or set types since there is really no non-transient CDF var to be defined for a blob. For example, nodes have coordinate vars and elements have connectivity vars which give us a place to store the node or element block in the NetCDF metadata.  A blob has a `size`, but there is no non-transient data that depends on that size except for the optional maps.
 
 # IOSS
+* [ ] Add a `Blob` Ioss::GroupingEntity class
+      * Will have name, id, size, properties, fields
+* [ ] An Ioss::Region will store a list of all blobs in the model.
+* [ ] Read blob information from Exodus file.
 
 # Additional Changes
 * Blobs will not be supported in any of the SEACAS applications
