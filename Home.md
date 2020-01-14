@@ -7,7 +7,7 @@ Welcome to the seacas wiki!
 
 ## Potential extensions to Exodus format
  * [x] [Assemblies](https://github.com/gsjaardema/seacas/wiki/Assemblies) Also known as _Groups_ [In progress as of 2019/11/03]
- * Blobs -- Arbitrary storage of "Binary Large Objects" 
+ * [Blobs -- Arbitrary storage of "Binary Large Objects"](https://github.com/gsjaardema/seacas/wiki/Blobs)
  * [Units / Dimensions](https://github.com/gsjaardema/seacas/wiki/Units-Dimensions)
  * [Block-Dominant Models](https://github.com/gsjaardema/seacas/wiki/Block-Dominant) 
    * (node block per element block with explicit contiguous node lists between blocks)
