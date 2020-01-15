@@ -223,6 +223,18 @@ All variables for a single blob (with id `id`):
 
 # CDF Representation
 * Not yet designed.
+```
+blob_100
+  :_id = 100
+  :_name = "MyBunchOfDoubles"
+  :_size = 1000000
+  :tolRel = 1.0e-6
+  :tolAba = 1.0e-4
+
+  reduction_vars = {error, timestep, errorAbs, errorRel, solutionStatus}
+
+  transient_vars = {x, xdot, xddot}
+```
 * A little different than the normal block or set types since there is really no non-transient CDF var to be defined for a blob. For example, nodes have coordinate vars and elements have connectivity vars which give us a place to store the node or element block in the NetCDF metadata.  A blob has a `size`, but there is no non-transient data that depends on that size except for the optional maps.
 
 # IOSS
