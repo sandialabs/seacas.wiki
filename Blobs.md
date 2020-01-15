@@ -2,7 +2,7 @@
 A few application developers have requested the capability to store an arbitrarily-sized object in an exodus file. The size of the object is not related to any of the existing exodus entities -- nodes, elements, sides, edges, or faces.  An example of a blob would be an arbitrary vector of floating-point values; the coefficients of a solution matrix.
 
 The blob concept would allow one or more arbitrarily sized objects to be defined. The object would have:
-* Size
+* Size (Is 1D OK, or should it support 2D `a[rows][cols]`)
 * The type would correspond to the native floating point type specified for the exodus file (float or double)
 * Unique id (required, positive, unique among blobs)
 * Unique name (required, unique among all blobs/blocks/sets/assemblies)
