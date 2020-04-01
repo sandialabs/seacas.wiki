@@ -25,6 +25,11 @@ Evolutionary instead of Revolutionary – Better to evolve current format in a h
 
 Perhaps native mapping down to HDF5 instead of to NetCDF (Not sure of this since there are benefits having NetCDF layer).
 
+## IOSS Enhancements
+ * Read M files on N mpi ranks.  
+   * Useful for postprocessors with M >> N typically.
+   * Also useful for restarting a run that used FPP on a different number of ranks M != N
+
 ### Developer-Oriented Things
  * Codespell: `codespell -I codespell-ignore.txt --skip="*.eps,*.pdf,*.png,*.cgns,*.g"`
  * Coverity: `git checkout coverity; git merge master; git push; git checkout master`
