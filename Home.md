@@ -9,6 +9,7 @@ Welcome to the seacas wiki!
  * [x] [Assemblies](https://github.com/gsjaardema/seacas/wiki/Assemblies) Also known as _Groups_ [In progress as of 2019/11/03]
  * [x] [Blobs -- Arbitrary storage of "Binary Large Objects"](https://github.com/gsjaardema/seacas/wiki/Blobs) [In progress as of 2020/01/14]
  * [x] Arbitrary “provenance” or annotation data on entities and fields.  Perhaps in the form of “key=value” or arbitrary string. [NOTE: This is basically the `Attributes` that are described in the Assembly section.]
+ * [x] [Separate Transient](https://github.com/gsjaardema/seacas/wiki/Separate-Transient) Separation of transient data from the mesh data—useful for Burst Buffer or other output methods; possibly for topology changes. [Experimental implementation currently in IOSS]
 
  * [Units / Dimensions](https://github.com/gsjaardema/seacas/wiki/Units-Dimensions)
  * [Block-Dominant Models](https://github.com/gsjaardema/seacas/wiki/Block-Dominant) 
@@ -18,7 +19,6 @@ Welcome to the seacas wiki!
 
  * Non-scalar fields – Displacement is a vector; Stress is a symmetric tensor.  Currently done via naming conventions.
  * Integer field data – Currently handled by conversion to/from double floating point data.  OK up to about 48-bits, but won’t work for larger integers
- * [Separate Transient](https://github.com/gsjaardema/seacas/wiki/Separate-Transient) Separation of transient data from the mesh data—useful for Burst Buffer or other output methods; possibly for topology changes. [Experimental implementation currently in IOSS]
  * Better support for discontinuous fields.
  * Structured Mesh storage; Hybrid (structured / unstructured) mesh.
 
