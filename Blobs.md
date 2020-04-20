@@ -3,6 +3,7 @@ A few application developers have requested the capability to store an arbitrari
 
 The blob concept would allow one or more arbitrarily sized objects to be defined. The object would have:
 * Size (Is 1D OK, or should it support 2D `a[rows][cols]`)
+  * Supports 1D only.
 * The type would correspond to the native floating point type specified for the exodus file (float or double)
 * Unique id (required, positive, unique among blobs)
 * Unique name (required, unique among all blobs/blocks/sets/assemblies)
