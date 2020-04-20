@@ -226,6 +226,14 @@ data:
 See the files `testwt-assembly.c`, `testrd-assembly.c` and `test-add-assembly.c` in the packages/seacas/libraries/exodus/test directory.
 
 ## Additional Changes
+### Distribution
+* [x] Developed on branch `exodus-blob`
+* [x] Branch merged into SEACAS/github master branch
+* [ ] Snapshot to Trilinos
+* [ ] Snapshot to Sierra
+* [x] Inform Paraview Developers to they can support
+* [ ] Inform STK Developers
+* [ ] Inform CUBIT Developers
 ### IOSS
 * [x] Add an `Assembly` Ioss::GroupingEntity class
 * [x] Read assembly information from Exodus file and create the assembly graph in an Ioss Region.
