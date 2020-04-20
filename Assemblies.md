@@ -25,6 +25,7 @@ An assembly will have:
 * unique id (required, positive, unique among assemblies)
 * unique name (required, unique among all blocks/sets/assemblies)
 * zero or more named attributes (optional)
+  * See https://github.com/gsjaardema/seacas/wiki/Entity-Attributes
   * attribute is per assembly, not a value for each entity in the assembly.
   * attribute can be of type--integer, char*, double.  
   * if type is integer or double, then there can be multiple values per attribute.
@@ -131,85 +132,8 @@ _NOTE: Efficiency -- it is more efficient to define multiple assemblies via a ca
 
 
 ### Define/Query assembly attributes and attribute names
+* See https://github.com/gsjaardema/seacas/wiki/Entity-Attributes
 An assembly `attribute` is similar to an IOSS property consisting of a name, a type, and a value or values.  It is not a value per entity in the assembly, but a value for the assembly.  For now, they types will be limited to text, integer, and double to provide capability without the complexity of supporting the many types available in NetCDF-4 including user-defined types.  Note that an attribute can have multiple values, for example if the attribute is a range, a single attributed could have two double values -- {1.0, 100.0}
-
-_NOTE: This type of attribute (value on entity instead of value per entities members, for example nodes in a nodeset) has also be added to the other entity types (blocks and sets)._
-
-_NOTE: Need a better name or way of distinguishing from the attributes which are currently supported in Exodus._
- * define and output an attribute
-```c
-   ex_attribute attribute = {EX_ASSEMBLY, 100, "Offset", EX_DOUBLE, 3, {1.1, 2.2, 3.3}};
-   ex_put_attribute(exoid, attribute);
-```
- * define and output multiple attributes
-```c
-   ex_attribute attributes[10];
-   /* ... Initialize `attributes` */
-   ex_put_attributes(exoid, 10, attributes);
-```
-
- * define and output a double attribute 
-```c
-   ex_put_double_attribute(exoid, EX_ASSEMBLY, id, name, num_values, values);
-```
- * define and output an integer attribute
-```c
-   ex_put_integer_attribute(exoid, EX_ASSEMBLY, id, name, num_values, values);
-```
-   * [The size of the integers used in `values` is based on int-size of the database]
- * define and output a text attribute....
-```c
-   ex_put_text_attribute(exoid, EX_ASSEMBLY, id, name, char *values);
-```
- * Query number of attributes on an assembly
-```c
-   int num_attr = ex_get_attribute_count(exoid, EX_ASSEMBLY, id);
-```
- * Query names, types, size/length, values of all attributes on an assembly
-```c
-   int num_attr = ex_get_attribute_count(exoid, EX_ASSEMBLY, id);
-   ex_attribute attributes[num_attr];
-   ex_get_attributes(exoid, EX_ASSEMBLY, id, attributes);
-```
- * Get values of all attributes on the specified entity (ASSEMBLY 100)
-```c
-   int count = ex_get_attribute_count(exoid, EX_ASSEMBLY, 100)
-   ex_attribute attributes[count];
-   memset(attributes, 0, sizeof(ex_attribute)*count);
-   ex_get_attribute_param(exoid, EX_ASSEMBLY, 100, attributes);
-   /* Get attribute values for all attributes listed in `attributes`
-      `ex_get_attributes()` will allocate memory for `attributes[i].values` 
-      which must be freed by caller.
-    */
-   ex_get_attributes(exoid, count, attributes);
-```
- * Get value of specific attribute on the specified entity (ASSEMBLY 100)
-```c
-   int count = ex_get_attribute_count(exoid, EX_ASSEMBLY, 100)
-   ex_attribute attributes[count];
-   ex_get_attribute_param(exoid, EX_ASSEMBLY, 100, attributes);
-   /* ... allocate space on specific attribute to store values. If
-    *     not allocated, it will be allocated by `ex_get_attribute()`
-    */
-   attributes[3].values = calloc(attributes[3].value_count, sizeof(double));
-   /* Get attribute values for attribute at index 3 */
-   ex_get_attribute(exoid, attributes[3]);
-```
-
-The `ex_attribute` argument is the struct:
-```c
-typedef struct ex_attribute
-{
-  ex_entity_type entity_type,
-  int64_t   entity_id,
-  char  name[EX_MAX_NAME];
-  ex_type type; /* EX_INTEGER, EX_DOUBLE, EX_CHAR */
-  size_t   value_count;
-  void* values; /* not accessed if NULL */
-} ex_attribute;
-```
-
-_NOTE: is there benefit to getting all attribute names/types/size in single call, or can we simplify API and just provide the query of individual attribute.  Can do this in single call if only fill in non-NULL arguments_
 
 ### Define/Query number of variables on an assembly
 ```c
@@ -305,8 +229,8 @@ See the files `testwt-assembly.c`, `testrd-assembly.c` and `test-add-assembly.c`
 ### IOSS
 * [x] Add an `Assembly` Ioss::GroupingEntity class
 * [x] Read assembly information from Exodus file and create the assembly graph in an Ioss Region.
-* [ ] IOSS will know parent/child information so could support graph-structure queries.
-* [ ] Client can modify assembly structure which will be persisted to the output database.
+* [x] IOSS will know parent/child information so could support graph-structure queries.
+* [x] Client can modify assembly structure which will be persisted to the output database.
   * Modifying assembly structure of an input database will not modify structure in existing exodus file.
 
 ### SEACAS Applications
@@ -316,8 +240,8 @@ Applications will need to be modified to support assemblies.  Unless noted below
  * [ ] EJOIN: Output file will have merged assemblies from input files. 
    * Maybe create new assembly consisting of element blocks from each input file to make it easy to see where blocks came from...
  * [ ] EXODIFF: Can do diff of assembly attributes and transient data.
- * [ ] IO_INFO: Show assembly graph. (Currently understands assemblies; shows assembly contents)
- * [ ] IO_SHELL: replicate to output file.
+ * [x] IO_INFO: Show assembly graph. [`io_modify` will verify assembly graph and also output a `dot` file which can give a graphical representation of the assembly graph.]
+ * [x] IO_SHELL: replicate to output file.
 
  * Scoping Needed:
    * [ ] EXPLORE: Scope what is needed to show assembly structure. 
@@ -325,6 +249,4 @@ Applications will need to be modified to support assemblies.  Unless noted below
    * [ ] APREPRO: Is there a benefit to having aprepro access to assembly data.
 
 ### Creation / Modification of Assemblies
- * [ ] Could modify grepos to add assembly information to the output file
- * [ ] Could modify io_shell
- * [ ] Create new application which adds assembly information to existing file without rewriting.
+ * [x] Created `io_modify` which can add/modify the assembly information in an existing exodus file. For certain modification, the file is modified in place; other modifications require creating a new file.
