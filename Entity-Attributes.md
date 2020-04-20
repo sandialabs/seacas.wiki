@@ -7,41 +7,41 @@ An entity attribute is similar to an IOSS property consisting of a name, a type,
 NOTE: Need a better name or way of distinguishing from the attributes which are currently supported in Exodus.
 
 * define and output an attribute
-```
+```c
    ex_attribute attribute = {EX_ASSEMBLY, 100, "Offset", EX_DOUBLE, 3, {1.1, 2.2, 3.3}};
    ex_put_attribute(exoid, attribute);
 ```
 * define and output multiple attributes
-```
+```c
    ex_attribute attributes[10];
    /* ... Initialize `attributes` */
    ex_put_attributes(exoid, 10, attributes);
 ```
 * define and output a double attribute
-```
+```c
    ex_put_double_attribute(exoid, EX_ASSEMBLY, id, name, num_values, values);
 ```
 * define and output an integer attribute
-```
+```c
    ex_put_integer_attribute(exoid, EX_ASSEMBLY, id, name, num_values, values);
 ```
 [The size of the integers used in values is based on int-size of the database]
 * define and output a text attribute....
-```
+```c
    ex_put_text_attribute(exoid, EX_ASSEMBLY, id, name, char *values);
 ```
 * Query number of attributes on an assembly
-```
+```c
    int num_attr = ex_get_attribute_count(exoid, EX_ASSEMBLY, id);
 ```
 * Query names, types, size/length, values of all attributes on an assembly
-```
+```c
    int num_attr = ex_get_attribute_count(exoid, EX_ASSEMBLY, id);
    ex_attribute attributes[num_attr];
    ex_get_attributes(exoid, EX_ASSEMBLY, id, attributes);
 ```
 * Get values of all attributes on the specified entity (ASSEMBLY 100)
-```
+```c
    int count = ex_get_attribute_count(exoid, EX_ASSEMBLY, 100)
    ex_attribute attributes[count];
    memset(attributes, 0, sizeof(ex_attribute)*count);
@@ -53,7 +53,7 @@ NOTE: Need a better name or way of distinguishing from the attributes which are 
    ex_get_attributes(exoid, count, attributes);
 ```
 * Get value of specific attribute on the specified entity (ASSEMBLY 100)
-```
+```c
    int count = ex_get_attribute_count(exoid, EX_ASSEMBLY, 100)
    ex_attribute attributes[count];
    ex_get_attribute_param(exoid, EX_ASSEMBLY, 100, attributes);
@@ -65,7 +65,7 @@ NOTE: Need a better name or way of distinguishing from the attributes which are 
    ex_get_attribute(exoid, attributes[3]);
 ```
 The `ex_attribute` argument is the struct:
-```
+```c
 typedef struct ex_attribute
 {
   ex_entity_type entity_type,
