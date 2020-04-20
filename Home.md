@@ -8,7 +8,7 @@ Welcome to the seacas wiki!
 ## Potential extensions to Exodus format
  * [x] [Assemblies](https://github.com/gsjaardema/seacas/wiki/Assemblies) Also known as _Groups_ [In progress as of 2019/11/03]
  * [x] [Blobs -- Arbitrary storage of "Binary Large Objects"](https://github.com/gsjaardema/seacas/wiki/Blobs) [In progress as of 2020/01/14]
- * [x] [Entity Attributes](https://github.com/gsjaardema/seacas/wiki/Entity-Attributes) Arbitrary “provenance” or annotation data on entities and fields.  Perhaps in the form of “key=value” or arbitrary string. [NOTE: This is basically the `Attributes` that are described in the Assembly section.]
+ * [x] [Entity Attributes](https://github.com/gsjaardema/seacas/wiki/Entity-Attributes) Arbitrary “provenance” or annotation data on entities and fields.
  * [x] [Separate Transient](https://github.com/gsjaardema/seacas/wiki/Separate-Transient) Separation of transient data from the mesh data—useful for Burst Buffer or other output methods; possibly for topology changes. [Experimental implementation currently in IOSS]
 
  * [Units / Dimensions](https://github.com/gsjaardema/seacas/wiki/Units-Dimensions)
