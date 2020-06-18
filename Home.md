@@ -11,7 +11,7 @@ Welcome to the seacas wiki!
  * [x] [Entity Attributes](https://github.com/gsjaardema/seacas/wiki/Entity-Attributes) Arbitrary “provenance” or annotation data on entities and fields.
  * [x] [Separate Transient](https://github.com/gsjaardema/seacas/wiki/Separate-Transient) Separation of transient data from the mesh data—useful for Burst Buffer or other output methods; possibly for topology changes. [Experimental implementation currently in IOSS]
 
- * [Discontinuous Galerkin](https://github.com/gsjaardema/seacas/wiki/Discontinuous-Galkerkin)
+ * [Discontinuous Galerkin](https://github.com/gsjaardema/seacas/wiki/Discontinuous-Galerkin)
  * [Units / Dimensions](https://github.com/gsjaardema/seacas/wiki/Units-Dimensions)
  * [Block-Dominant Models](https://github.com/gsjaardema/seacas/wiki/Block-Dominant) 
    * (node block per element block with explicit contiguous node lists between blocks)
