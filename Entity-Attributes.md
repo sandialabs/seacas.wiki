@@ -79,4 +79,33 @@ typedef struct ex_attribute
 NOTE: is there benefit to getting all attribute names/types/size in single call, or can we simplify API and just provide the query of individual attribute. Can do this in single call if only fill in non-NULL arguments
 
 ## IOSS-specific details
+* An entity attribute will appear on an IOSS entity as a `Property` with an origin of `Ioss::Property::ATTRIBUTE`
+* A global entity attribute will be a Property on the `Ioss::Region`
+* An application can query the entity attribute properties of an Ioss::GroupingEntity `ge` via:
+```
+  Ioss::NameList properties;
+  ge->property_describe(origin, &properties);
+
+```
+* The `Ioss::NameList` is a `std::vector<std::string>>`
+* Once the application has the list of property names, the values of the properties can be accessed via code similar to:
+```
+  for (const auto &property_name : properties) {
+    fmt::print("{:>s}: ", property_name);
+    auto prop = ge->get_property(property_name);
+    switch (prop.get_type()) {
+    case Ioss::Property::BasicType::REAL: fmt::print("{}\t", prop.get_real()); break;
+    case Ioss::Property::BasicType::INTEGER: fmt::print("{}\t", prop.get_int()); break;
+    case Ioss::Property::BasicType::STRING: fmt::print("'{}'\t", prop.get_string()); break;
+    case Ioss::Property::BasicType::VEC_INTEGER:
+      fmt::print("{}\t", fmt::join(prop.get_vec_int(), "  "));
+      break;
+    case Ioss::Property::BasicType::VEC_DOUBLE:
+      fmt::print("{}\t", fmt::join(prop.get_vec_double(), "  "));
+      break;
+    default:; // Do nothing
+    }
+```
+* On output, all entity properties of type `Ioss::Property::ATTRIBUTE` will be written to the output exodus database as entity attributes on the specific entity.
+
 [todo]
