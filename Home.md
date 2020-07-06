@@ -20,7 +20,6 @@ Welcome to the seacas wiki!
 
  * Non-scalar fields – Displacement is a vector; Stress is a symmetric tensor.  Currently done via naming conventions.
  * Integer field data – Currently handled by conversion to/from double floating point data.  OK up to about 48-bits, but won’t work for larger integers
- * Better support for discontinuous fields.
  * Structured Mesh storage; Hybrid (structured / unstructured) mesh.
 
 Evolutionary instead of Revolutionary – Better to evolve current format in a hopefully backward-compatible manner instead of coming up with a new format which is “Exodus III” and would require translators back and forth and creation of completely new toolset…
