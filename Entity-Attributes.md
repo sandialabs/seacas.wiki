@@ -85,7 +85,6 @@ NOTE: is there benefit to getting all attribute names/types/size in single call,
 ```
   Ioss::NameList properties;
   ge->property_describe(origin, &properties);
-
 ```
 * The `Ioss::NameList` is a `std::vector<std::string>>`
 * Once the application has the list of property names, the values of the properties can be accessed via code similar to:
