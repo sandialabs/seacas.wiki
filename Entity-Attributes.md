@@ -77,3 +77,5 @@ typedef struct ex_attribute
 } ex_attribute;
 ```
 NOTE: is there benefit to getting all attribute names/types/size in single call, or can we simplify API and just provide the query of individual attribute. Can do this in single call if only fill in non-NULL arguments
+
+## IOSS-specific details
