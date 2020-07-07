@@ -11,6 +11,10 @@ NOTE: Need a better name or way of distinguishing from the attributes which are 
    ex_attribute attribute = {EX_ASSEMBLY, 100, "Offset", EX_DOUBLE, 3, {1.1, 2.2, 3.3}};
    ex_put_attribute(exoid, attribute);
 ```
+* define and output an attribute at the "root" level.
+```c
+   ex_put_text_attribute(exoid, EX_GLOBAL, 0, "SOLID_MODEL", "STEP-X-43-1547836-Rev 0");
+```
 * define and output multiple attributes
 ```c
    ex_attribute attributes[10];
@@ -107,4 +111,5 @@ NOTE: is there benefit to getting all attribute names/types/size in single call,
 ```
 * On output, all entity properties of type `Ioss::Property::ATTRIBUTE` will be written to the output exodus database as entity attributes on the specific entity.
 
-[todo]
+## Still Needed
+* Conventions for passing certain data via entity attributes.  For example, material properties or material models or BC specifications
