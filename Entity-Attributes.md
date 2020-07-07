@@ -2,7 +2,7 @@ Arbitrary provenance or property data that can be applied to all entities (Block
 
 ## Define/Query assembly attributes and attribute names
 
-An entity attribute is similar to an IOSS property consisting of a name, a type, and a value or values. It is not a value per entity in the entity, but a value for the entity. For now, they types will be limited to text, integer, and double to provide capability without the complexity of supporting the many types available in NetCDF-4 including user-defined types. Note that an attribute can have multiple values, for example if the attribute is a range, a single attributed could have two double values -- {1.0, 100.0}
+An entity attribute is similar to an IOSS property consisting of a name, a type, and a value or values. It is not a value per object in the entity (e.g., not a value per element in an element block), but a value for the entity (e.g. element block). For now, the types will be limited to text, integer, and double to provide capability without the complexity of supporting the many types available in NetCDF-4 including user-defined types. Note that an attribute can have multiple values, for example if the attribute is a range, a single attribute could have two double values -- {1.0, 100.0}
 
 NOTE: Need a better name or way of distinguishing from the attributes which are currently supported in Exodus.
 
