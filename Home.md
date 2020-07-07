@@ -4,11 +4,12 @@ Welcome to the seacas wiki!
  * [How Do I](https://github.com/gsjaardema/seacas/wiki/How-Do-I).  A few examples of what code and command to use to accomplish certain tasks.  (Not much yet)
  * [Exodus Fortran Strangeness](https://github.com/gsjaardema/seacas/wiki/Exodus-Fortran-Strangeness)
 
-
-## Potential extensions to Exodus format
+## Recent extensions to Exodus format
  * [x] [Assemblies](https://github.com/gsjaardema/seacas/wiki/Assemblies) Also known as _Groups_ [Implemented]
  * [x] [Blobs -- Arbitrary storage of "Binary Large Objects"](https://github.com/gsjaardema/seacas/wiki/Blobs) [Implemented]
  * [x] [Entity Attributes](https://github.com/gsjaardema/seacas/wiki/Entity-Attributes) Arbitrary “provenance” or annotation data on entities and fields. [Implemented]
+
+## Potential extensions to Exodus format
  * [x] [Separate Transient](https://github.com/gsjaardema/seacas/wiki/Separate-Transient) Separation of transient data from the mesh data—useful for Burst Buffer or other output methods; possibly for topology changes. [Experimental implementation currently in IOSS]
 
  * [Discontinuous Galerkin](https://github.com/gsjaardema/seacas/wiki/Discontinuous-Galerkin)
