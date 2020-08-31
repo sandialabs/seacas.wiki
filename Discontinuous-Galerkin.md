@@ -31,5 +31,8 @@
        * Maybe there is something similar to the assembly structure which stores the field hierarchy.  Disadvantage is that it needs to be done for each entity, so lots of metadata.
      
 
+* Option 2:
+  * Higher-order fields (Vector, Tensor, Basis, Quadrature) and composite fields (Vector on Quadrature points) are stored as `num_field_components x num_elements_per_block` NetCDF variables.
+  * Disadvantage is that older clients could not access the fields (Unless the `ex_get_var` function split them up... Probably hard to do correctly; easier to compose the individual fields in Option 1).
 
 * IOSS should already be able to support either mode.
