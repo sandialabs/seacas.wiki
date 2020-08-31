@@ -26,6 +26,9 @@
    * How are "composite fields" handled -- 3D vector at each basis point or quadrature point:
      * A vector field `Velocity` with component fields `Velocity_X`, `Velocity_Y`, and `Velocity_Z`
      * This field exists at each of 3 basis points...  `Velocity_X_1`, `Velocity_Y_1`, `Velocity_Z_1`, ..., `Velocity_Z_3`
+     * Does the `Velocity_X_1` field return a component count of 3 or 9 and is the base name `Velocity` or `Velocity_X`
+       * If the base name is `Velocity_X`, then there is no place to store an attribute to recover the `Velocity` field unless there is additional metadata stored somewhere for that purpose.
+       * Maybe there is something similar to the assembly structure which stores the field hierarchy.  Disadvantage is that it needs to be done for each entity, so lots of metadata.
      
 
 
