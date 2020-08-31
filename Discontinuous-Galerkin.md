@@ -1,3 +1,5 @@
+### WORK IN PROGRESS -- DON'T MAKE ANY DECISIONS BASED ON WHAT IS BELOW...
+
 * Need to support fields of size `num_basis_points` by `num_element_in_block` at each timestep.
 * The `num_basis_points` will be consistent for a block, but can be different for different blocks.
 * Can also use to store fields at quadrature points?
@@ -37,7 +39,8 @@
 
 * IOSS should already be able to support either mode.
 
-```
+### CDF Representation
+```c
         # Velocity_X_1, Velocity_Y_1, Velocity_Z_1, Velocity_X_2, ..., Velocity_Z_3 
         double vals_elem_var7eb1(time_step, num_el_in_blk1) ;
              vals_elem_var7eb1:name = "Velocity_X_1" ;
@@ -48,7 +51,7 @@
 
 Or, should the attributes more fully describe the composite field:
 
-```
+```c
         # Velocity_X_1, Velocity_Y_1, Velocity_Z_1, Velocity_X_2, ..., Velocity_Z_3 
         double vals_elem_var7eb1(time_step, num_el_in_blk1) ;
              vals_elem_var7eb1:name = "Velocity_X_1" ;
@@ -60,13 +63,35 @@ Or, should the attributes more fully describe the composite field:
 
 Could also more fully describe the "storage type(s)" of the field
 
-```
+```c
         # Velocity_X_1, Velocity_Y_1, Velocity_Z_1, Velocity_X_2, ..., Velocity_Z_3 
         double vals_elem_var7eb1(time_step, num_el_in_blk1) ;
-             vals_elem_var7eb1:name = "Velocity_X_1" ;
+             vals_elem_var7eb1:name = "Velocity_X_1" ;  // Not sure this should be there since duplicates existing element variable names...
              vals_elem_var7eb1:base_name = "Velocity" ;
              vals_elem_var7eb1:component_count = 3,3 ; // First is X,Y,Z second is the 1,2,3
              vals_elem_var7eb1:component_index = 1,1 ;
              vals_elem_var7eb1:storage_type = "Vector3D, Basis3" ;  // Tensor, SymTensor, Quaternion, Count, Quadrature, ...
 ```
+There can be an API function which will return the number of "top-level" fields on the entity.  (The current API will still return all of the low-level fields and their names).  A second API function will return either an array of structures describing each top-level field or an individual top-level field.  Structure will be something like:
+
+```c
+typedef struct ex_field
+{
+  int   index;  // 0-based, can be used to retrieve a specific field ?
+  char *base_name; // Memory provided by application or by library?
+  int   component_count[MAX_FIELD_DEPTH];
+  int   storage_type[MAX_FIELD_DEPTH]; // EX_VECTOR_3D, EX_TENSOR33, EX_BASIS, EX_QUADRATURE, EX_USER
+} ex_field;
+```
+
+Internally, the exodus library will maintain a mapping which lets it efficiently access the fields corresponding to each component of the "top-level" field.  
+* This could probably be provided in the `ex_field` struct, but then that would mean the user would have to allocate additional memory for that storage.  
+* The library *could* build that structure internally and then return a pointer to it for use by the application which would eliminate all memory allocation issues...  (This looks like a good idea; investigate further)
+* Is there a way to indicate any common fields across different entities (The same top-level field exists on element blocks 1, 3, 5, 9)...
+
+### Storage Type
+* Predefined symbols `EX_FIELD_VECTOR` or `EX_FIELD_VECTOR_3D` that indicate which field is being stored.
+* Do we need the component count `VECTOR_3D` vs `VECTOR`.  Can possibly get the information from the component count, but may be ambiguous in the symmetric or anti-symmetric tensor cases.
+* Probably best to fully specify field names -- `EX_VECTOR_3D`
+* Alternative is to just use strings.  Easier to extend, but also ambiguous...
 
