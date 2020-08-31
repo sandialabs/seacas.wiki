@@ -36,3 +36,37 @@
   * Disadvantage is that older clients could not access the fields (Unless the `ex_get_var` function split them up... Probably hard to do correctly; easier to compose the individual fields in Option 1).
 
 * IOSS should already be able to support either mode.
+
+```
+        # Velocity_X_1, Velocity_Y_1, Velocity_Z_1, Velocity_X_2, ..., Velocity_Z_3 
+        double vals_elem_var7eb1(time_step, num_el_in_blk1) ;
+             vals_elem_var7eb1:name = "Velocity_X_1" ;
+             vals_elem_var7eb1:base_name = "Velocity" ;
+             vals_elem_var7eb1:component_count = 9 ;
+             vals_elem_var7eb1:component_index = 1 ;
+```
+
+Or, should the attributes more fully describe the composite field:
+
+```
+        # Velocity_X_1, Velocity_Y_1, Velocity_Z_1, Velocity_X_2, ..., Velocity_Z_3 
+        double vals_elem_var7eb1(time_step, num_el_in_blk1) ;
+             vals_elem_var7eb1:name = "Velocity_X_1" ;
+             vals_elem_var7eb1:base_name = "Velocity" ;
+             vals_elem_var7eb1:order = 2 ;  // Composite
+             vals_elem_var7eb1:component_count = 3,3 ; // First is X,Y,Z second is the 1,2,3
+             vals_elem_var7eb1:component_index = 1,1 ;
+```
+
+Could also more fully describe the "storage type(s)" of the field
+
+```
+        # Velocity_X_1, Velocity_Y_1, Velocity_Z_1, Velocity_X_2, ..., Velocity_Z_3 
+        double vals_elem_var7eb1(time_step, num_el_in_blk1) ;
+             vals_elem_var7eb1:name = "Velocity_X_1" ;
+             vals_elem_var7eb1:base_name = "Velocity" ;
+             vals_elem_var7eb1:component_count = 3,3 ; // First is X,Y,Z second is the 1,2,3
+             vals_elem_var7eb1:component_index = 1,1 ;
+             vals_elem_var7eb1:storage_type = "Vector3D, Basis3" ;  // Tensor, SymTensor, Quaternion, Count, Quadrature, ...
+```
+
