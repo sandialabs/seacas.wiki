@@ -2,12 +2,12 @@
 
 ### WORK IN PROGRESS -- DON'T MAKE ANY DECISIONS BASED ON WHAT IS BELOW...
 
-* Need to support fields of size `num_basis_points` by `num_element_in_block` at each timestep.
-* The `num_basis_points` will be consistent for a block, but can be different for different blocks.
+* Need to support representing fields of size `num_basis_points` by `num_element_in_block` at each timestep.
+  * The `num_basis_points` will be consistent for a block, but can be different for different blocks.
 * Can also use to store fields at quadrature points?
 * Easiest modification is to store `num_basis_points` separate fields as normal element fields.
   * This has problems of ordering -- which field corresponds to which basis point
-  * can use convention of field name suffix [0..num_basis_points)
+    * can use convention of field name suffix [0..num_basis_points)
 * Could create multi-component field (`num_basis_points` by `num_element_in_block`)
   * How are these distinguished from "normal" exodus fields (1 x `num_element_in_block`)
   * A proposed extension is to support "higher-order" fields (vector, sym_tensor, tensor, ...) which this is a step towards.
@@ -17,7 +17,8 @@
     * all element values for basis point 1, all element values for basis point 2, ...
     * The second ordering makes it easier to modify exodus and is probably better for apps?
 
-* Option 1:  Fields are stored in the same manner as current exodus
+* Option 1:  
+  * Fields are stored in the same manner as current exodus
   * There is additional metadata which groups fields together and indicates how fields relate to each other.
   * For example, for a scalar field `Temperature` with 3 basis points, we would store `Temperature_1`, `Temperature_2`, and `Temperature_3` as normal fields.
   * Each field would have metadata or attribute which indicates the "base name" (Temperature), number of components, and which component this field is.  E.g., `Temperature_1` would have attributes `base_name: Temperature`, `component_count: 3`, `component_index: 1`
