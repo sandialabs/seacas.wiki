@@ -1,3 +1,5 @@
+### (Also non scalar fields)
+
 ### WORK IN PROGRESS -- DON'T MAKE ANY DECISIONS BASED ON WHAT IS BELOW...
 
 * Need to support fields of size `num_basis_points` by `num_element_in_block` at each timestep.
