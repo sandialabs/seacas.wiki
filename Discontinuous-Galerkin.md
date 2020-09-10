@@ -1,4 +1,4 @@
-### (Also non scalar fields)
+### (Also non scalar fields or "higher-order" fields)
 
 ### WORK IN PROGRESS -- DON'T MAKE ANY DECISIONS BASED ON WHAT IS BELOW...
 
