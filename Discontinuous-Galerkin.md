@@ -22,12 +22,14 @@
   * There is additional metadata which groups fields together and indicates how fields relate to each other.
   * For example, for a scalar field `Temperature` with 3 basis points, we would store `Temperature_1`, `Temperature_2`, and `Temperature_3` as normal fields.
   * Each field would have metadata or attribute which indicates the "base name" (Temperature), number of components, and which component this field is.  E.g., `Temperature_1` would have attributes `base_name: Temperature`, `component_count: 3`, `component_index: 1`
+    * Could also include parametric location of basis / quadrature point  `parametric_location: -1, 1, 1`
   * There would be an API function which would return this information for each entity.
     * Number of `fields`
     * For each field, return a structure defining:
       * Base field name
       * Number of components
       * Name of each component field in correct order (Is storage allocated by callee, or by api function...)
+      * [?] Parametric location of each component (Is storage allocated by callee, or by api function...)
    * How are "composite fields" handled -- 3D vector at each basis point or quadrature point:
      * A vector field `Velocity` with component fields `Velocity_X`, `Velocity_Y`, and `Velocity_Z`
      * This field exists at each of 3 basis points...  `Velocity_X_1`, `Velocity_Y_1`, `Velocity_Z_1`, ..., `Velocity_Z_3`
