@@ -5,7 +5,7 @@
   * Order may be important (maybe guess from count)
   * Describe type for interpolation -- lagrange/bezier/legendre polynomials/
   * Describe what this type of function means...
-  * Example: https://docs.trilinos.org/dev/packages/intrepid/doc/html/classIntrepid_1_1Basis__HCURL__HEX__I1__FEM.html, https://docs.trilinos.org/dev/packages/intrepid/doc/html/classIntrepid_1_1Basis.html
+  * Example: https://docs.trilinos.org/dev/packages/intrepid/doc/html/classIntrepid_1_1Basis__HCURL__HEX__I1__FEM.html, https://docs.trilinos.org/dev/packages/intrepid/doc/html/classIntrepid_1_1Basis.html, https://docs.trilinos.org/dev/packages/intrepid/doc/html/basis_page.html
   * Eric -- Typically cell - HGRAD, edge - HCURL, and face - HDIV
   * Possibly look at what Visit does...
 
