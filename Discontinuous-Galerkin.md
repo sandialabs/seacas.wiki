@@ -6,6 +6,30 @@
   * Describe type for interpolation -- lagrange/bezier/legendre polynomials/
   * Describe what this type of function means...
   * Example: https://docs.trilinos.org/dev/packages/intrepid/doc/html/classIntrepid_1_1Basis__HCURL__HEX__I1__FEM.html, https://docs.trilinos.org/dev/packages/intrepid/doc/html/classIntrepid_1_1Basis.html, https://docs.trilinos.org/dev/packages/intrepid/doc/html/basis_page.html
+
+### Basis Definition (per element block): HGRAD_QUAD_C2_FEM Example:
+|   DoF   |            | DoF definition |              |              |        |       |      |
+|:-------:|:----------:|:--------------:|:------------:|:------------:|-------:|------:|-----:|
+| ordinal | subc dim   | subc ordinal   | subc DoF ord | subc num DoF |   &xi; |  &eta;|&zeta;|
+| 0       | 0          | 0              | 0            | 1            |  -1.0  | -1.0  | 0.0  |
+| 1       | 0          | 1              | 0            | 1            |   1.0  | -1.0  | 0.0  |
+| 2       | 0          | 2              | 0            | 1            |   1.0  |  1.0  | 0.0  |
+| 3       | 0          | 3              | 0            | 1            |  -1.0  |  1.0  | 0.0  |
+| 4       | 1          | 0              | 0            | 1            |   0.0  | -1.0  | 0.0  |
+| 5       | 1          | 1              | 0            | 1            |   1.0  |  0.0  | 0.0  |
+| 6       | 1          | 2              | 0            | 1            |   0.0  |  1.0  | 0.0  |
+| 7       | 1          | 3              | 0            | 1            |  -1.0  |  0.0  | 0.0  |
+| 8       | 2          | 0              | 0            | 1            |   0.0  |  0.0  | 0.0  |
+| MAX     | maxScDim=2 | maxScOrd=3     | maxDfOrd=0   | -            |        |       |      |
+
+ * `DoF ordinal` is not stored -- implicit numbering
+ * `subc dim`: dimension of the subcell associated with the specified DoF ordinal -- 0 node, 1 edge, 2 face
+ * `subc ordinal`: ordinal of the subcell relative to its parent cell -- 0..n for each ordinal with the same `subc dim`
+ * `subc DoF ordinal`: ordinal of the DoF relative to the subcell
+ * `subc num DoF`: cardinality of the DoF set associated with this subcell.
+ * &xi;, &eta;, &zeta; -- Parametric coordinate location of the DoF (Only first `ndim` values are valid)
+
+### Notes...
   * Eric -- Typically cell - HGRAD, edge - HCURL, and face - HDIV
   * Possibly look at what Visit does...
 
