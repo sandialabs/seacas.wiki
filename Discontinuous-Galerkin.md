@@ -29,6 +29,35 @@
  * `subc num DoF`: cardinality of the DoF set associated with this subcell.
  * &xi;, &eta;, &zeta; -- Parametric coordinate location of the DoF (Only first `ndim` values are valid)
 
+Potential Exodus/NetCDF CDF Representation:
+ * Entity attribute on an element block:
+   * Basis:name, text
+   * Basis:num_dof, scalar (or cardinality?)
+   * Basis:subc_dim, vector of size num_dof integers
+   * Basis:subc_ordinal, vector of size num_dof integers
+   * Basis:subc_dof_ordinal, vector of size num_dof integers
+   * Basis:subc_num_dof, vector of size num_dof integers
+   * Basis:xi, vector of size num_dof doubles
+   * Basis:eta  (if 2D/3D), vector of size num_dof doubles
+   * Basis:zeta (if 3D), vector of size num_dof doubles
+   * Do we need `type` or `degree` or parse from name:
+     * HCURL_TRI_I1_FEM -- type=FEM, degree=1
+     * HGRAD_WEDGE_C2_FEM -- type=FEM, degree=2
+
+As an example, assume `HCURL_TRI_I1_FEM` basis being used on an element block of triangles:
+```properties
+        int64 connect1(num_el_in_blk1, num_nod_per_el1) ;
+                connect1:elem_type = "tri4" ; // Current Exodus
+                connect1:Basis@name = "HCURL_TRI_I1_FEM" ; 
+                connect1:Basis@num_dof = 3 ;
+                connect1:Basis@subc_dim = 1, 1, 1 ;
+                connect1:Basis@subc_ordinal = 0, 1, 2 ;
+                connect1:Basis@subc_dof_ordinal = 0, 0, 0 ;
+                connect1:Basis@subc_num_dof = 1, 1, 1 ;
+                connect1:Basis@xi = 0.5, 0.5, 0.0 ;
+                connect1:Basis@eta = 0.0, 0.5, 0.5 ;
+```
+
 ### Notes...
   * Eric -- Typically cell - HGRAD, edge - HCURL, and face - HDIV
   * Possibly look at what Visit does...
