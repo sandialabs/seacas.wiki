@@ -27,15 +27,15 @@
 
 ### Potential Exodus/NetCDF CDF Representation:
  * [Entity attribute](https://github.com/gsjaardema/seacas/wiki/Entity-Attributes) on an element block:
-   * `Basis:name`, text
-   * `Basis:cardinality`, scalar
-   * `Basis:subc_dim`, vector of size `cardinality` integers
-   * `Basis:subc_ordinal`, vector of size `cardinality` integers
-   * `Basis:subc_dof_ordinal`, vector of size `cardinality` integers
-   * `Basis:subc_num_dof`, vector of size `cardinality` integers
-   * `Basis:xi`, vector of size `cardinality` doubles
-   * `Basis:eta`  (if 2D/3D), vector of size `cardinality` doubles
-   * `Basis:zeta` (if 3D), vector of size `cardinality` doubles
+   * `Basis@name`, text
+   * `Basis@cardinality`, scalar
+   * `Basis@subc_dim`, vector of size `cardinality` integers
+   * `Basis@subc_ordinal`, vector of size `cardinality` integers
+   * `Basis@subc_dof_ordinal`, vector of size `cardinality` integers
+   * `Basis@subc_num_dof`, vector of size `cardinality` integers
+   * `Basis@xi`, vector of size `cardinality` doubles
+   * `Basis@eta`  (if 2D/3D), vector of size `cardinality` doubles
+   * `Basis@zeta` (if 3D), vector of size `cardinality` doubles
    * Do we need `type` or `degree` or parse from name:
      * `HCURL_TRI_I1_FEM` -- type=FEM, degree=1
      * `HGRAD_WEDGE_C2_FEM` -- type=FEM, degree=2
@@ -45,7 +45,7 @@ As an example, assume `HCURL_TRI_I1_FEM` basis being used on an element block of
         int64 connect1(num_el_in_blk1, num_nod_per_el1) ;
                 connect1:elem_type = "tri4" ; // Current Exodus
                 connect1:Basis@name = "HCURL_TRI_I1_FEM" ; 
-                connect1:Basis@num_dof = 3 ;
+                connect1:Basis@cardinality = 3 ;
                 connect1:Basis@subc_dim = 1, 1, 1 ;
                 connect1:Basis@subc_ordinal = 0, 1, 2 ;
                 connect1:Basis@subc_dof_ordinal = 0, 0, 0 ;
@@ -61,7 +61,7 @@ As an example, assume `HCURL_TRI_I1_FEM` basis being used on an element block of
 * Can also use this concept to store fields at quadrature points?
 * Easiest modification is to store `Basis@cardinality` separate fields as normal element fields.
   * This has problems of ordering -- which field corresponds to which basis point
-    * can use convention of field name suffix [0..num_basis_points)
+    * can use convention of field name suffix [0..Basis@cardinality)
     * Relates back to the `Basis` entity attributes stored on the element block (or assembly?). 
       * This will give the ordering and the parametric location of the field component within the element.
 
@@ -102,19 +102,19 @@ Or, should the attributes more fully describe the composite field:
              vals_elem_var7eb1:name = "Velocity_X_0" ;
              vals_elem_var7eb1:base_name = "Velocity" ;
              vals_elem_var7eb1:order = 2 ;  // Composite
-             vals_elem_var7eb1:component_count = 3,3 ; // First is X,Y,Z second is the 1,2,3
-             vals_elem_var7eb1:component_index = 1,1 ;
+             vals_elem_var7eb1:component_count = 3,3 ; // First is X,Y,Z second is the 0,1,2
+             vals_elem_var7eb1:component_index = 0,0 ;
 ```
 
 Could also more fully describe the "storage type(s)" of the field
 
 ```c
-        # Velocity_X_1, Velocity_Y_1, Velocity_Z_1, Velocity_X_2, ..., Velocity_Z_3 
+        # Velocity_X_0, Velocity_Y_0, Velocity_Z_0, Velocity_X_1, ..., Velocity_Z_2 
         double vals_elem_var7eb1(time_step, num_el_in_blk1) ;
-             vals_elem_var7eb1:name = "Velocity_X_1" ;  // Not sure this should be there since duplicates existing element variable names...
+             vals_elem_var7eb1:name = "Velocity_X_0" ;  // Not sure this should be there since duplicates existing element variable names...
              vals_elem_var7eb1:base_name = "Velocity" ;
-             vals_elem_var7eb1:component_count = 3,3 ; // First is X,Y,Z second is the 1,2,3
-             vals_elem_var7eb1:component_index = 1,1 ;
+             vals_elem_var7eb1:component_count = 3,3 ; // First is X,Y,Z second is the 0,1,2
+             vals_elem_var7eb1:component_index = 0,0 ;
              vals_elem_var7eb1:storage_type = "Vector3D, Basis3" ;  // Tensor, SymTensor, Quaternion, Count, Quadrature, ...
              vals_elem_var7eb1:storage_type = "EX_VECTOR_3D, EX_BASIS" ; // Alternative with pre-defined types...
 ```
