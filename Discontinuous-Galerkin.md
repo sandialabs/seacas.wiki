@@ -83,38 +83,27 @@ As an example, assume `HCURL_TRI_I1_FEM` basis being used on an element block of
        * If the base name is `Velocity_X`, then there is no place to store an attribute to recover the `Velocity` field unless there is additional metadata stored somewhere for that purpose.
        * Maybe there is something similar to the assembly structure which stores the field hierarchy.  Disadvantage is that it needs to be done for each entity, so lots of metadata.
      
-
-### CDF Representation
+### CDF Representation -- Basis Field
 ```c
-        # Velocity_X_0, Velocity_Y_0, Velocity_Z_0, Velocity_X_1, ..., Velocity_Z_2 
+        # Temperature field on HCURL_TRI_I1_FEM Basis -- Temperature_0, Temperature_1, Temperature_2
         double vals_elem_var7eb1(time_step, num_el_in_blk1) ;
-             vals_elem_var7eb1:name = "Velocity_X_0" ;
-             vals_elem_var7eb1:base_name = "Velocity" ;
-             vals_elem_var7eb1:component_count = 9 ;
-             vals_elem_var7eb1:component_index = 0 ;
+             vals_elem_var7eb1:name = "Temperature_2" ;  // Not sure this is needed since it duplicates existing element variable names...
+             vals_elem_var7eb1:base_name = "Temperature" ;
+             vals_elem_var7eb1:component_count = 3 ; 
+             vals_elem_var7eb1:component_index = 2 ;
+             vals_elem_var7eb1:storage_type = "Basis3" ;  // Tensor, SymTensor, Quaternion, Count, Quadrature, ...
+             vals_elem_var7eb1:storage_type = "EX_BASIS" ; // Alternative with pre-defined types...
 ```
 
-Or, should the attributes more fully describe the composite field:
-
-```c
-        # Velocity_X_0, Velocity_Y_0, Velocity_Z_0, Velocity_X_1, ..., Velocity_Z_2 
-        double vals_elem_var7eb1(time_step, num_el_in_blk1) ;
-             vals_elem_var7eb1:name = "Velocity_X_0" ;
-             vals_elem_var7eb1:base_name = "Velocity" ;
-             vals_elem_var7eb1:order = 2 ;  // Composite
-             vals_elem_var7eb1:component_count = 3,3 ; // First is X,Y,Z second is the 0,1,2
-             vals_elem_var7eb1:component_index = 0,0 ;
-```
-
-Could also more fully describe the "storage type(s)" of the field
+### CDF Representation -- Composite Fields
 
 ```c
         # Velocity_X_0, Velocity_Y_0, Velocity_Z_0, Velocity_X_1, ..., Velocity_Z_2 
         double vals_elem_var7eb1(time_step, num_el_in_blk1) ;
              vals_elem_var7eb1:name = "Velocity_X_0" ;  // Not sure this should be there since duplicates existing element variable names...
              vals_elem_var7eb1:base_name = "Velocity" ;
-             vals_elem_var7eb1:component_count = 3,3 ; // First is X,Y,Z second is the 0,1,2
-             vals_elem_var7eb1:component_index = 0,0 ;
+             vals_elem_var7eb1:component_count = 3, 3 ; // First is X,Y,Z second is the 0,1,2
+             vals_elem_var7eb1:component_index = 0, 0 ; // How do we know composite cardinality (2 in this case)
              vals_elem_var7eb1:storage_type = "Vector3D, Basis3" ;  // Tensor, SymTensor, Quaternion, Count, Quadrature, ...
              vals_elem_var7eb1:storage_type = "EX_VECTOR_3D, EX_BASIS" ; // Alternative with pre-defined types...
 ```
