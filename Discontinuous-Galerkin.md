@@ -1,11 +1,6 @@
 ### (Also non scalar fields or "higher-order" fields)
+### WORK IN PROGRESS -- DON'T MAKE ANY DECISIONS BASED ON WHAT IS BELOW...
 
-### Comments/Discussion from 09/15/202 Meeting --
-* Need description of what the basis functions are...
-  * Order may be important (maybe guess from count)
-  * Describe type for interpolation -- lagrange/bezier/legendre polynomials/
-  * Describe what this type of function means...
-  * Example: https://docs.trilinos.org/dev/packages/intrepid/doc/html/classIntrepid_1_1Basis__HCURL__HEX__I1__FEM.html, https://docs.trilinos.org/dev/packages/intrepid/doc/html/classIntrepid_1_1Basis.html, https://docs.trilinos.org/dev/packages/intrepid/doc/html/basis_page.html
 
 ### Basis Definition (per element block): HGRAD_QUAD_C2_FEM Example:
 |   DoF   |            | DoF definition |              |              |        |       |      |
@@ -58,64 +53,52 @@ As an example, assume `HCURL_TRI_I1_FEM` basis being used on an element block of
                 connect1:Basis@eta = 0.0, 0.5, 0.5 ;
 ```
 
-### Notes...
-  * Eric -- Typically cell - HGRAD, edge - HCURL, and face - HDIV
-  * Possibly look at what Visit does...
+### Field Representation
 
-### WORK IN PROGRESS -- DON'T MAKE ANY DECISIONS BASED ON WHAT IS BELOW...
-
-* Need to support representing fields of size `num_basis_points` by `num_element_in_block` at each timestep.
-  * The `num_basis_points` will be consistent for a block, but can be different for different blocks.
-* Can also use to store fields at quadrature points?
-* Easiest modification is to store `num_basis_points` separate fields as normal element fields.
+* Need to support representing fields of size `Basis@cardinality` by `num_element_in_block` at each timestep.
+  * The `Basis@cardinality` will be consistent for a block, but can be different for different blocks.
+* Can also use this concept to store fields at quadrature points?
+* Easiest modification is to store `Basis@cardinality` separate fields as normal element fields.
   * This has problems of ordering -- which field corresponds to which basis point
     * can use convention of field name suffix [0..num_basis_points)
-* Could create multi-component field (`num_basis_points` by `num_element_in_block`)
-  * How are these distinguished from "normal" exodus fields (1 x `num_element_in_block`)
-  * A proposed extension is to support "higher-order" fields (vector, sym_tensor, tensor, ...) which this is a step towards.
-  * Flesh out extension so API doesn't have multiple changes...
-  * What is the interleave for this:
-    * all values for element 1, all values for element 2, ...
-    * all element values for basis point 1, all element values for basis point 2, ...
-    * The second ordering makes it easier to modify exodus and is probably better for apps?
+    * Relates back to the `Basis` entity attributes stored on the element block (or assembly?). 
+      * This will give the ordering and the parametric location of the field component within the element.
 
-* Option 1:  
-  * Fields are stored in the same manner as current exodus
-  * There is additional metadata which groups fields together and indicates how fields relate to each other.
-  * For example, for a scalar field `Temperature` with 3 basis points, we would store `Temperature_1`, `Temperature_2`, and `Temperature_3` as normal fields.
-  * Each field would have metadata or attribute which indicates the "base name" (Temperature), number of components, and which component this field is.  E.g., `Temperature_1` would have attributes `base_name: Temperature`, `component_count: 3`, `component_index: 1`
-    * Could also include parametric location of basis / quadrature point  `parametric_location: -1, 1, 1`
+* There is additional metadata which groups field components together and indicates how fields relate to each other.
+* For example, for a scalar field `Temperature` with basis cardinality 3, we would store `Temperature_0`, `Temperature_1`, and `Temperature_2` as normal fields.
+  * Each field would have metadata or attribute which indicates the "base name" (Temperature), cardinality, and which component this field is.  E.g., `Temperature_0` would have attributes `base_name: Temperature`, `cardinality: 3`, `component_index: 0`
+    * Field probably needs a reference to the basis if it is a "basis-type" field...
+    * The parametric location of this degree of freedom could be determined by referencing the Basis definition on the element block.
   * There would be an API function which would return this information for each entity.
-    * Number of `fields`
+    * Number of `fields` (Temperature_0, Temperature_1, Temperature_2 would be 1 field)
     * For each field, return a structure defining:
       * Base field name
       * Number of components
       * Name of each component field in correct order (Is storage allocated by callee, or by api function...)
-      * [?] Parametric location of each component (Is storage allocated by callee, or by api function...)
    * How are "composite fields" handled -- 3D vector at each basis point or quadrature point:
      * A vector field `Velocity` with component fields `Velocity_X`, `Velocity_Y`, and `Velocity_Z`
-     * This field exists at each of 3 basis points...  `Velocity_X_1`, `Velocity_Y_1`, `Velocity_Z_1`, ..., `Velocity_Z_3`
-     * Does the `Velocity_X_1` field return a component count of 3 or 9 and is the base name `Velocity` or `Velocity_X`
+     * This field exists at each of 3 basis points...  `Velocity_X_0`, `Velocity_Y_0`, `Velocity_Z_0`, ..., `Velocity_Z_2`
+     * Does the `Velocity_X_0` field return a component count of 3 or 9 and is the base name `Velocity` or `Velocity_X`
        * If the base name is `Velocity_X`, then there is no place to store an attribute to recover the `Velocity` field unless there is additional metadata stored somewhere for that purpose.
        * Maybe there is something similar to the assembly structure which stores the field hierarchy.  Disadvantage is that it needs to be done for each entity, so lots of metadata.
      
 
 ### CDF Representation
 ```c
-        # Velocity_X_1, Velocity_Y_1, Velocity_Z_1, Velocity_X_2, ..., Velocity_Z_3 
+        # Velocity_X_0, Velocity_Y_0, Velocity_Z_0, Velocity_X_1, ..., Velocity_Z_2 
         double vals_elem_var7eb1(time_step, num_el_in_blk1) ;
-             vals_elem_var7eb1:name = "Velocity_X_1" ;
+             vals_elem_var7eb1:name = "Velocity_X_0" ;
              vals_elem_var7eb1:base_name = "Velocity" ;
              vals_elem_var7eb1:component_count = 9 ;
-             vals_elem_var7eb1:component_index = 1 ;
+             vals_elem_var7eb1:component_index = 0 ;
 ```
 
 Or, should the attributes more fully describe the composite field:
 
 ```c
-        # Velocity_X_1, Velocity_Y_1, Velocity_Z_1, Velocity_X_2, ..., Velocity_Z_3 
+        # Velocity_X_0, Velocity_Y_0, Velocity_Z_0, Velocity_X_1, ..., Velocity_Z_2 
         double vals_elem_var7eb1(time_step, num_el_in_blk1) ;
-             vals_elem_var7eb1:name = "Velocity_X_1" ;
+             vals_elem_var7eb1:name = "Velocity_X_0" ;
              vals_elem_var7eb1:base_name = "Velocity" ;
              vals_elem_var7eb1:order = 2 ;  // Composite
              vals_elem_var7eb1:component_count = 3,3 ; // First is X,Y,Z second is the 1,2,3
@@ -159,3 +142,9 @@ Internally, the exodus library will maintain a mapping which lets it efficiently
 * Probably best to fully specify field names -- `EX_VECTOR_3D`
 * Alternative is to just use strings.  Easier to extend, but also ambiguous...
 
+### Comments/Discussion from 09/15/202 Meeting --
+* Need description of what the basis functions are...
+  * Order may be important (maybe guess from count)
+  * Describe type for interpolation -- lagrange/bezier/legendre polynomials/
+  * Describe what this type of function means...
+  * Example: https://docs.trilinos.org/dev/packages/intrepid/doc/html/classIntrepid_1_1Basis__HCURL__HEX__I1__FEM.html, https://docs.trilinos.org/dev/packages/intrepid/doc/html/classIntrepid_1_1Basis.html, https://docs.trilinos.org/dev/packages/intrepid/doc/html/basis_page.html
