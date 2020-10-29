@@ -29,7 +29,7 @@
  * `subc num DoF`: cardinality of the DoF set associated with this subcell.
  * &xi;, &eta;, &zeta; -- Parametric coordinate location of the DoF (Only first `ndim` values are valid)
 
-Potential Exodus/NetCDF CDF Representation:
+### Potential Exodus/NetCDF CDF Representation:
  * Entity attribute on an element block:
    * Basis:name, text
    * Basis:num_dof, scalar (or cardinality?)
