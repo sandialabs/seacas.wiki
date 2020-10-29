@@ -26,19 +26,19 @@
  * &xi;, &eta;, &zeta; -- Parametric coordinate location of the DoF (Only first `ndim` values are valid)
 
 ### Potential Exodus/NetCDF CDF Representation:
- * Entity attribute on an element block:
-   * Basis:name, text
-   * Basis:num_dof, scalar (or cardinality?)
-   * Basis:subc_dim, vector of size num_dof integers
-   * Basis:subc_ordinal, vector of size num_dof integers
-   * Basis:subc_dof_ordinal, vector of size num_dof integers
-   * Basis:subc_num_dof, vector of size num_dof integers
-   * Basis:xi, vector of size num_dof doubles
-   * Basis:eta  (if 2D/3D), vector of size num_dof doubles
-   * Basis:zeta (if 3D), vector of size num_dof doubles
+ * [Entity attribute](https://github.com/gsjaardema/seacas/wiki/Entity-Attributes) on an element block:
+   * `Basis:name`, text
+   * `Basis:cardinality`, scalar
+   * `Basis:subc_dim`, vector of size `cardinality` integers
+   * `Basis:subc_ordinal`, vector of size `cardinality` integers
+   * `Basis:subc_dof_ordinal`, vector of size `cardinality` integers
+   * `Basis:subc_num_dof`, vector of size `cardinality` integers
+   * `Basis:xi`, vector of size `cardinality` doubles
+   * `Basis:eta`  (if 2D/3D), vector of size `cardinality` doubles
+   * `Basis:zeta` (if 3D), vector of size `cardinality` doubles
    * Do we need `type` or `degree` or parse from name:
-     * HCURL_TRI_I1_FEM -- type=FEM, degree=1
-     * HGRAD_WEDGE_C2_FEM -- type=FEM, degree=2
+     * `HCURL_TRI_I1_FEM` -- type=FEM, degree=1
+     * `HGRAD_WEDGE_C2_FEM` -- type=FEM, degree=2
 
 As an example, assume `HCURL_TRI_I1_FEM` basis being used on an element block of triangles:
 ```properties
