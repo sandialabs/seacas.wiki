@@ -17,6 +17,7 @@
 | 8       | 2          | 0              | 0            | 1            |   0.0  |  0.0  | 0.0  |
 | MAX     | maxScDim=2 | maxScOrd=3     | maxDfOrd=0   | -            |        |       |      |
 
+ * Based on https://docs.trilinos.org/dev/packages/intrepid/doc/html/classIntrepid_1_1Basis.html
  * `DoF ordinal` is not stored -- implicit numbering
  * `subc dim`: dimension of the subcell associated with the specified DoF ordinal -- 0 node, 1 edge, 2 face
  * `subc ordinal`: ordinal of the subcell relative to its parent cell -- 0..n for each ordinal with the same `subc dim`
