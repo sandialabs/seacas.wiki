@@ -20,7 +20,7 @@ Welcome to the seacas wiki!
  * [Dynamic Topology](https://github.com/gsjaardema/seacas/wiki/Dynamic_Topology)
 
  * Non-scalar fields – Displacement is a vector; Stress is a symmetric tensor.  Currently done via naming conventions. 
-   * See https://github.com/gsjaardema/seacas/wiki/Discontinuous-Galerkin
+   * See [Discontinuous Galerkin](https://github.com/gsjaardema/seacas/wiki/Discontinuous-Galerkin)
  * Integer field data – Currently handled by conversion to/from double floating point data.  OK up to about 48-bits, but won’t work for larger integers
  * Structured Mesh storage; Hybrid (structured / unstructured) mesh.
 
