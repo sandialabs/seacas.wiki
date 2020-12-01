@@ -141,8 +141,6 @@ An assembly `attribute` is similar to an IOSS property consisting of a name, a t
  ex_get_reduction_variable_param(exoid, EX_ASSEMBLY, &num_variables);
 ```
 
-[UNDECIDED] Can also define and query the assembly truth table which will specify which variables are defined on which assemblies.  
-
 Note that there will be a value written to and read from the database for all variables on all assemblies, but only the values corresponding to a defined variable will be valid values.  
 
 ### Define / Query names of variables on an assembly
@@ -229,11 +227,11 @@ See the files `testwt-assembly.c`, `testrd-assembly.c` and `test-add-assembly.c`
 ### Distribution
 * [x] Developed on branch `exodus-blob`
 * [x] Branch merged into SEACAS/github master branch
-* [ ] Snapshot to Trilinos
-* [ ] Snapshot to Sierra
+* [x] Snapshot to Trilinos
+* [x] Snapshot to Sierra
 * [x] Inform Paraview Developers to they can support
-* [ ] Inform STK Developers
-* [ ] Inform CUBIT Developers
+* [x] Inform STK Developers
+* [x] Inform CUBIT Developers
 ### IOSS
 * [x] Add an `Assembly` Ioss::GroupingEntity class
 * [x] Read assembly information from Exodus file and create the assembly graph in an Ioss Region.
