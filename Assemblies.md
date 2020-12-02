@@ -249,6 +249,10 @@ Applications will need to be modified to support assemblies.  Unless noted below
  * [ ] EJOIN: Output file will have merged assemblies from input files. 
    * [ ] Maybe create new assembly consisting of element blocks from each input file to make it easy to see where blocks came from...
  * [ ] EXODIFF: Can do diff of assembly attributes and transient data.
+ * [ ] DECOMP (NEM_SLICE / NEM_SPREAD):
+   * [ ] Basic assembly structure.
+   * [ ] Entity Attributes and Reduction Variables
+ * [ ] SLICE
  * [x] IO_INFO: Show assembly graph. [`io_modify` will verify assembly graph and also output a `dot` file which can give a graphical representation of the assembly graph.]
  * [x] IO_SHELL: replicate to output file.
  * [x] Exodus.py: Query and Create Assembly data from / to an exodus file.
@@ -259,6 +263,9 @@ Applications will need to be modified to support assemblies.  Unless noted below
    * [ ] GREPOS: what is needed to replicate assembly structure to output file. 
    * [ ] APREPRO: Is there a benefit to having aprepro access to assembly data.
    * [ ] EXO2MAT / MAT2EXO: 
+
+ * Not planned:
+   * Algebra, GJoin, Mapvar, Blot, ex1ex2v2, ex2ex1v2, fastq, gen3d, genshell, numbers, txtexo, exotxt.
 
 ### Creation / Modification of Assemblies
  * [x] Created `io_modify` which can add/modify the assembly information in an existing exodus file. For certain modification, the file is modified in place; other modifications require creating a new file.
