@@ -242,14 +242,18 @@ See the files `testwt-assembly.c`, `testrd-assembly.c` and `test-add-assembly.c`
 ### SEACAS Applications
 Applications will need to be modified to support assemblies.  Unless noted below, a SEACAS application will not know about assemblies or replicate them to an output file the application creates (i.e., assembly information will be lost).
  * [ ] EPU: Assume assembly structure the same on all processor files; replicate to the output file(s)
+   * [x] Basic support -- Assemblies copied from input file to output file.  Assumes similar assembly definitions on all fpp files.
+   * [ ] Entity Attributes -- Copy any (assembly and other entity) entity attributes from input file to output file.
+   * [ ] Reduction Variables -- Copy any (assembly and other entity) reduction variables from input file(s) to output file.
  * [ ] CONJOIN: Assembly structure in the first database will be replicated to output file.  If any part subsetting, then the part will be removed from any assemblies it was in.
  * [ ] EJOIN: Output file will have merged assemblies from input files. 
-   * Maybe create new assembly consisting of element blocks from each input file to make it easy to see where blocks came from...
+   * [ ] Maybe create new assembly consisting of element blocks from each input file to make it easy to see where blocks came from...
  * [ ] EXODIFF: Can do diff of assembly attributes and transient data.
  * [x] IO_INFO: Show assembly graph. [`io_modify` will verify assembly graph and also output a `dot` file which can give a graphical representation of the assembly graph.]
  * [x] IO_SHELL: replicate to output file.
 
  * Scoping Needed:
+   * [ ] Exodus -- Fortran API support for assemblies
    * [ ] EXPLORE: Scope what is needed to show assembly structure. 
    * [ ] GREPOS: what is needed to replicate assembly structure to output file. 
    * [ ] APREPRO: Is there a benefit to having aprepro access to assembly data.
