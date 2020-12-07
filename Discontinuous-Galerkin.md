@@ -1,6 +1,9 @@
 ### (Also non scalar fields or "higher-order" fields)
 ### WORK IN PROGRESS -- DON'T MAKE ANY DECISIONS BASED ON WHAT IS BELOW...
 
+### QUESTIONS:
+ * Is there only a single basis per element block?
+ 
 
 ### Basis Definition (per element block): HGRAD_QUAD_C2_FEM Example:
 |   DoF   |            | DoF definition |              |              |        |       |      |
