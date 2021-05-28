@@ -30,8 +30,8 @@
 
 ### Potential Exodus/NetCDF CDF Representation:
  * [Entity attribute](https://github.com/gsjaardema/seacas/wiki/Entity-Attributes) on an element block:
-   * `Basis@name`, text
-   * `Basis@cardinality`, scalar
+   * `Basis@name`, text [HGRAD_QUAD_C2_FEM in example above]
+   * `Basis@cardinality`, scalar [9 in example above]
    * `Basis@subc_dim`, vector of size `cardinality` integers
    * `Basis@subc_ordinal`, vector of size `cardinality` integers
    * `Basis@subc_dof_ordinal`, vector of size `cardinality` integers
