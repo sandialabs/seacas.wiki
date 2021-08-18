@@ -35,4 +35,4 @@ Perhaps native mapping down to HDF5 instead of to NetCDF (Not sure of this since
 
 ### Developer-Oriented Things
  * Codespell: `codespell -I codespell-ignore.txt --skip="*.eps,*.pdf,*.png,*.cgns,*.g"`
- * Coverity: `git checkout coverity_scan; git merge master; git push; git checkout master`
+ * Coverity: `git checkout coverity; git merge master; git push; git checkout master`
