@@ -128,8 +128,21 @@ Internally, the exodus library will maintain a mapping which lets it efficiently
 * Is there a way to indicate any common fields across different entities (The same top-level field exists on element blocks 1, 3, 5, 9)...
 * API Function will permit accessing all data in the field, or a particular component.
   * Interleave would be all of each component (all X, all Y, all Z; not x1, y1, z1, x2, y2, z2, ..., xn, yn, zn)
+* Could add dimension and units to the ex_field struct.  Avoids multiple API functions...
 
 **Internals**  On file open, or lazily, (or via specific API call), the Exodus library could parse all fields on all (or specified) entities and keep that storage internally for faster query from application. The library could then return a pointer to either the entire field data for a specific entity or to a specific entry on that specific entity.  The internal storage would use an allocated array of `ex_field` structs.  This would remove some issues with memory allocation ownership and might make it easier on the client as they don't need to do queries and then memory allocations...  Makes it easier to modify the ex_field structure if needed...
+**API**
+```
+  int ex_get_field_param(int exoid, ex_entity_type obj_type, int obj_id, ex_field *field_data[]); // Get all
+  int ex_get_field_param(int exoid, ex_entity_type obj_type, int obj_id, int entry, ex_field *field_data); // Get one
+  void ex_put_field_param(int exoid, ex_entity_type obj_type, int obj_id, int num_entry, ex_field* const field_data[]);
+```
+* Note the use of `field` instead of `var` -- Maybe use that convention to distinguish between new/old API?
+* If `field_data` is NULL, then just return the count; otherwise set `field_data` to point to exodus internal data.
+* Returns the number of "high-level" fields on this object.
+* Is it an error to mix old/new API (var vs field) on an entity type?
+  * OK on read, but old api will just have access to scalar fields.
+
 
 ### Storage Type
 * Predefined symbols `EX_FIELD_VECTOR` or `EX_FIELD_VECTOR_3D` that indicate which field is being stored.
