@@ -116,7 +116,7 @@ There can be an API function which will return the number of "top-level" fields 
 typedef struct ex_field
 {
   int   offset;  // 0-based, gives the offset to the first component in this field in all the fields on this entity
-  char *base_name; // Memory provided by application or by library?
+  char *field_name; // Memory provided by application or by library?
   int   component_count[MAX_FIELD_DEPTH];
   int   storage_type[MAX_FIELD_DEPTH]; // EX_VECTOR_3D, EX_TENSOR33, EX_BASIS, EX_QUADRATURE, EX_USER
 } ex_field;
