@@ -3,6 +3,7 @@ Welcome to the seacas wiki!
  * [Parallel-ID-Issues](https://github.com/gsjaardema/seacas/wiki/Parallel-ID-Issues) ID Mapping issues in parallel 
  * [How Do I](https://github.com/gsjaardema/seacas/wiki/How-Do-I).  A few examples of what code and command to use to accomplish certain tasks.  (Not much yet)
  * [Exodus Fortran Strangeness](https://github.com/gsjaardema/seacas/wiki/Exodus-Fortran-Strangeness)
+ * [Exodus Capacity](https://github.com/gsjaardema/seacas/wiki/Exodus-Capacity)
 
 ## Recent extensions to Exodus format
  * [x] [Assemblies](https://github.com/gsjaardema/seacas/wiki/Assemblies) Also known as _Groups_ [Implemented]
