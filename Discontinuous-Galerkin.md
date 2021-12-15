@@ -115,7 +115,7 @@ There can be an API function which will return the number of "top-level" fields 
 ```c
 typedef struct ex_field
 {
-  int   index;  // 0-based, can be used to retrieve a specific field ?
+  int   offset;  // 0-based, gives the offset to the first component in this field in all the fields on this entity
   char *base_name; // Memory provided by application or by library?
   int   component_count[MAX_FIELD_DEPTH];
   int   storage_type[MAX_FIELD_DEPTH]; // EX_VECTOR_3D, EX_TENSOR33, EX_BASIS, EX_QUADRATURE, EX_USER
@@ -128,6 +128,8 @@ Internally, the exodus library will maintain a mapping which lets it efficiently
 * Is there a way to indicate any common fields across different entities (The same top-level field exists on element blocks 1, 3, 5, 9)...
 * API Function will permit accessing all data in the field, or a particular component.
   * Interleave would be all of each component (all X, all Y, all Z; not x1, y1, z1, x2, y2, z2, ..., xn, yn, zn)
+
+**Internals**  On file open, or lazily, (or via specific API call), the Exodus library could parse all fields on all (or specified) entities and keep that storage internally for faster query from application. The library could then return a pointer to either the entire field data for a specific entity or to a specific entry on that specific entity.  The internal storage would use an allocated array of `ex_field` structs.  This would remove some issues with memory allocation ownership and might make it easier on the client as they don't need to do queries and then memory allocations...  Makes it easier to modify the ex_field structure if needed...
 
 ### Storage Type
 * Predefined symbols `EX_FIELD_VECTOR` or `EX_FIELD_VECTOR_3D` that indicate which field is being stored.
