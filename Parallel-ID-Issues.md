@@ -13,7 +13,7 @@ The map issue with the decomposed/recomposed files is as follows:
 * If an application reads the `original_global_id_map`, then it can provide the user with the same node/element ids in parallel as in serial.  If not, then the node/element ids will be the serial mesh implicit node ids.
 * In Sierra, in the “pre-original_global_id_map” times, we had an option to ignore the node/element maps in serial runs so that the node/element ids would match in serial and parallel runs.
 * I then added the `original_global_id_map` capability to `nem_spread` and life was good again…
-* EPU does not read the `original_global_id_map`, so if you do a decomp followed by an immediate epu, the resulting mesh will only have the 1…N map and the original node/element id map will be lost.
+* [Fixed in EPU-5.0] EPU does not read the `original_global_id_map`, so if you do a decomp followed by an immediate epu, the resulting mesh will only have the 1…N map and the original node/element id map will be lost.
   * An exodiff at this point will give a error since original mesh had 10,20,30,40,50 and epu’d mesh has 1,2,3,4,5
 * IOSS combines the global->serial implicit node map with the `original_global_id_map` and presents the client application with the doubly mapped ids.  (10,20,30,40,50 in the example above)
   * On output, the files will have the 10,20,30 and 30,40,50 map and epu will create an output file with 10,20,30,40,50 map.
