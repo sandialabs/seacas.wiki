@@ -19,20 +19,20 @@ The map issue with the decomposed/recomposed files is as follows:
   * On output, the files will have the 10,20,30 and 30,40,50 map and epu will create an output file with 10,20,30,40,50 map.
   * Exodiff at this point will work since original and epu’d mesh have same 10,20,30,40,50 map
 
-If the original file has a node map that is a permutation of 1..#nodes, then there will probalby be confusion following an epu since the original and epu'd file will look similar, but the ids will be scrambled.
+If the original file has a node map that is a permutation of 1..#nodes, then there will probably be confusion following an epu since the original and epu'd file will look similar, but the ids will be scrambled.
 * For simplicity we will reduce this down to a 5 node mesh.  Assume map is 1,5,2,4,3
 * Decompose to 2 processors.
   * P0 has first three nodes, so its map will be 1…2…3
   * P1 has last three nodes, so its map will be  3…4…5
   * Note that the original node map in the serial file is gone at this point.  
-* The “original_global_id_map” will have:
+* The `original_global_id_map` will have:
   * P0 will have the entries “1,5,2”
   * P1 will have the entries “2,4,3”
-* If the application does not read the `original_global_id_map`, on output the maps are:
+* If the application does **not** read the `original_global_id_map`, on output the maps are:
   * P0 has 1,2,3
   * P1 has 3,4,5
 * EPU rejoins the files.  Finds all 1..5 nodes existing in output file, so puts the nodes in order and doesn’t output the 1,2,3,4,5 map since it can be regenerated implicitly.
 * EXODIFF finds original file has nodes 1,5,2,4,3 and new file has 1,2,3,4,5.
-  * It can maps 1..1, 2..2, 3..3, 4..4, 5..5 and finds that they have different coordinates
+  * It maps 1..1, 2..2, 3..3, 4..4, 5..5 and finds that they have different coordinates
   * Outputs a “metadata mismatch error/warning”. [I need to check why it says “metadata” in this error message]
   * If I do a “exodiff –match_file_order old.g new.g”, I should get a valid “no difference” output. 
