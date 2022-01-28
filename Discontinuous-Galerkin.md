@@ -156,3 +156,67 @@ Internally, the exodus library will maintain a mapping which lets it efficiently
   * Describe type for interpolation -- lagrange/bezier/legendre polynomials/
   * Describe what this type of function means...
   * Example: https://docs.trilinos.org/dev/packages/intrepid/doc/html/classIntrepid_1_1Basis__HCURL__HEX__I1__FEM.html, https://docs.trilinos.org/dev/packages/intrepid/doc/html/classIntrepid_1_1Basis.html, https://docs.trilinos.org/dev/packages/intrepid/doc/html/basis_page.html
+
+# ALTERNATIVE
+* The above is complete, but very verbose
+* Each variable (field) has several entries:
+```
+        double vals_elem_var7eb1(time_step, num_el_in_blk1) ;
+             vals_elem_var7eb1:name = "Velocity_X_0" ;  // Not sure this should be there since duplicates existing element variable names...
+             vals_elem_var7eb1:base_name = "Velocity" ;
+             vals_elem_var7eb1:component_count = 3, 3 ; // First is X,Y,Z second is the 0,1,2
+             vals_elem_var7eb1:component_index = 0, 0 ; // How do we know composite cardinality (2 in this case)
+             vals_elem_var7eb1:storage_type = "Vector3D, Basis3" ;  // Tensor, SymTensor, Quaternion, Count, Quadrature, ...
+             vals_elem_var7eb1:storage_type = "EX_VECTOR_3D, EX_BASIS" ; // Alternative with pre-defined types...
+```
+* Several of these are repeated for each component of each `field`.  For example, if there is a Velocity vector field on "Basis3", there would be nine individual field components each with the above information...
+* Would it be better to leave the variables alone as they are
+* The element block(s) (for example) would have:
+  * Basis information (same as other alternative)
+  * Base field name "Velocity" in this case
+  * Storage Type -- Either "Vector3D, Basis3"  or `EX_VECTOR_3D, EX_BASIS`
+  * From this information, it is possible to generate the names of the variable components ("Velocity_X_0", "Velocity_Y_0", "Velocity_Z_0", ..., "Velocity_Z_2")
+  * A non-basis higher-order field would be something like:
+    * Base field name "Stress"
+    * Storage Type -- "EX_SYM_TENSOR_3D"
+    * Optional `COMPONENT_SEPARATOR = '_'`
+
+This has some advantages and some disadvantages over the scheme above:
+### Advantages
+* less verbose
+* can parse the information once on the element block instead of on each variable
+
+### Disadvantages
+* If a variable is deleted or renamed and the corresponding information on the element block is not modified, will be out of sync
+  * Although, if a single variable component is deleted in original scheme, would also have problems)
+* More disconnected -- information about variables is stored somewhere else instead of on variable itself.
+
+## CDF
+As an example, assume `HCURL_TRI_I1_FEM` basis being used on an element block of triangles and there are 2 basis variable `Velocity` and `Displacement` one non-basis tensor variable `Stress`
+```properties
+        int64 connect1(num_el_in_blk1, num_nod_per_el1) ;
+                connect1:elem_type = "tri4" ; // Current Exodus
+                connect1:Basis@name = "HCURL_TRI_I1_FEM" ; 
+                connect1:Basis@cardinality = 3 ;
+                connect1:Basis@subc_dim = 1, 1, 1 ;
+                connect1:Basis@subc_ordinal = 0, 1, 2 ;
+                connect1:Basis@subc_dof_ordinal = 0, 0, 0 ;
+                connect1:Basis@subc_num_dof = 1, 1, 1 ;
+                connect1:Basis@xi = 0.5, 0.5, 0.0 ;
+                connect1:Basis@eta = 0.0, 0.5, 0.5 ;
+                connect1:Variable_1@name = "Velocity" ;
+                connect1:Variable_1@storage_type = EX_VECTOR_3D, EX_BASIS ;
+                connect1:Variable_2@name = "Displacement" ;
+                connect1:Variable_2@storage_type = EX_VECTOR_3D, EX_BASIS ;
+                connect1:Variable_3@name = "Stress" ;
+                connect1:Variable_3@storage_type = EX_SYM_TENSOR_3D ;
+                connect1:Variable_3@component_separator = '%' ;
+```
+This would result in the client code "looking for" the following variables:
+* Variable 1 -- "Velocity_X_0, Velocity_Y_0, Velocity_Z_0, ..., Velocity_Z_2"
+* Variable 2 -- "Displacement_X_0, ... , Displacement_Z_2"
+* Variable 3 -- "Stress%XX, Stress%YY, Stress%ZZ, Stress%XY, Stress%YZ, Stress%ZX"
+* [Either look for both upppercase and lowercase suffices or have a default and an option to specify different than default]
+* A "non-predefined-variable-type" could list the component count and optionally the suffix list.
+  * Maybe a predefined type of "EX_SEQUENCE" for "field_1, field_2, field_3, ..., field_n"
+  * An "EX_USER_DEFINED" which requires component count and list of that many suffices.
