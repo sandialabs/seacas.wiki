@@ -169,12 +169,13 @@ Internally, the exodus library will maintain a mapping which lets it efficiently
              vals_elem_var7eb1:storage_type = "Vector3D, Basis3" ;  // Tensor, SymTensor, Quaternion, Count, Quadrature, ...
              vals_elem_var7eb1:storage_type = "EX_VECTOR_3D, EX_BASIS" ; // Alternative with pre-defined types...
 ```
-* Several of these are repeated for each component of each `field`.  For example, if there is a Velocity vector field on "Basis3", there would be nine individual field components each with the above information...
-* Would it be better to leave the variables alone as they are
+* Several of these are repeated for each component of each `variable`.  For example, if there is a Velocity vector field of type "Basis3", there would be nine individual field components each with the above information (or slight modification)...
+* Would it be better to leave the variables alone.  Keep the CDF representation as it currently exists.
 * The element block(s) (for example) would have:
   * Basis information (same as other alternative)
-  * Base field name "Velocity" in this case
-  * Storage Type -- Either "Vector3D, Basis3"  or `EX_VECTOR_3D, EX_BASIS`
+  * Information about each Basis (or higher-order) variable:
+    * Base field name "Velocity" in this case
+    * Storage Type -- Either "Vector3D, Basis3"  or `EX_VECTOR_3D, EX_BASIS`
   * From this information, it is possible to generate the names of the variable components ("Velocity_X_0", "Velocity_Y_0", "Velocity_Z_0", ..., "Velocity_Z_2")
   * A non-basis higher-order field would be something like:
     * Base field name "Stress"
