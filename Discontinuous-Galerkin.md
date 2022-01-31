@@ -209,7 +209,7 @@ This has some advantages and some disadvantages over the scheme above:
 ## Predefined Field Types.
 The following field types are predefined:
 |   Enum  | Component Count | Suffices |
-|:-------:|:---------------:|:--------:|
+|:-------:|:---------------:|----------|
 | EX_FIELD_TYPE_UNKNOWN | variable | |
 | EX_FIELD_TYPE_USER_DEFINED | variable ||
 | EX_FIELD_TYPE_SEQUENCE | variable| 1, 2, ..., N |
