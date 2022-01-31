@@ -192,8 +192,22 @@ This has some advantages and some disadvantages over the scheme above:
   * Although, if a single variable component is deleted in original scheme, would also have problems)
 * More disconnected -- information about variables is stored somewhere else instead of on variable itself.
 
+## Nomenclature
+* A `Variable` is the current exodus transient data type.
+* A `Field` is a collection of 1 or more scalar variables. For example a Field of type 'EX_VECTOR_3D' would be a collection of 3 variables.
+* A `Composite Field` is a Field consisting of 2 or more `Fields`.  For example, a composite field representing a symmetric stress tensor at each of 8 integration points.
+* The `nesting` of a Field is the number of Fields in the Composite Field.  In the above example, the nesting would be 2; a "normal" Field would have a nesting of 1.
+* The `component count` is the number of variables contained in a field.  
+  * For example, a `EX_VECTOR_3D` (three-dimensional vector) would have a component count of 3.
+  * The tensor at integration point example would have a component count of [6,4] -- 6 components for each symmetric tensor (`EX_SYM_TENSOR_33`) and 4 for the integration points.
+* The `component separator` is zero-or-one characters which separate the Field name from the individual component names.  
+  * For example, if the separator is `_`, the field name is `Velocity`, and the field type is `EX_VECTOR_3D`, then the names of the variables that are collected in the field are `Velocity_X`, `Velocity_Y`, and `Velocity_Z` (or `Velocity_x`, `Velocity_y`, and `Velocity_z`)
+  * If the separator is empty (char 0), then the variables would be `VelocityX`, `VelocityY`, and `VelocityZ` or the lower-case alternative.
+* A `Sequence` field type is a collection of `N` variables with suffices 1..N.
+  * For example, a sequence field `Temperature` of size 4 would collect the variables `Temperature_1`, `Temperature_2`, `Temperature_3`, and `Temperature_4`.
+
 ## CDF
-As an example, assume `HCURL_TRI_I1_FEM` basis being used on an element block of triangles and there are 2 basis variable `Velocity` and `Displacement` one non-basis tensor variable `Stress`
+As an example, assume `HCURL_TRI_I1_FEM` basis being used on an element block of triangles and there are 2 basis fields `Velocity` and `Displacement` one non-basis tensor field `Stress`
 ```properties
         int64 connect1(num_el_in_blk1, num_nod_per_el1) ;
                 connect1:elem_type = "tri4" ; // Current Exodus
@@ -214,10 +228,10 @@ As an example, assume `HCURL_TRI_I1_FEM` basis being used on an element block of
                 connect1:Variable_3@component_separator = '%' ;
 ```
 This would result in the client code "looking for" the following variables:
-* Variable 1 -- "Velocity_X_0, Velocity_Y_0, Velocity_Z_0, ..., Velocity_Z_2"
-* Variable 2 -- "Displacement_X_0, ... , Displacement_Z_2"
-* Variable 3 -- "Stress%XX, Stress%YY, Stress%ZZ, Stress%XY, Stress%YZ, Stress%ZX"
+* Field 1 -- "Velocity_X_0, Velocity_Y_0, Velocity_Z_0, ..., Velocity_Z_2"
+* Field 2 -- "Displacement_X_0, ... , Displacement_Z_2"
+* Field 3 -- "Stress%XX, Stress%YY, Stress%ZZ, Stress%XY, Stress%YZ, Stress%ZX"
 * [Either look for both upppercase and lowercase suffices or have a default and an option to specify different than default]
-* A "non-predefined-variable-type" could list the component count and optionally the suffix list.
+* A "non-predefined-field-type" could list the component count and optionally the suffix list.
   * Maybe a predefined type of "EX_SEQUENCE" for "field_1, field_2, field_3, ..., field_n"
   * An "EX_USER_DEFINED" which requires component count and list of that many suffices.
