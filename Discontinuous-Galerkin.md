@@ -194,7 +194,7 @@ This has some advantages and some disadvantages over the scheme above:
 
 ## Nomenclature
 * A `Variable` is the current exodus transient data type.
-* A `Field` is a collection of 1 or more scalar variables. For example a Field of type 'EX_VECTOR_3D' would be a collection of 3 variables.
+* A `Field` is a collection of 1 or more scalar variables. For example a Field of type `EX_VECTOR_3D` would be a collection of 3 variables.
 * A `Composite Field` is a Field consisting of 2 or more `Fields`.  For example, a composite field representing a symmetric stress tensor at each of 8 integration points.
 * The `nesting` of a Field is the number of Fields in the Composite Field.  In the above example, the nesting would be 2; a "normal" Field would have a nesting of 1.
 * The `component count` is the number of variables contained in a field.  
@@ -205,6 +205,38 @@ This has some advantages and some disadvantages over the scheme above:
   * If the separator is empty (char 0), then the variables would be `VelocityX`, `VelocityY`, and `VelocityZ` or the lower-case alternative.
 * A `Sequence` field type is a collection of `N` variables with suffices 1..N.
   * For example, a sequence field `Temperature` of size 4 would collect the variables `Temperature_1`, `Temperature_2`, `Temperature_3`, and `Temperature_4`.
+
+## Predefined Field Types.
+The following field types are predefined:
+|   Enum  | Component Count | Suffices |              |              |        |       |      |
+|:-------:|:----------:|:--------------:|:------------:|:------------:|-------:|------:|-----:|
+| EX_FIELD_TYPE_UNKNOWN | variable | |
+| EX_FIELD_TYPE_USER_DEFINED | variable ||
+| EX_FIELD_TYPE_SEQUENCE | variable| 1, 2, ..., N |
+| EX_BASIS | variable | |
+| EX_SCALAR | 1 | -none- |
+| EX_VECTOR_1D | 1 | x |
+| EX_VECTOR_2D | 2 | x, y |
+| EX_VECTOR_3D | 3 | x, y, z |
+| EX_QUATERNION_2D | 2 | s, q |
+| EX_QUATERNION_3D | 4 | x, y, z, q |
+| EX_FULL_TENSOR_36 | 9 | xx, yy, zz, xy, yz, zx, yx, zy, xz |
+| EX_FULL_TENSOR_32 | 5 | xx, yy, zz, xy, yx |
+| EX_FULL_TENSOR_22 | 4 | xx, yy, xy, yz |
+| EX_FULL_TENSOR_16 | 7 | xx, xy, yz, zx, yx, zy |
+| EX_FULL_TENSOR_12 | 3 | xx, xy, yx |
+| EX_SYM_TENSOR_33  | 6 | xx, yy, zz, xy, yz, zx |
+| EX_SYM_TENSOR_31  | 4 | xx, yy, zz, xy |
+| EX_SYM_TENSOR_21  | 3 | xx, yy, xy |
+| EX_SYM_TENSOR_13  | 4 | xx, xy, yz, zx |
+| EX_SYM_TENSOR_11  | 2 | xx, xy |
+| EX_SYM_TENSOR_10  | 1 | xx |
+| EX_ASYM_TENSOR_03 | 3 | xy, yz, zx |
+| EX_ASYM_TENSOR_02 | 2 | xy, yz |
+| EX_ASYM_TENSOR_01 | 1 | xy |
+| EX_MATRIX_22 | 4 | xx, xy, yx, yy |
+| EX_MATRIX_33 | 9 | xx, xy, xz, yx, yy, yz, zx, zy, zz | 
+| EX_FIELD_TYPE_INVALID | invalid |  |
 
 ## CDF
 As an example, assume `HCURL_TRI_I1_FEM` basis being used on an element block of triangles and there are 2 basis fields `Velocity` and `Displacement` one non-basis tensor field `Stress`
