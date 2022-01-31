@@ -210,10 +210,10 @@ This has some advantages and some disadvantages over the scheme above:
 The following field types are predefined:
 |   Enum  | Component Count | Suffices |
 |:-------:|:---------------:|----------|
-| EX_FIELD_TYPE_UNKNOWN | variable | |
+| EX_FIELD_TYPE_UNKNOWN | invalid | |
 | EX_FIELD_TYPE_USER_DEFINED | variable ||
 | EX_FIELD_TYPE_SEQUENCE | variable| 1, 2, ..., N |
-| EX_BASIS | variable | |
+| EX_BASIS | variable | 1, 2, 3, ..., N ?|
 | EX_SCALAR | 1 | -none- |
 | EX_VECTOR_1D | 1 | x |
 | EX_VECTOR_2D | 2 | x, y |
