@@ -223,7 +223,7 @@ The following field types are predefined:
 | EX_FULL_TENSOR_36 | 9 | xx, yy, zz, xy, yz, zx, yx, zy, xz |
 | EX_FULL_TENSOR_32 | 5 | xx, yy, zz, xy, yx |
 | EX_FULL_TENSOR_22 | 4 | xx, yy, xy, yz |
-| EX_FULL_TENSOR_16 | 7 | xx, xy, yz, zx, yx, zy |
+| EX_FULL_TENSOR_16 | 7 | xx, xy, yz, zx, yx, zy, xz |
 | EX_FULL_TENSOR_12 | 3 | xx, xy, yx |
 | EX_SYM_TENSOR_33  | 6 | xx, yy, zz, xy, yz, zx |
 | EX_SYM_TENSOR_31  | 4 | xx, yy, zz, xy |
