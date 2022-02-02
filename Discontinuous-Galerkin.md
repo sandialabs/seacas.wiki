@@ -242,7 +242,7 @@ The following field types are predefined:
 As an example, assume `HCURL_TRI_I1_FEM` basis being used on an element block of triangles and there are 2 basis fields `Velocity` and `Displacement` one non-basis tensor field `Stress`
 ```properties
         int64 connect1(num_el_in_blk1, num_nod_per_el1) ;
-                connect1:elem_type = "tri4" ; // Current Exodus
+                connect1:elem_type = "tri3" ; // Current Exodus
                 connect1:Basis@name = "HCURL_TRI_I1_FEM" ; 
                 connect1:Basis@cardinality = 3 ;
                 connect1:Basis@subc_dim = 1, 1, 1 ;
@@ -267,3 +267,26 @@ This would result in the client code "looking for" the following variables:
 * A "non-predefined-field-type" could list the component count and optionally the suffix list.
   * Maybe a predefined type of "EX_SEQUENCE" for "field_1, field_2, field_3, ..., field_n"
   * An "EX_USER_DEFINED" which requires component count and list of that many suffices.
+
+### Simplified Basis Example...
+Scalar basis field `Temperature`
+```properties
+        int64 connect1(num_el_in_blk1, num_nod_per_el1) ;
+                connect1:elem_type = "tri3" ; // Current Exodus
+                connect1:Basis@name = "HGRAD_TRI_C1_FEM" ; 
+                connect1:Basis@cardinality = 3 ;
+                connect1:Basis@subc_dim = 0, 0, 0 ;
+                connect1:Basis@subc_ordinal = 0, 1, 2 ;
+                connect1:Basis@subc_dof_ordinal = 0, 0, 0 ;
+                connect1:Basis@subc_num_dof = 1, 1, 1 ;
+                connect1:Basis@xi =  0, 1, 0 ;
+                connect1:Basis@eta = 0, 0, 1 ;
+                connect1:Field_1@name = "Temperature" ;
+                connect1:Field_1@storage_type = EX_BASIS ;
+                
+```
+* From `Basis@cardinality = 3`, we know the `Temperature` field will have 3 components.
+  * The first  field component is variable `Temperature_0` and is located at the node (subc_dim = 0) at location 0, 0
+  * The second field component is variable `Temperature_1` and is located at the node (subc_dim = 0) at location 1, 0
+  * The third  field component is variable `Temperature_2` and is located at the node (subc_dim = 0) at location 0, 1
+  []
