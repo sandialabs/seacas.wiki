@@ -251,18 +251,18 @@ As an example, assume `HCURL_TRI_I1_FEM` basis being used on an element block of
                 connect1:Basis@subc_num_dof = 1, 1, 1 ;
                 connect1:Basis@xi = 0.5, 0.5, 0.0 ;
                 connect1:Basis@eta = 0.0, 0.5, 0.5 ;
-                connect1:Variable_1@name = "Velocity" ;
-                connect1:Variable_1@storage_type = EX_VECTOR_3D, EX_BASIS ;
-                connect1:Variable_2@name = "Displacement" ;
-                connect1:Variable_2@storage_type = EX_VECTOR_3D, EX_BASIS ;
-                connect1:Variable_3@name = "Stress" ;
-                connect1:Variable_3@storage_type = EX_SYM_TENSOR_3D ;
-                connect1:Variable_3@component_separator = '%' ;
+                connect1:Field_1@name = "Velocity" ;
+                connect1:Field_1@storage_type = EX_VECTOR_3D, EX_BASIS ;
+                connect1:Field_2@name = "Displacement" ;
+                connect1:Field_2@storage_type = EX_VECTOR_3D, EX_BASIS ;
+                connect1:Field_3@name = "Stress" ;
+                connect1:Field_3@storage_type = EX_SYM_TENSOR_3D ;
+                connect1:Field_3@component_separator = '%' ;
 ```
 This would result in the client code "looking for" the following variables:
-* Field 1 -- "Velocity_X_0, Velocity_Y_0, Velocity_Z_0, ..., Velocity_Z_2"
-* Field 2 -- "Displacement_X_0, ... , Displacement_Z_2"
-* Field 3 -- "Stress%XX, Stress%YY, Stress%ZZ, Stress%XY, Stress%YZ, Stress%ZX"
+* Field 1 -- Variables "Velocity_X_0, Velocity_Y_0, Velocity_Z_0, ..., Velocity_Z_2"
+* Field 2 -- Variables "Displacement_X_0, ... , Displacement_Z_2"
+* Field 3 -- Variables "Stress%XX, Stress%YY, Stress%ZZ, Stress%XY, Stress%YZ, Stress%ZX"
 * [Either look for both upppercase and lowercase suffices or have a default and an option to specify different than default]
 * A "non-predefined-field-type" could list the component count and optionally the suffix list.
   * Maybe a predefined type of "EX_SEQUENCE" for "field_1, field_2, field_3, ..., field_n"
