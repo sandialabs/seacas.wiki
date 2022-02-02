@@ -289,4 +289,4 @@ Scalar basis field `Temperature`
   * The first  field component is variable `Temperature_0` and is located at the node (subc_dim = 0) at location 0, 0
   * The second field component is variable `Temperature_1` and is located at the node (subc_dim = 0) at location 1, 0
   * The third  field component is variable `Temperature_2` and is located at the node (subc_dim = 0) at location 0, 1
-  []
+  * QUESTION: Current IOSS uses 1-based suffices for the "sequence" type fields.  Should the "basis" fields also use 1-based, or switch to 0-based to match intrepid...
