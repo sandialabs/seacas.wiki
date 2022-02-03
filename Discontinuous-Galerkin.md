@@ -298,7 +298,7 @@ Scalar basis field `Force`
 ```properties
         int64 connect1(num_el_in_blk1, num_nod_per_el1) ;
                 connect1:elem_type = "beam2" ; // Current Exodus
-                connect1:Name = "Optional Name of this quadrature scheme" ;
+                connect1:Quadrature@Name = "Optional Name of this quadrature scheme" ;
                 connect1:Quadrature@cardinality = 5 ;
                 connect1:Quadrature@dimension = 1 ;
                 connect1:Quadrature@xi =  -1, -0.6, 0, 0.6, 1.0 ; // Do we need to specify an extent? -1..1 or -0.5..0.5
