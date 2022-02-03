@@ -307,3 +307,13 @@ Scalar basis field `Force`
                 connect1:Field_1@storage_type = EX_QUADRATURE ;
 ```
 The `xi` specifies the through-thickness location of the quadrature points (in a valid range of -1.0 .. 1.0) and `weight` specifies the weight at each quadrature point.  There would be 5 scalar variables that are the components of the `Force` field `Force_1`, `Force_2`, `Force_3`, `Force_4`, `Force_5`. 
+
+Minimally, this could be specified as:
+```properties
+        int64 connect1(num_el_in_blk1, num_nod_per_el1) ;
+                connect1:elem_type = "beam2" ; // Current Exodus
+                connect1:Quadrature@cardinality = 5 ;
+                connect1:Field_1@name = "Force" ;
+                connect1:Field_1@storage_type = EX_QUADRATURE ;
+```
+Where only the number of components (`Quadrature@cardinality`) is specified. This would be enough information to map the field `Force` to the 5 variables that are its components.
