@@ -290,3 +290,20 @@ Scalar basis field `Temperature`
   * The second field component is variable `Temperature_1` and is located at the node (subc_dim = 0) at location 1, 0
   * The third  field component is variable `Temperature_2` and is located at the node (subc_dim = 0) at location 0, 1
   * QUESTION: Current IOSS uses 1-based suffices for the "sequence" type fields.  Should the "basis" fields also use 1-based, or switch to 0-based to match intrepid...
+
+### Extension -- Quadrature
+This mechanism could also be used to specify the locaitions of quadrature points in an element.  In the example below, we have an example of a beam which uses nonstandard integration point locations, as both the top and bottom surfaces have an integration point in order to immediately detect the onset of the nonlinear effects.
+
+Scalar basis field `Force`
+```properties
+        int64 connect1(num_el_in_blk1, num_nod_per_el1) ;
+                connect1:elem_type = "beam2" ; // Current Exodus
+                connect1:Name = "Optional Name of this quadrature scheme" ;
+                connect1:Quadrature@cardinality = 5 ;
+                connect1:Quadrature@dimension = 1 ;
+                connect1:Quadrature@xi =  -1, -0.6, 0, 0.6, 1.0 ; // Do we need to specify an extent? -1..1 or -0.5..0.5
+                connect1:Quadrature@weight = 0.125, 0.5787036, 0.5925926, 0.5787036, 0.125
+                connect1:Field_1@name = "Force" ;
+                connect1:Field_1@storage_type = EX_QUADRATURE ;
+```
+The `xi` specifies the through-thickness location of the quadrature points (in a valid range of -1.0 .. 1.0) and `weight` specifies the weight at each quadrature point.  There would be 5 scalar variables that are the components of the `Force` field `Force_1`, `Force_2`, `Force_3`, `Force_4`, `Force_5`. 
