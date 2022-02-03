@@ -291,6 +291,16 @@ Scalar basis field `Temperature`
   * The third  field component is variable `Temperature_2` and is located at the node (subc_dim = 0) at location 0, 1
   * QUESTION: Current IOSS uses 1-based suffices for the "sequence" type fields.  Should the "basis" fields also use 1-based, or switch to 0-based to match intrepid...
 
+If the application does not want to store all the information about the basis, the minimal information needed would be:
+```properties
+        int64 connect1(num_el_in_blk1, num_nod_per_el1) ;
+                connect1:elem_type = "tri3" ; // Current Exodus
+                connect1:Basis@cardinality = 3 ;
+                connect1:Field_1@name = "Temperature" ;
+                connect1:Field_1@storage_type = EX_BASIS ;                
+```
+Which would enable a consumer of the database to map the `Temperature` field to its 3 variable components. The location of the variable components would be ambiguous without additional information.  If producers and consumers are using a common library, for example, Intrepid; it would be possible to specify the basis name, for example `connect1:Basis@name = "HGRAD_TRI_C1_FEM" ;` which would give enough information to query the location information from the Intrepid library.
+
 ### Extension -- Quadrature
 This mechanism could also be used to specify the locaitions of quadrature points in an element.  In the example below, we have an example of a beam which uses nonstandard integration point locations, as both the top and bottom surfaces have an integration point in order to immediately detect the onset of the nonlinear effects.
 
