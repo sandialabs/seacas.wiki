@@ -222,7 +222,7 @@ The following field types are predefined:
 | EX_QUATERNION_3D | 4 | x, y, z, q |
 | EX_FULL_TENSOR_36 | 9 | xx, yy, zz, xy, yz, zx, yx, zy, xz |
 | EX_FULL_TENSOR_32 | 5 | xx, yy, zz, xy, yx |
-| EX_FULL_TENSOR_22 | 4 | xx, yy, xy, yz |
+| EX_FULL_TENSOR_22 | 4 | xx, yy, xy, yx |
 | EX_FULL_TENSOR_16 | 7 | xx, xy, yz, zx, yx, zy, xz |
 | EX_FULL_TENSOR_12 | 3 | xx, xy, yx |
 | EX_SYM_TENSOR_33  | 6 | xx, yy, zz, xy, yz, zx |
@@ -234,8 +234,9 @@ The following field types are predefined:
 | EX_ASYM_TENSOR_03 | 3 | xy, yz, zx |
 | EX_ASYM_TENSOR_02 | 2 | xy, yz |
 | EX_ASYM_TENSOR_01 | 1 | xy |
-| EX_MATRIX_22 | 4 | xx, xy, yx, yy |
+| EX_MATRIX_22 | 4 | xx, xy, yx, yy or 11, 12, 21, 22|
 | EX_MATRIX_33 | 9 | xx, xy, xz, yx, yy, yz, zx, zy, zz | 
+|              |   | or 11, 12, 13, 21, 22, 23, 31, 32, 33 |
 | EX_FIELD_TYPE_INVALID | invalid |  |
 
 ## CDF
@@ -327,3 +328,5 @@ Minimally, this could be specified as:
                 connect1:Field_1@storage_type = EX_QUADRATURE ;
 ```
 Where only the number of components (`Quadrature@cardinality`) is specified. This would be enough information to map the field `Force` to the 5 variables that are its components.
+
+This should hopefully solve or address some of the needs raised in #185
