@@ -329,4 +329,4 @@ Minimally, this could be specified as:
 ```
 Where only the number of components (`Quadrature@cardinality`) is specified. This would be enough information to map the field `Force` to the 5 variables that are its components.
 
-This should hopefully solve or address some of the needs raised in #185
+This should hopefully solve or address some of the needs raised in [#185](../issues/185).
