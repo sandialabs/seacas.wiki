@@ -213,7 +213,8 @@ The following field types are predefined:
 | EX_FIELD_TYPE_UNKNOWN | invalid | |
 | EX_FIELD_TYPE_USER_DEFINED | variable ||
 | EX_FIELD_TYPE_SEQUENCE | variable| 1, 2, ..., N |
-| EX_BASIS | variable | 1, 2, 3, ..., N ?|
+| EX_BASIS | specified by basis | 1, 2, 3, ..., N ?|
+| EX_QUADRATURE | specified by quadrature | 1, 2, 3, ..., N?|
 | EX_SCALAR | 1 | -none- |
 | EX_VECTOR_1D | 1 | x |
 | EX_VECTOR_2D | 2 | x, y |
@@ -234,9 +235,8 @@ The following field types are predefined:
 | EX_ASYM_TENSOR_03 | 3 | xy, yz, zx |
 | EX_ASYM_TENSOR_02 | 2 | xy, yz |
 | EX_ASYM_TENSOR_01 | 1 | xy |
-| EX_MATRIX_22 | 4 | xx, xy, yx, yy or 11, 12, 21, 22|
-| EX_MATRIX_33 | 9 | xx, xy, xz, yx, yy, yz, zx, zy, zz | 
-|              |   | or 11, 12, 13, 21, 22, 23, 31, 32, 33 |
+| EX_MATRIX_22 | 4 | 11, 12, 21, 22|
+| EX_MATRIX_33 | 9 | 11, 12, 13, 21, 22, 23, 31, 32, 33 |
 | EX_FIELD_TYPE_INVALID | invalid |  |
 
 ## CDF
