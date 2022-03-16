@@ -180,7 +180,7 @@ Internally, the exodus library will maintain a mapping which lets it efficiently
   * A non-basis higher-order field would be something like:
     * Base field name "Stress"
     * Storage Type -- "EX_SYM_TENSOR_3D"
-    * Optional `COMPONENT_SEPARATOR = '_'`
+    * Optional `COMPONENT_SEPARATOR = "_"`
 
 This has some advantages and some disadvantages over the scheme above:
 ### Advantages
@@ -255,14 +255,15 @@ As an example, assume `HCURL_TRI_I1_FEM` basis being used on an element block of
                 connect1:Field_1@name = "Velocity" ;
                 connect1:Field_1@storage_type = EX_VECTOR_3D, EX_BASIS ;
                 connect1:Field_2@name = "Displacement" ;
+                connect1:Field_2@component_separator = "_$" ;
                 connect1:Field_2@storage_type = EX_VECTOR_3D, EX_BASIS ;
                 connect1:Field_3@name = "Stress" ;
                 connect1:Field_3@storage_type = EX_SYM_TENSOR_3D ;
-                connect1:Field_3@component_separator = '%' ;
+                connect1:Field_3@component_separator = "%" ;
 ```
 This would result in the client code "looking for" the following variables:
 * Field 1 -- Variables "Velocity_X_0, Velocity_Y_0, Velocity_Z_0, ..., Velocity_Z_2"
-* Field 2 -- Variables "Displacement_X_0, ... , Displacement_Z_2"
+* Field 2 -- Variables "Displacement_X$0, ... , Displacement_Z$2"
 * Field 3 -- Variables "Stress%XX, Stress%YY, Stress%ZZ, Stress%XY, Stress%YZ, Stress%ZX"
 * [Either look for both upppercase and lowercase suffices or have a default and an option to specify different than default]
 * A "non-predefined-field-type" could list the component count and optionally the suffix list.
