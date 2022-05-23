@@ -35,7 +35,7 @@ The call to `ex_get_id_map(exoid, EX_NODE_MAP, *node_map)` [Assume node_map of a
 
 Similarly, the call to `ex_get_id_map(exoid, EX_ELEM_MAP, *elem_map)` [with elem_map of size 20 or more] would return `elem_map` containing the values 10...200.
 
-And the call to `ex_get_block_id_map(exoid, EX_ELEM_BLOCK, 200, elem_map)` which would return the implicit element ids for the elements in block 200.  This would be the values 60..150
+And the call to `ex_get_block_id_map(exoid, EX_ELEM_BLOCK, 200, elem_map)` which would return the implicit element ids for the 10 elements in block 200.  This would be the values 60..150
 
 ### Other info:
 * All node and element numbers stored in the exodus file are `implicit ids`.  The nodal connectivity, the sideset elements, the nodeset nodes are all implicit ids.
