@@ -45,3 +45,32 @@ with exodus.exodus(ORIG_PATH) as original:
         exofile.put_qa_records(QA)
         original.copy_file(exofile.fileId, include_transient=True)
 ```
+### Scale the time on a database (modified in place, no copy)
+```
+#!/usr/bin/env python
+import exodus
+
+DATABASE_PATH = "8-block.e"
+
+with exodus.exodus(DATABASE_PATH, mode='a', array_type='ctype') as EXO:
+    print("Exodus file has title:", EXO.title())
+    print("Exodus file has", EXO.num_dimensions(), "dimensions")
+    print("Exodus file has", EXO.num_nodes(), "nodes")
+    print("Exodus file has", EXO.num_elems(), "elements")
+    print("Exodus file has", EXO.num_blks(), "blocks")
+    print("Exodus file has", EXO.num_node_sets(), "node sets")
+    print("Exodus file has", EXO.num_side_sets(), "side sets")
+    print("Exodus file has", EXO.num_times(), "time steps")
+
+    if EXO.num_times() > 0:
+        TIMES = EXO.get_times()
+        scale = 2.0
+        offset = 10.0
+
+        step = 1
+        for time in TIMES:
+            new_time = time * scale + offset
+            print ("Time = {}, New_Time = {}, Step = {}".format(time, new_time, step))
+            EXO.put_time(step, new_time)
+            step += 1
+```
