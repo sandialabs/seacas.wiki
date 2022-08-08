@@ -34,7 +34,6 @@ CopyTest routine for SEACAS exodus.py module
 """
 import exodus
 
-#ORIG_PATH = "base_ioshell.g"
 ORIG_PATH = "8-block.g"
 COPY_PATH = ORIG_PATH[:-2] + '_copy.e'
 
