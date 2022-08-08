@@ -25,7 +25,7 @@ An assembly will have:
 * unique id (required, positive, unique among assemblies)
 * unique name (required, unique among all blocks/sets/assemblies)
 * zero or more named attributes (optional)
-  * See https://github.com/gsjaardema/seacas/wiki/Entity-Attributes
+  * See https://github.com/SandiaLabs/seacas/wiki/Entity-Attributes
   * attribute is per assembly, not a value for each entity in the assembly.
   * attribute can be of type--integer, char*, double.  
   * if type is integer or double, then there can be multiple values per attribute.
@@ -51,7 +51,7 @@ _Note that, conceptually, there is a "global assembly" which contains all elemen
 
 ## Undecided
 * As implemented, any object type can be in an assembly.  Must be homogenous type within an assembly.
-  * There are benefits to allowing assemblies of side sets, especially if move to using the [Block Dominant](https://github.com/gsjaardema/seacas/wiki/Block-Dominant) models.
+  * There are benefits to allowing assemblies of side sets, especially if move to using the [Block Dominant](https://github.com/SandiaLabs/seacas/wiki/Block-Dominant) models.
   * What is _homogenous_ in this case.  Can an assembly contain an "assembly of element blocks" and an "assembly of sidesets" or is that a non-homogenous collection...?  As implemented, can have an assembly containing an assembly of element blocks and an assembly of sidesets.
 
 # C API
@@ -132,7 +132,7 @@ _NOTE: Efficiency -- it is more efficient to define multiple assemblies via a ca
 
 
 ### Define/Query assembly attributes and attribute names
-* See https://github.com/gsjaardema/seacas/wiki/Entity-Attributes
+* See https://github.com/SandiaLabs/seacas/wiki/Entity-Attributes
 An assembly `attribute` is similar to an IOSS property consisting of a name, a type, and a value or values.  It is not a value per entity in the assembly, but a value for the assembly.  For now, they types will be limited to text, integer, and double to provide capability without the complexity of supporting the many types available in NetCDF-4 including user-defined types.  Note that an attribute can have multiple values, for example if the attribute is a range, a single attributed could have two double values -- {1.0, 100.0}
 
 ### Define/Query number of variables on an assembly
