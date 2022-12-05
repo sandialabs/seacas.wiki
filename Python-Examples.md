@@ -25,6 +25,51 @@ with exodus.exodus(exofileIN,array_type='numpy') as exoIN:
         # or add OUT name(s)
         exoOUT.put_element_variable_name("new_evar", num_evars + 1)
 ```
+### Yet another example of adding variables -- nodal in this case
+```
+import exodus
+
+fromFileName = "orig.e"
+toFileName = "orig_with_new_variables.e"
+
+## Add new node variables
+addNodeVariables = ["new_x_var", "new_y_var", "new_z_var"]
+
+exo_copy = exodus.copyTransfer(fromFileName,toFileName,additionalNodalVariables=addNodeVariables)
+
+## Fill in new variables
+print("Exodus file has", exo_copy.num_times(), "time steps")
+if exo_copy.num_times() > 0:
+    TIMES = exo_copy.get_times()
+    for step in range(len(TIMES)):
+        print("\tstep ", step+1, ", time = ", TIMES[step])
+        vals_x = exo_copy.get_node_variable_values("disp_x", step)
+        vals_y = exo_copy.get_node_variable_values("disp_y", step)
+        vals_z = exo_copy.get_node_variable_values("disp_z", step)
+        for i in range(len(vals)):
+            vals_x[i] = vals_x[i] + 10.0
+            vals_y[i] = vals_x[i] + vals_y[i]
+            vals_z[i] = vals_z[i] + vals_y[i]
+        exo_copy.put_node_variable_values("new_x_var", step, vals_x)
+        exo_copy.put_node_variable_values("new_y_var", step, vals_y)
+        exo_copy.put_node_variable_values("new_z_var", step, vals_z)
+
+exo_copy.close()
+```
+### Yet another example of adding variables -- nodal in this case but using exomerge
+```
+# import the module
+import exomerge
+
+# load the results
+model = exomerge.import_model('input.e')
+
+model.calculate_node_field('disp_x_rom = 10 + disp_x * 1.111')
+model.calculate_node_field('disp_y_rom = 20 + disp_x * 2.222')
+model.calculate_node_field('disp_z_rom = 30 + disp_x * disp_y')
+# output the new file
+model.export_model('output_copy.e')
+```
 
 ### Add QA / Info records to a file (copy original to new, adding QA records)
 ```
