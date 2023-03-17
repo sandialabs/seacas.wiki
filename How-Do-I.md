@@ -1,4 +1,9 @@
 How Do I 
+### Differences in variable(s) between two meshes.
+We have a user here with 2 exodus format results files with the same mesh, who wants to subtract the 1 or more variables and produce a new results file with the difference.
+  * A possible option would be to use `exodiff [options] file1.exo file2.exo diffile.exo`. The data in all results variables is the results of the variables in `file1.exo` - the variables in `file2.exo`
+I think you have to make sure that `absolute` tolerances are used to get T1 – T2 instead of a relative diff…
+  * Another option is to use the `exo2mat` program on both files to convert the data to matlab format.  Then bring both files into matlab, subtract the variable(s) and either use those results or write out the results to a file and then use mat2exo to get an exodus file with the differences in it.
 ### Create a sideset covering all external faces in my mesh
   * `io_shell --boundary_sideset {infile} {outfile}`
   * The output mesh will have a sideset named `boundary` which includes all exposed faces of the input mesh.
