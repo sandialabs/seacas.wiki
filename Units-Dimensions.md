@@ -121,3 +121,4 @@ The units system would be specified as a `global attribute`. There will be only 
 
 ### See Also:
  * https://github.com/takluyver/hdf5-units/blob/master/specification.md -- Units proposal for hdf5
+ * https://github.com/LLNL/units -- LLNL system for dealing with and representing units
