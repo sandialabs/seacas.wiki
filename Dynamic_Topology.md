@@ -35,7 +35,7 @@ Given an exodus file id `exoid` which may refer to a group within the file, the 
 ```c
 int rootid = exoid & EX_FILE_ID_MASK;
 ```
-* NOTE: This is the same mask that is used in netCDF and will give a maximum of 65,536 possible groups within a single netCDF file.  This should not be an issue, but if it is, we could probably propose an enhancement to make the mask a dynamic property of a file instead of static in the library.
+* NOTE: This is the same mask that is used in netCDF and will give a maximum of 32,378 possible groups within a single netCDF file (and 32,378 simultaneously open files).  This should not be an issue, but if it is, we could probably propose an enhancement to make the mask a dynamic property of a file instead of static in the library.
 ### Exodus Python API:
  * No support for groups yet.
 
