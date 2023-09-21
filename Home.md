@@ -35,7 +35,7 @@ Perhaps native mapping down to HDF5 instead of to NetCDF (Not sure of this since
    * Useful for postprocessors with M >> N typically.
    * Also useful for restarting a run that used FPP on a different number of ranks M != N
 
-### Developer-Oriented Things
+## Developer-Oriented Things
  * Codespell: `codespell -I codespell-ignore.txt --skip="*.eps,*.pdf,*.png,*.cgns,*.g"`
  * Coverity: `git checkout coverity; git merge master; git push; git checkout master`
  * Snapshot into Sierra:
