@@ -56,5 +56,6 @@ Perhaps native mapping down to HDF5 instead of to NetCDF (Not sure of this since
    * The SEACAS build generates the export files needed for windows.  This does not happen in sierra
      * Do a `git status -uno sierra_seacas/libraries/ioss/src` and look for any deleted files that end in `_export.h`
        * If you see any, do a `git restore` on those.
+   * You can now start adding changed files that will be committed in the merge request.
 
 
