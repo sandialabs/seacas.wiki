@@ -38,3 +38,23 @@ Perhaps native mapping down to HDF5 instead of to NetCDF (Not sure of this since
 ### Developer-Oriented Things
  * Codespell: `codespell -I codespell-ignore.txt --skip="*.eps,*.pdf,*.png,*.cgns,*.g"`
  * Coverity: `git checkout coverity; git merge master; git push; git checkout master`
+ * Snapshot into Sierra:
+   * Make sure Sierra repository is clean and up-to-date with remote repository.
+   * Create a Merge Request branch in the Sierra repository.  Something like: 
+     * `git checkout -b SEACAS-snapshot-2023-11-11`
+   * cd to root of Seacas repository.  Make sure repository is clean and up-to-date with github.
+   * Do the snapshot.
+     * `cmake/tribits/snapshot.py --skip-commit --orig-dir={full_path_to_seacas}/packages/seacas/ --dest-dir={full_path_to_sierra}/sierra_seacas/`
+   * cd to {full_path_to_sierra}
+   * The sierra seacas version uses an embedded `fmt` library.  This gets deleted during the snapshot and needs to be restored:
+     * `git restore sierra_seacas/libraries/suplib_cpp/fmt`
+     * `git restore sierra_seacas/libraries/ioss/src/private_copy_fmt`
+     * `git restore sierra_seacas/libraries/ioss/src/fmt`
+   * Sierra also has some other restores needed...
+     * `git restore sierra_seacas/libraries/svdi/vdi_drivers`
+     * `git restore sierra_seacas/scripts/grope`
+   * The SEACAS build generates the export files needed for windows.  This does not happen in sierra
+     * Do a `git status -uno sierra_seacas/libraries/ioss/src` and look for any deleted files that end in `_export.h`
+       * If you see any, do a `git restore` on those.
+
+
