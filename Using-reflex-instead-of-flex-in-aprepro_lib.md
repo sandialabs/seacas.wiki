@@ -19,7 +19,7 @@ In aprepro.ll:
 %option lexer=SEAMSFlexLexer
 %option lex=yylex
 ```
-In the `/*** Fex Declarations and Options ***/` section.
+In the `/*** Flex Declarations and Options ***/` section.
 
 * Change `%START` to `%s`
 
@@ -42,5 +42,7 @@ Becomes:
 }
 ```
 
+* Generate scanner file:
+`reflex --bison --flex --output_file=apr_scanner.cc aprepro.ll`
 
 This will get you part of the way to using reflex.  ¯
