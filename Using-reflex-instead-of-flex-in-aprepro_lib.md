@@ -43,6 +43,6 @@ Becomes:
 ```
 
 * Generate scanner file:
-`reflex --bison --flex --output_file=apr_scanner.cc aprepro.ll`
+`reflex --bison --flex --outfile=apr_scanner.cc aprepro.ll`
 
 This will get you part of the way to using reflex.  ¯
