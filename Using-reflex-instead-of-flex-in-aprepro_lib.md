@@ -7,7 +7,7 @@ Note that there  is additional work required to get the Scanner class working.  
   -- Change include of `FlexLexer.h` to `reflex/flexlexer.h`
   -- the `int` arguments on LexerOutput and LexerInput are `size_t`
 
-In aprepro.ll:
+### In aprepro.ll:
 
 * Rename `echo` to `do_echo`
 * Add `#undef yyterminate` before `#define yyterminate()`
@@ -42,7 +42,7 @@ Becomes:
 }
 ```
 
-* Generate scanner file:
+### Generate scanner file:
 `reflex --bison --flex --outfile=apr_scanner.cc aprepro.ll`
 
 This will get you part of the way to using reflex.  ¯
