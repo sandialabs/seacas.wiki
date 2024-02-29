@@ -46,10 +46,6 @@ Perhaps native mapping down to HDF5 instead of to NetCDF (Not sure of this since
    * Do the snapshot.
      * `cmake/tribits/snapshot.py --skip-commit --orig-dir={full_path_to_seacas}/packages/seacas/ --dest-dir={full_path_to_sierra}/sierra_seacas/`
    * cd to {full_path_to_sierra}
-   * The sierra seacas version uses an embedded `fmt` library.  This gets deleted during the snapshot and needs to be restored:
-     * `git restore sierra_seacas/libraries/suplib_cpp/fmt`
-     * `git restore sierra_seacas/libraries/ioss/src/private_copy_fmt`
-     * `git restore sierra_seacas/libraries/ioss/src/fmt`
    * Sierra also has some other restores needed...
      * `git restore sierra_seacas/libraries/svdi/vdi_drivers`
      * `git restore sierra_seacas/scripts/grope`
