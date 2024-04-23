@@ -22,6 +22,8 @@ I think you have to make sure that `absolute` tolerances are used to get T1 – 
 ### get a list of the times with better precision (i.e. 1729.34124) than the “explore” “list times” command gives me:
   * In Explore -- `precision {low|normal|high|#digits}`
   * This also controls the precision of field value output and other floating point data (coordinates, ...)
+### Get higher precision with aprepro
+  * Run aprepro with the `--full_precision` and it will output as many digits as possible such that the printed number matches the internal in-memory value.
 ### strip out all but the last solution from an exodus file?
   * ejoin – `steps LAST`
   * grepos … `delete step 1 to 29`
@@ -32,7 +34,6 @@ I think you have to make sure that `absolute` tolerances are used to get T1 – 
   * `io_shell --delete_timesteps {in_file} {out_file}`
 ### write an input file that can be read by `{codename}`.
   * Several of the seacas codes are typically run interactively and do not provide a command file option for reading the commands from a file.  Examples of these codes are gjoin, grepos, explore.  You can put the commands that you would enter interactively into a file and then redirect standard input from that file and it will then read the commands from the provided file instead of interactively.  
- 
   * You can redirect standard input from a file:
     * `{codename} {mesh_input_file.exo} {optional_output_file.exo} < {input_file}`
   * `grepos input.exo output.exo < commands.txt`
@@ -82,3 +83,5 @@ e.put_time(1, 0.0) #argument is step number (1-based) and time at that step.
 e.close()
 ```
 This will update the file in place so is efficient for large files.
+
+You can also use `io_modify` which has options to scale and offset the timestep times in a file.  It will also modify the file in place instead of writing a new file.
