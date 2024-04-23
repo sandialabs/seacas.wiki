@@ -31,9 +31,14 @@ I think you have to make sure that `absolute` tolerances are used to get T1 – 
 ### Delete all timesteps from an exodus file
   * `io_shell --delete_timesteps {in_file} {out_file}`
 ### write an input file that can be read by `{codename}`.
-  * You can just redirect input:   `{codename} < {input_file}`
+  * Several of the seacas codes are typically run interactively and do not provide a command file option for reading the commands from a file.  Examples of these codes are gjoin, grepos, explore.  You can put the commands that you would enter interactively into a file and then redirect standard input from that file and it will then read the commands from the provided file instead of interactively.  
+ 
+  * You can redirect standard input from a file:
+    * `{codename} {mesh_input_file.exo} {optional_output_file.exo} < {input_file}`
+  * `grepos input.exo output.exo < commands.txt`
+  * `explore input.exo < command_exp.txt`
 ### Determine which element blocks are adjacent (share nodes) or which sidesets touch which element blocks?
-  * io_info -- `io_info --adjacencies {filename}`
+  * io_info can do this: `io_info --adjacencies {filename}`
   * The output will show which blocks and surfaces are adjacent to which other blocks/surfaces.
 ### Speed up a slow EPU run
 For a slow-running epu. If the files are distributed over *lots* of processors (e.g. more than 1024), then the issue may be that many compute systems will not allow a process to have more than 1024 files open at any one time. In this case, epu has to repeatedly open and close each of the files each time it reads data from a specific file instead of the normal operation where it keeps all files open at any one time. 
