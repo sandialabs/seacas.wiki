@@ -7,7 +7,7 @@
    * Each field can refer to a specific basis and an element block can have multiple fields each referencing a different basis.
  
 
-### Basis Definition (per element block): HGRAD_QUAD_C2_FEM Example:
+### Basis Definition: HGRAD_QUAD_C2_FEM Example:
 |   DoF   |            | DoF definition |              |              |        |       |      |
 |:-------:|:----------:|:--------------:|:------------:|:------------:|-------:|------:|-----:|
 | ordinal | subc dim   | subc ordinal   | subc DoF ord | subc num DoF |   &xi; |  &eta;|&zeta;|
