@@ -174,7 +174,7 @@ Internally, the exodus library will maintain a mapping which lets it efficiently
 * Several of these are repeated for each component of each `variable`.  For example, if there is a Velocity vector field of type "Basis3", there would be nine individual field components each with the above information (or slight modification)...
 * Would it be better to leave the variables alone.  Keep the CDF representation as it currently exists.
 * The element block(s) (for example) would have:
-  * Basis information (same as other alternative)
+  * Basis information would be stored at `global` level
   * Information about each Basis (or higher-order) variable:
     * Base field name "Velocity" in this case
     * Storage Type -- Either "Vector3D, Basis3"  or `EX_VECTOR_3D, EX_BASIS`
