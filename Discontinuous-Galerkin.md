@@ -3,6 +3,8 @@
 
 ### QUESTIONS:
  * Is there only a single basis per element block?
+   * The basis is stored at the file level and there can be multiple basis.
+   * Each field can refer to a specific basis and an element block can have multiple fields each referencing a different basis.
  
 
 ### Basis Definition (per element block): HGRAD_QUAD_C2_FEM Example:
