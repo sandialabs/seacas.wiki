@@ -1,3 +1,130 @@
+### Storing one or more Basis in an exodus file:
+
+* The exodus API has a `ex_basis` structure defined as:
+```
+typedef struct ex_basis
+{
+  /*
+   * subc_dim: dimension of the subcell associated with the specified DoF ordinal
+   *      -- 0 node, 1 edge, 2 face, 3 volume [Range: 0..3]
+   * subc_ordinal: ordinal of the subcell relative to its parent cell
+   *      -- 0..n for each ordinal with the same subc dim [Range: <= DoF ordinal]
+   * subc_dof_ordinal: ordinal of the DoF relative to the subcell
+   * subc_num_dof: cardinality of the DoF set associated with this subcell.
+   * xi, eta, mu (ξ, η, ζ): Parametric coordinate location of the DoF
+   *      -- (Only first ndim values are valid)
+   */
+
+  char    name[EX_MAX_NAME + 1];
+  int     cardinality; /* number of `basis` points == dimension of non-null subc_*, xi, eta, mu */
+  int    *subc_dim;
+  int    *subc_ordinal;
+  int    *subc_dof_ordinal;
+  int    *subc_num_dof;
+  double *xi;
+  double *eta;
+  double *zeta;
+} ex_basis;
+```
+The following code snippet shows the definition of a basis and outputting it to an already open exodus file:
+```
+    int    subc_dim[]         = {0, 0, 0, 0, 1, 1, 1, 1, 2};
+    int    subc_ordinal[]     = {0, 1, 2, 3, 0, 1, 2, 3, 0};
+    int    subc_dof_ordinal[] = {0, 0, 0, 0, 0, 0, 0, 0, 0};
+    int    subc_num_dof[]     = {1, 1, 1, 1, 1, 1, 1, 1, 1};
+    double xi[]               = {-1.0, 1.0, 1.0, -1.0, 0.0, 1.0, 0.0, -1.0, 0.0};
+    double eta[]              = {-1.0, -1.0, 1.0, 1.0, -1.0, 0.0, 1.0, 0.0, 0.0};
+    double zeta[]             = {1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0};
+
+    struct ex_basis basis = (ex_basis){.name             = "HGRAD_QUAD_C2_FEM",
+                                       .cardinality      = 9,
+                                       .subc_dim         = subc_dim,
+                                       .subc_ordinal     = subc_ordinal,
+                                       .subc_dof_ordinal = subc_dof_ordinal,
+                                       .subc_num_dof     = subc_num_dof,
+                                       .xi               = xi,
+                                       .eta              = eta,
+                                       .zeta             = NULL};
+    EXCHECK(ex_put_basis_metadata(exoid, basis));
+```
+Additional basis can be defined and output using code similar to above.
+
+### Defining a field that uses a basis:
+Here we will define a field named `Curl` which uses the above-defined basis.  The field will be stored on an element block with an id of `10`:
+```
+    struct ex_field field = (ex_field){.entity_type         = EX_ELEM_BLOCK,
+                                       .entity_id           = 10,
+                                       .name                = "Curl",
+                                       .type_name           = {"HGRAD_QUAD_C2_FEM"},
+                                       .type                = {EX_BASIS},
+                                       .nesting             = 1,
+                                       .component_separator = {'$'}};
+    EXCHECK(ex_put_field_metadata(exoid, field));
+```
+Note that the `type` field of the `ex_field` struct specifies that the field will be of type `EX_BASIS` and the `type_name` field specifies the name (`HGRAD_QUAD_C2_FEM`) of the basis which will be used to determine the cardinality of the field and the location of each component of the field.  This field will have 9 components and they will be named: `Curl$0`, ..., `Curl$8`
+
+This field will store a scalar at each of the 9 basis locations.  We can also define a field that will store a 3D Vector of values at each basis location:
+```
+    struct ex_field field = (ex_field){.entity_type         = EX_ELEM_BLOCK,
+                                       .entity_id           = 10,
+                                       .name                = "Gradient",
+                                       .type_name           = {",HGRAD_QUAD_C2_FEM"},
+                                       .type                = {EX_VECTOR_3D, EX_BASIS},
+                                       .nesting             = 2,
+                                       .component_separator = {'-', '$'}};
+    EXCHECK(ex_put_field_metadata(exoid, field));
+```
+Note that the `nesting` specifies `2` meaning that this is a "composite" field consisting of a 3D vector of values at each basis point.  This is specified via the `type` entry in the struct `{EX_VECTOR_3D, EX_BASIS}`.  Also note that since the basis is the second component of the field, the `type_name` has two entries.  The first is empty and the second specifies the basis name.   The field also specifies two `component_separators` and this will result in the following 27 components being stored on the exodus file:
+```
+      "Gradient-X$0",  "Gradient-Y$0",  "Gradient-Z$0",     
+      "Gradient-X$1",  "Gradient-Y$1",  "Gradient-Z$1",  
+     ...
+      "Gradient-X$8",  "Gradient-Y$8",  "Gradient-Z$8"
+```
+### Reading one or more basis from an exodus file:
+The following code snippet illustrates reading the basis definition(s) from an already open exodus file.
+All basis that are one the model must be read, so we first determine the number of basis stored on the file `bas_cnt`.
+```
+  int bas_cnt = ex_get_basis_metadata_count(exoid);
+```
+We then need to have `bas_cnt` instances of an `ex_basis` struct to contain the basis data.  These instances need to be initialized before being used.  The `0` argument on the `ex_initialize_basis_struct` call signifies that all fields of the struct should be set to an empty value.  Specifically, the array values in the struct are set to NULL which specifies that no values can currently be stored in them.  At this time, we have no information on the cardinality of the basis..
+```
+  ex_basis *basis = malloc(bas_cnt * sizeof(ex_basis));
+  ex_initialize_basis_struct(basis, bas_cnt, 0);
+```
+We can then call the `ex_get_basis_metadata` function which will populate the `name` and `cardinality` fields of the basis struct(s):
+```
+  ex_get_basis_metadata(exoid, basis, bas_cnt);
+```
+Now the cardinality is known, so we can allocate memory for the array fields of the struct and then call the `ex_get_basis_metadata` function again to populate all non-NULL fields of the struct(s).  The `1` argument specifies that the arrays should be allocated.
+```
+  ex_initialize_basis_struct(basis, bas_cnt, 1);
+  ex_get_basis_metadata(exoid, basis, bas_cnt);
+```
+At this point, the `ex_basis` structs are fully populated.  When the information in the struct(s) is no longer needed, it can be free'd with another call to `ex_initialize_basis_struct` with the last argument set to `-1` which indicates that memory should be freed (NOTE: Do not do this until the information in `basis` will no longer be accessed...):
+```
+  ex_initialize_basis_struct(basis, bas_cnt, -1);
+  free(basis);
+  basis = NULL;
+```
+
+### Reading the Field metadata:
+Reading the field metadata is similar to what was done for the basis:
+```
+    int fld_cnt = ex_get_field_metadata_count(exoid, EX_ELEM_BLOCK, 11);
+    ex_field *fields = malloc(fld_cnt * sizeof(ex_field));
+    fields[0].entity_id = 11;
+    fields[0].entity_type = EX_ELEM_BLOCK;
+    fields[1].entity_id = 11;
+    fields[1].entity_type = EX_ELEM_BLOCK;
+    fields[2].entity_id = 11;
+    fields[2].entity_type = EX_ELEM_BLOCK;
+    ex_get_field_metadata(exoid, fields);
+```
+This will populate most of the entries in the `ex_field` struct(s).  Note that the `cardinality` entry will only be filled for the `EX_FIELD_TYPE_USER_DEFINED` and `EX_FIELD_TYPE_SEQUENCE` fields.  If the type is `EX_BASIS`, then the cardinality is specified by the basis cardinality and for type `EX_QUADRATURE` by the quadrature cardinality.  For all other types, the cardinality is based on the field type and can be determined via a call to `ex_field_cardinality(field_type)`
+
+If the field type is `EX_FIELD_USER_DEFINED`, then the `suffices` struct entry will contain a comma-separated list of the suffices to be used with the field.
+
 ### (Also non scalar fields or "higher-order" fields)
 ### WORK IN PROGRESS -- DON'T MAKE ANY DECISIONS BASED ON WHAT IS BELOW...
 
