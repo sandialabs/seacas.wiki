@@ -107,6 +107,17 @@ At this point, the `ex_basis` structs are fully populated.  When the information
   free(basis);
   basis = NULL;
 ```
+#### NOTE: Alternative...
+Since the exodus API is already allocating memory and there are multiple calls to initialize and fill in the struct, an alternative function could be created something like:
+```
+    ex_basis *basis = ex_get_basis_metadata(exoid, &bas_cnt);
+```
+This would:
+* Determine `bas_cnt`
+* Allocate `basis` to the correct size.
+* query the database and determine the correct cardinality for each basis
+* Allocate the array entries of the basis structs.
+* Read the array data into the basis struct.
 
 ### Reading the Field metadata:
 Reading the field metadata is similar to what was done for the basis:
