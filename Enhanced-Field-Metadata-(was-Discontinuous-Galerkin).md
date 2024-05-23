@@ -255,7 +255,7 @@ This represents a field named "Species" with 4 components.  The components would
 ## Exodus API Functions
 ### Defines
 ```c
-#define EX_MAX_FIELD_NESTING 4
+#define EX_MAX_FIELD_NESTING 2
 ```
 ### Enumerations
 ```c
