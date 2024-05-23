@@ -1,7 +1,86 @@
-### Storing one or more Basis in an exodus file:
+An exodus file stores transient "field" data on the entities (element blocks, nodeset, sidesets, ...) in an exodus file.  Each of the fields is named and stores a scalar value.  Conventions on the suffices of the names have been used in the past to guess on the actual "type" of the fields.  For example, given the three fields "disp_x", "disp_y", and "disp_z", client codes have inferred that "disp" is a 3D vector field.  This can work for general cases, but as is always the case, sometimes conventions fall short and misinterpretations can occur.
 
-* The exodus API has a `ex_basis` structure defined as:
+Another problem is that for fields stored at quadrature point locations or basis functions there is no way to interpret or map the fields to particular locations in the element.
+
+The "enhanced field metadata" which is now available in exodus attempts to solve the above issues in a backwardly compatible manner.  It is now possible to specify the "storage type" of the fields stored on an entity; either a "built-in" type such as "3D Vector" or a user-defined type such as a field stored at the 2x2x2 quadrature point locations in a hex element, or fields stored on locations defined by a particular basis function.
+
+The "enhanced field metadata" API and implememtation define several "built-in" standard types defined in the `ex_field_type` enumeration in the `exodusII.h` include file.  They are listed in the first column of the table below along with the number of components in the field type and the 
+
+## Predefined Field Types
+The following field types are predefined:
+|   Enum  | Component Count | Suffices |
+|:-------:|:---------------:|----------|
+| EX_FIELD_TYPE_UNKNOWN | invalid | |
+| EX_FIELD_TYPE_USER_DEFINED | variable ||
+| EX_FIELD_TYPE_SEQUENCE | variable| 1, 2, ..., N |
+| EX_BASIS | specified by basis | 1, 2, 3, ..., N ?|
+| EX_QUADRATURE | specified by quadrature | 1, 2, 3, ..., N?|
+| EX_SCALAR | 1 | -none- |
+| EX_VECTOR_1D | 1 | x |
+| EX_VECTOR_2D | 2 | x, y |
+| EX_VECTOR_3D | 3 | x, y, z |
+| EX_QUATERNION_2D | 2 | s, q |
+| EX_QUATERNION_3D | 4 | x, y, z, q |
+| EX_FULL_TENSOR_36 | 9 | xx, yy, zz, xy, yz, zx, yx, zy, xz |
+| EX_FULL_TENSOR_32 | 5 | xx, yy, zz, xy, yx |
+| EX_FULL_TENSOR_22 | 4 | xx, yy, xy, yx |
+| EX_FULL_TENSOR_16 | 7 | xx, xy, yz, zx, yx, zy, xz |
+| EX_FULL_TENSOR_12 | 3 | xx, xy, yx |
+| EX_SYM_TENSOR_33  | 6 | xx, yy, zz, xy, yz, zx |
+| EX_SYM_TENSOR_31  | 4 | xx, yy, zz, xy |
+| EX_SYM_TENSOR_21  | 3 | xx, yy, xy |
+| EX_SYM_TENSOR_13  | 4 | xx, xy, yz, zx |
+| EX_SYM_TENSOR_11  | 2 | xx, xy |
+| EX_SYM_TENSOR_10  | 1 | xx |
+| EX_ASYM_TENSOR_03 | 3 | xy, yz, zx |
+| EX_ASYM_TENSOR_02 | 2 | xy, yz |
+| EX_ASYM_TENSOR_01 | 1 | xy |
+| EX_MATRIX_22 | 4 | 11, 12, 21, 22|
+| EX_MATRIX_33 | 9 | 11, 12, 13, 21, 22, 23, 31, 32, 33 |
+| EX_FIELD_TYPE_INVALID | invalid |  |
+
+The types which do not have an explicit component count listed will have the component count (or cardinality) specified in the field metadata definition.  The `EX_BASIS` and `EX_QUADRATURE` field types will reference a basis or quadrature type which is defined on the database.  There can be multiple named basis and/or named quadrature types defined on the database.
+
+The field metadata is defined via the `ex_field` struct:
+```c
+#define EX_MAX_FIELD_NESTING 2
+typedef struct ex_field
+{
+  ex_entity_type entity_type;
+  int64_t        entity_id;
+  char           name[EX_MAX_NAME + 1]; /* Name of the field */
+  int           nesting; /* Number of composite fields (vector at each quadrature point = 2) */
+  ex_field_type type[EX_MAX_FIELD_NESTING];                /* ex_field_type of each nested field */
+
+  // For basis, user, quadrature -- what is name of the subtype. This
+  // is a comma-separated list of `nesting` names Use two consecutive
+  // commas for an empty type_name. Leave empty if no type_names
+  char          type_name[EX_MAX_NAME + 1];
+
+  int           cardinality[EX_MAX_FIELD_NESTING];         /* 0 to calculate based on type */
+  char          component_separator[EX_MAX_FIELD_NESTING]; /* empty defaults to '_'; */
+  char          suffices[EX_MAX_NAME + 1]; /* Optional comma-separated list of suffices if type is
+                                              EX_FIELD_TYPE_USER_DEFINED */
+} ex_field;
 ```
+For example, the following defines a symmetric tensor field named "Stress" on an element block with id 10 and a suffix separator of '_'.
+```c
+    struct ex_field field = (ex_field){.entity_type            = EX_ELEM_BLOCK,
+                                       .entity_id              = 10,
+                                       .name                   = "Stress",
+                                       .type                   = {EX_SYM_TENSOR_33},
+                                       .nesting                = 1,
+                                       .component_separator[0] = '$'};
+```
+This field would refer to the scalar fields on the database named "Stress$xx", "Stress$yy", "Stress$zz", "Stress$xy", "Stress$yz", and "Stress$zx".
+
+The `nesting` entry on the field allows the definition of a field composed of 2 (or more) field types.  For example, a field can represent a 3D vector of values at each integration point -- This would be a field with nesting of 2 and the `type` would be `{EX_VECTOR_3D, EX_QUADRATURE}`.  Currnently, the nesting is limited to a maximum of 2, but that can be changed through the `EX_MAX_FIELD_NESTING` define if a higher nesting limit is needed.
+
+## Basis
+### Storing one or more Basis in an exodus file:
+Multiple named basis can be defined on a database and referenced by zero or more fields.  
+* The exodus API has a `ex_basis` structure defined as:
+```c
 typedef struct ex_basis
 {
   /*
@@ -27,7 +106,7 @@ typedef struct ex_basis
 } ex_basis;
 ```
 The following code snippet shows the definition of a basis and outputting it to an already open exodus file:
-```
+```c
     int    subc_dim[]         = {0, 0, 0, 0, 1, 1, 1, 1, 2};
     int    subc_ordinal[]     = {0, 1, 2, 3, 0, 1, 2, 3, 0};
     int    subc_dof_ordinal[] = {0, 0, 0, 0, 0, 0, 0, 0, 0};
@@ -49,9 +128,56 @@ The following code snippet shows the definition of a basis and outputting it to 
 ```
 Additional basis can be defined and output using code similar to above.
 
+### Reading one or more basis from an exodus file:
+The following code snippet illustrates reading the basis definition(s) from an already open exodus file.
+All basis that are one the model must be read, so we first determine the number of basis stored on the file `bas_cnt`.
+```c
+  int bas_cnt = ex_get_basis_metadata_count(exoid);
+```
+We then need to have `bas_cnt` instances of an `ex_basis` struct to contain the basis data.  These instances need to be initialized before being used.  The `0` argument on the `ex_initialize_basis_struct` call signifies that all fields of the struct should be set to an empty value.  Specifically, the array values in the struct are set to NULL which specifies that no values can currently be stored in them.  At this time, we have no information on the cardinality of the basis..
+```c
+  ex_basis *basis = malloc(bas_cnt * sizeof(ex_basis));
+  ex_initialize_basis_struct(basis, bas_cnt, 0);
+```
+We can then call the `ex_get_basis_metadata` function which will populate the `name` and `cardinality` fields of the basis struct(s):
+```c
+  ex_get_basis_metadata(exoid, basis, bas_cnt);
+```
+Now the cardinality is known, so we can allocate memory for the array fields of the struct and then call the `ex_get_basis_metadata` function again to populate all non-NULL fields of the struct(s).  The `1` argument specifies that the arrays should be allocated.
+```c
+  ex_initialize_basis_struct(basis, bas_cnt, 1);
+  ex_get_basis_metadata(exoid, basis, bas_cnt);
+```
+At this point, the `ex_basis` structs are fully populated.  When the information in the struct(s) is no longer needed, it can be free'd with another call to `ex_initialize_basis_struct` with the last argument set to `-1` which indicates that memory should be freed (NOTE: Do not do this until the information in `basis` will no longer be accessed...):
+```c
+  ex_initialize_basis_struct(basis, bas_cnt, -1);
+  free(basis);
+  basis = NULL;
+```
+### NOTE: Alternative...
+Since the exodus API is already allocating memory and there are multiple calls needed to initialize and populate the struct, an alternative function could be created something like:
+```c
+    int bas_cnt = 0;
+    ex_basis *basis = NULL;
+    int status = ex_get_basis(exoid, &basis, &bas_cnt);
+```
+This would:
+* Determine `bas_cnt`
+* Allocate `basis` to the correct size.
+* query the database and determine the correct cardinality for each basis
+* Allocate the array entries of the basis structs.
+* Read the array data into the basis struct.
+
+## Quadrature
+In a manner very similar to the basis API described above, zero or more quadrature rules can be defined on a database for use by the fields.
+### Storing one or more Quadrature in an exodus file:
+Multiple named basis can be defined on a database and referenced by zero or more fields.  
+* The exodus API has a `ex_quadrature` structure defined as:
+```c 
+```
 ### Defining a field that uses a basis:
 Here we will define a field named `Curl` which uses the above-defined basis.  The field will be stored on an element block with an id of `10`:
-```
+```c
     struct ex_field field = (ex_field){.entity_type         = EX_ELEM_BLOCK,
                                        .entity_id           = 10,
                                        .name                = "Curl",
@@ -64,7 +190,7 @@ Here we will define a field named `Curl` which uses the above-defined basis.  Th
 Note that the `type` field of the `ex_field` struct specifies that the field will be of type `EX_BASIS` and the `type_name` field specifies the name (`HGRAD_QUAD_C2_FEM`) of the basis which will be used to determine the cardinality of the field and the location of each component of the field.  This field will have 9 components and they will be named: `Curl$0`, ..., `Curl$8`
 
 This field will store a scalar at each of the 9 basis locations.  We can also define a field that will store a 3D Vector of values at each basis location:
-```
+```c
     struct ex_field field = (ex_field){.entity_type         = EX_ELEM_BLOCK,
                                        .entity_id           = 10,
                                        .name                = "Gradient",
@@ -75,75 +201,47 @@ This field will store a scalar at each of the 9 basis locations.  We can also de
     EXCHECK(ex_put_field_metadata(exoid, field));
 ```
 Note that the `nesting` specifies `2` meaning that this is a "composite" field consisting of a 3D vector of values at each basis point.  This is specified via the `type` entry in the struct `{EX_VECTOR_3D, EX_BASIS}`.  Also note that since the basis is the second component of the field, the `type_name` has two entries.  The first is empty and the second specifies the basis name.   The field also specifies two `component_separators` and this will result in the following 27 components being stored on the exodus file:
-```
+```c
       "Gradient-X$0",  "Gradient-Y$0",  "Gradient-Z$0",     
       "Gradient-X$1",  "Gradient-Y$1",  "Gradient-Z$1",  
      ...
       "Gradient-X$8",  "Gradient-Y$8",  "Gradient-Z$8"
 ```
-### Reading one or more basis from an exodus file:
-The following code snippet illustrates reading the basis definition(s) from an already open exodus file.
-All basis that are one the model must be read, so we first determine the number of basis stored on the file `bas_cnt`.
-```
-  int bas_cnt = ex_get_basis_metadata_count(exoid);
-```
-We then need to have `bas_cnt` instances of an `ex_basis` struct to contain the basis data.  These instances need to be initialized before being used.  The `0` argument on the `ex_initialize_basis_struct` call signifies that all fields of the struct should be set to an empty value.  Specifically, the array values in the struct are set to NULL which specifies that no values can currently be stored in them.  At this time, we have no information on the cardinality of the basis..
-```
-  ex_basis *basis = malloc(bas_cnt * sizeof(ex_basis));
-  ex_initialize_basis_struct(basis, bas_cnt, 0);
-```
-We can then call the `ex_get_basis_metadata` function which will populate the `name` and `cardinality` fields of the basis struct(s):
-```
-  ex_get_basis_metadata(exoid, basis, bas_cnt);
-```
-Now the cardinality is known, so we can allocate memory for the array fields of the struct and then call the `ex_get_basis_metadata` function again to populate all non-NULL fields of the struct(s).  The `1` argument specifies that the arrays should be allocated.
-```
-  ex_initialize_basis_struct(basis, bas_cnt, 1);
-  ex_get_basis_metadata(exoid, basis, bas_cnt);
-```
-At this point, the `ex_basis` structs are fully populated.  When the information in the struct(s) is no longer needed, it can be free'd with another call to `ex_initialize_basis_struct` with the last argument set to `-1` which indicates that memory should be freed (NOTE: Do not do this until the information in `basis` will no longer be accessed...):
-```
-  ex_initialize_basis_struct(basis, bas_cnt, -1);
-  free(basis);
-  basis = NULL;
-```
-#### NOTE: Alternative...
-Since the exodus API is already allocating memory and there are multiple calls needed to initialize and populate the struct, an alternative function could be created something like:
-```
-    ex_basis *basis = ex_get_basis(exoid, &bas_cnt);
-```
-This would:
-* Determine `bas_cnt`
-* Allocate `basis` to the correct size.
-* query the database and determine the correct cardinality for each basis
-* Allocate the array entries of the basis structs.
-* Read the array data into the basis struct.
-
-### Reading the Field metadata:
+## Reading the Field metadata:
 Reading the field metadata is similar to what was done for the basis:
-```
+```c
     int fld_cnt = ex_get_field_metadata_count(exoid, EX_ELEM_BLOCK, 11);
+
     ex_field *fields = malloc(fld_cnt * sizeof(ex_field));
+
     fields[0].entity_id = 11;
     fields[0].entity_type = EX_ELEM_BLOCK;
+
     fields[1].entity_id = 11;
     fields[1].entity_type = EX_ELEM_BLOCK;
+
     fields[2].entity_id = 11;
     fields[2].entity_type = EX_ELEM_BLOCK;
+
     ex_get_field_metadata(exoid, fields);
 ```
 This will populate most of the entries in the `ex_field` struct(s).  Note that the `cardinality` entry will only be filled for the `EX_FIELD_TYPE_USER_DEFINED` and `EX_FIELD_TYPE_SEQUENCE` fields.  If the type is `EX_BASIS`, then the cardinality is specified by the basis cardinality and for type `EX_QUADRATURE` by the quadrature cardinality.  For all other types, the cardinality is based on the field type and can be determined via a call to `ex_field_cardinality(field_type)`
 
-If the field type is `EX_FIELD_USER_DEFINED`, then the `suffices` struct entry will contain a comma-separated list of the suffices to be used with the field.
+If the field type is `EX_FIELD_USER_DEFINED`, then the `suffices` struct entry will contain a comma-separated list of the suffices to be used with the field.  For example, the following shows the contents of a field struct for a user-defined field:
+```c
+    {.entity_type = EX_ELEM_BLOCK,
+     .entity_id   = 143,
+     .name        = "Species",
+     .type        = {EX_FIELD_TYPE_USER_DEFINED},
+     .type_name   = {},
+     .nesting     = 1,
+     .cardinality = {4},
+     .component_separator = {'_'},
+     .suffices={"h2o,gas,ch4,methane"}};
+```
+This represents a field named "Species" with 4 components.  The components would be named "Species_h20", "Species_gas", "Species_ch4", and "Species_methane".
 
-### (Also non scalar fields or "higher-order" fields)
 ### WORK IN PROGRESS -- DON'T MAKE ANY DECISIONS BASED ON WHAT IS BELOW...
-
-### QUESTIONS:
- * Is there only a single basis per element block?
-   * The basis is stored at the file level and there can be multiple basis.
-   * Each field can refer to a specific basis and an element block can have multiple fields each referencing a different basis.
- 
 
 ### Basis Definition: HGRAD_QUAD_C2_FEM Example:
 |   DoF   |            | DoF definition |              |              |        |       |      |
