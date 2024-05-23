@@ -536,6 +536,7 @@ namespace Ioss {
     };
 ```
 ## What currently supports enhanced field metadata...
+The following support the enhanced field metadata if you checkout the `discontinuous-galerkin` branch on the seacas github repository.
 * Exodus library
 * IOSS library
 * io_info executable will show fields and whether they use basis or quadrature if the `--detailed_field` option is used
