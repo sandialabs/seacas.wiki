@@ -154,6 +154,8 @@ At this point, the `ex_basis` structs are fully populated.  When the information
   free(basis);
   basis = NULL;
 ```
+### Additional Information
+The basis implementation borrows heavily from Intrepid [Intrepid](https://docs.trilinos.org/dev/packages/intrepid/doc/html/basis_page.html)
 
 ## Quadrature
 In a manner very similar to the basis API described above, zero or more quadrature rules can be defined on a database for use by the fields.
