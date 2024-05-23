@@ -108,9 +108,9 @@ At this point, the `ex_basis` structs are fully populated.  When the information
   basis = NULL;
 ```
 #### NOTE: Alternative...
-Since the exodus API is already allocating memory and there are multiple calls to initialize and fill in the struct, an alternative function could be created something like:
+Since the exodus API is already allocating memory and there are multiple calls needed to initialize and populate the struct, an alternative function could be created something like:
 ```
-    ex_basis *basis = ex_get_basis_metadata(exoid, &bas_cnt);
+    ex_basis *basis = ex_get_basis(exoid, &bas_cnt);
 ```
 This would:
 * Determine `bas_cnt`
