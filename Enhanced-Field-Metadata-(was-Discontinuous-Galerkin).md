@@ -124,31 +124,26 @@ The following code snippet shows the definition of a basis and outputting it to 
                                        .xi               = xi,
                                        .eta              = eta,
                                        .zeta             = NULL};
-    EXCHECK(ex_put_basis_metadata(exoid, basis));
+    EXCHECK(ex_put_basis(exoid, basis));
 ```
 Additional basis can be defined and output using code similar to above.
 
 ### Reading one or more basis from an exodus file:
-The following code snippet illustrates reading the basis definition(s) from an already open exodus file.
-All basis that are one the model must be read, so we first determine the number of basis stored on the file `bas_cnt`.
+The following code snippets illustrate reading the basis definition(s) from an already open exodus file.  There are two methods.  In the first example, the `ex_get_basis` function allocates all memory to store the basis:
 ```c
-  int bas_cnt = ex_get_basis_metadata_count(exoid);
+  int bas_cnt = 0;
+  ex_basis *basis = NULL;
+  ex_get_basis(exoid, &basis, &bas_cnt);
 ```
-We then need to have `bas_cnt` instances of an `ex_basis` struct to contain the basis data.  These instances need to be initialized before being used.  The `0` argument on the `ex_initialize_basis_struct` call signifies that all fields of the struct should be set to an empty value.  Specifically, the array values in the struct are set to NULL which specifies that no values can currently be stored in them.  At this time, we have no information on the cardinality of the basis..
+The function allocates memory for `basis` and for the array members inside the `basis` struct(s) and returns both `basis` and `bas_cnt`.
+In the next example, we allocate the memory for `basis` prior to calling the function. In this case, the function will still allocate memory for the array members inside the `basis` struct.
 ```c
-  ex_basis *basis = malloc(bas_cnt * sizeof(ex_basis));
-  ex_initialize_basis_struct(basis, bas_cnt, 0);
+    auto bas_cnt = ex_get_basis_count(exoid);
+    std::vector<ex_basis> exo_basis(bas_cnt);
+    auto *pbasis = exo_basis.data();
+    ex_get_basis(exoid, &pbasis, &bas_cnt);
 ```
-We can then call the `ex_get_basis_metadata` function which will populate the `name` and `cardinality` fields of the basis struct(s):
-```c
-  ex_get_basis_metadata(exoid, basis, bas_cnt);
-```
-Now the cardinality is known, so we can allocate memory for the array fields of the struct and then call the `ex_get_basis_metadata` function again to populate all non-NULL fields of the struct(s).  The `1` argument specifies that the arrays should be allocated.
-```c
-  ex_initialize_basis_struct(basis, bas_cnt, 1);
-  ex_get_basis_metadata(exoid, basis, bas_cnt);
-```
-At this point, the `ex_basis` structs are fully populated.  When the information in the struct(s) is no longer needed, it can be free'd with another call to `ex_initialize_basis_struct` with the last argument set to `-1` which indicates that memory should be freed (NOTE: Do not do this until the information in `basis` will no longer be accessed...):
+At this point, the `ex_basis` structs are fully populated.  When the information in the struct(s) is no longer needed, it can be free'd with another call to `ex_initialize_basis_struct` with the last argument set to `-1` which indicates that memory should be freed (NOTE: Do not do this until the information in `basis` will no longer be accessed...) This function does *not* deallocate the memory for `basis`:
 ```c
   ex_initialize_basis_struct(basis, bas_cnt, -1);
   free(basis);
@@ -184,29 +179,23 @@ The following code snippet shows the definition of a quadrature and outputting i
 
     struct ex_quadrature quad = (ex_quadrature){
         .name = "2x2x2", .cardinality = 8, .xi = xi, .eta = eta, .zeta = zeta, .weight = weight};
-    ex_put_quadrature_metadata(exoid, quad);
+    ex_put_quadrature(exoid, quad);
 ```
 Additional quadratures can be defined and output using code similar to above.
 
 ### Reading one or more quadratures from an exodus file:
-The following code snippet illustrates reading the quadrature definition(s) from an already open exodus file.
-All quadrature that are on the model must be read, so we first determine the number of quadrature stored on the file `quad_cnt`.
+The following code snippets illustrate reading the quadrature definition(s) from an already open exodus file.  In the first example, all memory for both the `quad` structures and the array members inside the `quad` structures are allocated in the function and it returns both `quad` and `quad_cnt`:
 ```c
-  int quad_cnt = ex_get_quadrature_metadata_count(exoid);
+  int quad_cnt = 0;
+  ex_quadrature *quad = NULL;
+  ex_get_quadrature(exoid, &quad, &quad_cnt);
 ```
-We then need to have `quad_cnt` instances of an `ex_quadrature` struct to contain the quadrature data.  These instances need to be initialized before being used.  The `0` argument on the `ex_initialize_quadrature_struct` call signifies that all fields of the struct should be set to an empty value.  Specifically, the array values in the struct are set to NULL which specifies that no values can currently be stored in them.  At this time, we have no information on the cardinality of the quadrature..
+In the second example, we allocate the memory external to the function and it only allocates the memory for the internal array members of the struct:
 ```c
-  ex_quadrature *quad = malloc(quad_cnt * sizeof(ex_quadrature));
-  ex_initialize_quadrature_struct(quad, quad_cnt, 0);
-```
-We can then call the `ex_get_quadrature_metadata` function which will populate the `name` and `cardinality` fields of the quadrature struct(s):
-```c
-  ex_get_quadrature_metadata(exoid, quad, quad_cnt);
-```
-Now the cardinality is known, so we can allocate memory for the array fields of the struct and then call the `ex_get_quadrature_metadata` function again to populate all non-NULL fields of the struct(s).  The `1` argument specifies that the arrays should be allocated.
-```c
-  ex_initialize_quadrature_struct(quad, quad_cnt, 1);
-  ex_get_quadrature_metadata(exoid, quad, quad_cnt);
+    auto quad_cnt = ex_get_quadrature_count(exoid);
+    std::vector<ex_quadrature> exo_quadrature(quad_cnt);
+    auto *pquad = exo_quadrature.data();
+    ex_get_quadrature(exoid, &pquad, &quad_cnt);
 ```
 At this point, the `ex_quadrature` structs are fully populated.  When the information in the struct(s) is no longer needed, it can be free'd with another call to `ex_initialize_quadrature_struct` with the last argument set to `-1` which indicates that memory should be freed (NOTE: Do not do this until the information in `quad` will no longer be accessed...):
 ```c
@@ -275,15 +264,15 @@ int ex_get_field_suffices(int exoid, const ex_field field, char *suffices);
 ```
 ### Basis
 ```c
-int ex_get_basis_metadata_count(int exoid);
-int ex_get_basis_metadata(int exoid, ex_basis *basis, int num_basis);
-int ex_put_basis_metadata(int exoid, const ex_basis basis);
+int ex_get_basis_count(int exoid);
+int ex_get_basis(int exoid, ex_basis **basis, int *num_basis);
+int ex_put_basis(int exoid, const ex_basis *basis);
 ```
 ### Quadrature
 ```c
-int ex_get_quadrature_metadata_count(int exoid);
-int ex_get_quadrature_metadata(int exoid, ex_quadrature *quad, int num_quad);
-int ex_put_quadrature_metadata(int exoid, const ex_quadrature quad);
+int ex_get_quadrature_count(int exoid);
+int ex_get_quadrature(int exoid, ex_quadrature **quad, int *num_quad);
+int ex_put_quadrature(int exoid, const ex_quadrature *quad);
 ```
 ### Utility
 ```c
