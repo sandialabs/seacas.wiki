@@ -266,13 +266,13 @@ int ex_get_field_suffices(int exoid, const ex_field field, char *suffices);
 ```c
 int ex_get_basis_count(int exoid);
 int ex_get_basis(int exoid, ex_basis **basis, int *num_basis);
-int ex_put_basis(int exoid, const ex_basis *basis);
+int ex_put_basis(int exoid, const ex_basis basis);
 ```
 ### Quadrature
 ```c
 int ex_get_quadrature_count(int exoid);
 int ex_get_quadrature(int exoid, ex_quadrature **quad, int *num_quad);
-int ex_put_quadrature(int exoid, const ex_quadrature *quad);
+int ex_put_quadrature(int exoid, const ex_quadrature quad);
 ```
 ### Utility
 ```c
