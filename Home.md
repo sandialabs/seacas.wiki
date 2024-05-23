@@ -14,7 +14,7 @@ Welcome to the seacas wiki!
 ## Potential extensions to Exodus format
  * [x] [Separate Transient](https://github.com/SandiaLabs/seacas/wiki/Separate-Transient) Separation of transient data from the mesh data—useful for Burst Buffer or other output methods; possibly for topology changes. [Experimental implementation currently in IOSS]
 
- * [Discontinuous Galerkin](https://github.com/SandiaLabs/seacas/wiki/Discontinuous-Galerkin)
+ * [Enhanded Field Metadata (was Discontinuous-Galerkin)](https://github.com/sandialabs/seacas/wiki/Enhanced-Field-Metadata-(was-Discontinuous-Galerkin))
  * [Units / Dimensions](https://github.com/SandiaLabs/seacas/wiki/Units-Dimensions)
  * [Block-Dominant Models](https://github.com/SandiaLabs/seacas/wiki/Block-Dominant) 
    * (node block per element block with explicit contiguous node lists between blocks)
