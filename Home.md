@@ -7,6 +7,7 @@ Welcome to the seacas wiki!
  * [Exodus Capacity](https://github.com/SandiaLabs/seacas/wiki/Exodus-Capacity)
 
 ## Recent extensions to Exodus format
+ * [ ] [Enhanded Field Metadata (was Discontinuous-Galerkin)](https://github.com/sandialabs/seacas/wiki/Enhanced-Field-Metadata-(was-Discontinuous-Galerkin))
  * [x] [Assemblies](https://github.com/SandiaLabs/seacas/wiki/Assemblies) Also known as _Groups_ [Implemented]
  * [x] [Blobs -- Arbitrary storage of "Binary Large Objects"](https://github.com/SandiaLabs/seacas/wiki/Blobs) [Implemented]
  * [x] [Entity Attributes](https://github.com/SandiaLabs/seacas/wiki/Entity-Attributes) Arbitrary “provenance” or annotation data on entities and fields. [Implemented]
@@ -14,7 +15,7 @@ Welcome to the seacas wiki!
 ## Potential extensions to Exodus format
  * [x] [Separate Transient](https://github.com/SandiaLabs/seacas/wiki/Separate-Transient) Separation of transient data from the mesh data—useful for Burst Buffer or other output methods; possibly for topology changes. [Experimental implementation currently in IOSS]
 
- * [Enhanded Field Metadata (was Discontinuous-Galerkin)](https://github.com/sandialabs/seacas/wiki/Enhanced-Field-Metadata-(was-Discontinuous-Galerkin))
+
  * [Units / Dimensions](https://github.com/SandiaLabs/seacas/wiki/Units-Dimensions)
  * [Block-Dominant Models](https://github.com/SandiaLabs/seacas/wiki/Block-Dominant) 
    * (node block per element block with explicit contiguous node lists between blocks)
