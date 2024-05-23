@@ -252,8 +252,108 @@ If the field type is `EX_FIELD_USER_DEFINED`, then the `suffices` struct entry w
 ```
 This represents a field named "Species" with 4 components.  The components would be named "Species_h20", "Species_gas", "Species_ch4", and "Species_methane".
 
-## API Functions
+## Exodus API Functions
+### Defines
+```c
+#define EX_MAX_FIELD_NESTING 4
+```
+### Enumerations
+```c
+enum ex_field_type {
+  EX_FIELD_TYPE_INVALID = 0,
+  EX_FIELD_TYPE_USER_DEFINED,
+  EX_FIELD_TYPE_SEQUENCE,
+  EX_BASIS,
+  EX_QUADRATURE,
+  EX_SCALAR,
+  EX_VECTOR_1D,
+  EX_VECTOR_2D,
+  EX_VECTOR_3D,
+  EX_QUATERNION_2D,
+  EX_QUATERNION_3D,
+  EX_FULL_TENSOR_36,
+  EX_FULL_TENSOR_32,
+  EX_FULL_TENSOR_22,
+  EX_FULL_TENSOR_16,
+  EX_FULL_TENSOR_12,
+  EX_SYM_TENSOR_33,
+  EX_SYM_TENSOR_31,
+  EX_SYM_TENSOR_21,
+  EX_SYM_TENSOR_13,
+  EX_SYM_TENSOR_11,
+  EX_SYM_TENSOR_10,
+  EX_ASYM_TENSOR_03,
+  EX_ASYM_TENSOR_02,
+  EX_ASYM_TENSOR_01,
+  EX_MATRIX_2X2,
+  EX_MATRIX_3X3
+};
+typedef enum ex_field_type ex_field_type;
+```
+### Structures
+```c
+typedef struct ex_field
+{
+  ex_entity_type entity_type;
+  int64_t        entity_id;
+  char           name[EX_MAX_NAME + 1]; /* Name of the field */
+  /*
+   * For basis, user, quadrature -- what is name of the subtype. This
+   * is a comma-separated list of `nesting` names Use two consecutive
+   * commas for an empty type_name. Leave empty if no type_names
+   */
+  int           nesting; /* Number of composite fields (vector at each quadrature point = 2) */
+  char          type_name[EX_MAX_NAME + 1];
+  ex_field_type type[EX_MAX_FIELD_NESTING];                /* ex_field_type of each nested field */
+  int           cardinality[EX_MAX_FIELD_NESTING];         /* 0 to calculate based on type */
+  char          component_separator[EX_MAX_FIELD_NESTING]; /* empty defaults to '_'; */
+  char          suffices[EX_MAX_NAME + 1]; /* Optional comma-separated list of suffices if type is
+                                              EX_FIELD_TYPE_USER_DEFINED */
+} ex_field;
+```
+```c
+typedef struct ex_basis
+{
+  /*
+   clang-format off
+   *
+   * subc_dim: dimension of the subcell associated with the specified DoF ordinal 
+   *      -- 0 node, 1 edge, 2 face, 3 volume [Range: 0..3]
+   * subc_ordinal: ordinal of the subcell relative to its parent cell
+   *      -- 0..n for each ordinal with the same subc dim [Range: <= DoF ordinal] 
+   * subc_dof_ordinal: ordinal of the DoF relative to the subcell 
+   * subc_num_dof: cardinality of the DoF set associated with this subcell. 
+   * xi, eta, mu (ξ, η, ζ): Parametric coordinate location of the DoF 
+   *      -- (Only first ndim values are valid)
+   *
+   clang-format on
+   */
 
+  char    name[EX_MAX_NAME + 1];
+  int     cardinality; /* number of `basis` points == dimension of non-null subc_*, xi, eta, mu */
+  int    *subc_dim;
+  int    *subc_ordinal;
+  int    *subc_dof_ordinal;
+  int    *subc_num_dof;
+  double *xi;
+  double *eta;
+  double *zeta;
+} ex_basis;
+```
+```c
+typedef struct ex_quadrature
+{
+  char    name[EX_MAX_NAME + 1];
+  int     cardinality; /* Number of quadrature points */
+  int     dimension;   /* 1,2,3 -- spatial dimension of points */
+  double *xi;          /* xi  (x) coordinate of points; dimension = cardinality  or NULL */
+  double *
+      eta; /* eta (y) coordinate of points; dimension = cardinality if dimension = 2 or 3 or NULL */
+  double
+      *zeta; /* zeta (z) coordinate of points; dimension = cardinality if dimension == 3. or NULL */
+  double *weight; /* weights for each point; dimension = cardinality or NULL */
+} ex_quadrature;
+```
 ### Fields
 ```c
 int ex_put_field_metadata(int exoid, const ex_field field);
