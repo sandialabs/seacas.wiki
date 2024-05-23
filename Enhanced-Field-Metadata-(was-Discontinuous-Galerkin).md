@@ -264,6 +264,7 @@ If the field type is `EX_FIELD_USER_DEFINED`, then the `suffices` struct entry w
 This represents a field named "Species" with 4 components.  The components would be named "Species_h20", "Species_gas", "Species_ch4", and "Species_methane".
 
 ### API Functions
+```c
 int ex_put_field_metadata(int exoid, const ex_field field);
 int ex_put_field_suffices(int exoid, const ex_field field, const char *suffices);
 int ex_get_field_metadata(int exoid, ex_field *field);
@@ -287,5 +288,5 @@ int         ex_field_cardinality(const ex_field_type field_type);
 const char *ex_field_type_name(const ex_field_type field_type);
 ex_field_type ex_string_to_field_type_enum(const char *field_name);
 const char   *ex_field_type_enum_to_string(const ex_field_type field_type);
-
+```
 ### IOSS API / Usage
