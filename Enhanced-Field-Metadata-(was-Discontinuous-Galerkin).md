@@ -63,7 +63,7 @@ typedef struct ex_field
                                               EX_FIELD_TYPE_USER_DEFINED */
 } ex_field;
 ```
-For example, the following defines a symmetric tensor field named "Stress" on an element block with id 10 and a suffix separator of '_'.
+For example, the following defines a symmetric tensor field named "Stress" on an element block with id 10 and a suffix separator of '$'.
 ```c
     struct ex_field field = (ex_field){.entity_type            = EX_ELEM_BLOCK,
                                        .entity_id              = 10,
