@@ -174,39 +174,72 @@ In a manner very similar to the basis API described above, zero or more quadratu
 Multiple named basis can be defined on a database and referenced by zero or more fields.  
 * The exodus API has a `ex_quadrature` structure defined as:
 ```c 
+typedef struct ex_quadrature
+{
+  char    name[EX_MAX_NAME + 1];
+  int     cardinality; // Number of quadrature points
+  int     dimension;   // 1,2,3 -- spatial dimension of points
+  double *xi;          // xi  (x) coordinate of points; dimension = cardinality  or NULL
+  double *eta;         // eta (y) coordinate of points; dimension = cardinality if dimension = 2 or 3 or NULL
+  double *zeta;        // zeta (z) coordinate of points; dimension = cardinality if dimension == 3. or NULL
+  double *weight;      // weights for each point; dimension = cardinality or NULL
+} ex_quadrature;
 ```
-### Defining a field that uses a basis:
-Here we will define a field named `Curl` which uses the above-defined basis.  The field will be stored on an element block with an id of `10`:
+The following code snippet shows the definition of a quadrature and outputting it to an already open exodus file:
 ```c
-    struct ex_field field = (ex_field){.entity_type         = EX_ELEM_BLOCK,
-                                       .entity_id           = 10,
-                                       .name                = "Curl",
-                                       .type_name           = {"HGRAD_QUAD_C2_FEM"},
-                                       .type                = {EX_BASIS},
-                                       .nesting             = 1,
-                                       .component_separator = {'$'}};
-    EXCHECK(ex_put_field_metadata(exoid, field));
-```
-Note that the `type` field of the `ex_field` struct specifies that the field will be of type `EX_BASIS` and the `type_name` field specifies the name (`HGRAD_QUAD_C2_FEM`) of the basis which will be used to determine the cardinality of the field and the location of each component of the field.  This field will have 9 components and they will be named: `Curl$0`, ..., `Curl$8`
+    double Q        = 1.0 / sqrt(3.0);
+    double xi[]     = {-Q, Q, -Q, Q, -Q, Q, -Q, Q};
+    double eta[]    = {-Q, -Q, Q, Q, -Q, -Q, Q, Q};
+    double zeta[]   = {-Q, -Q, -Q, -Q, Q, Q, Q, Q};
+    double weight[] = {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0};
 
-This field will store a scalar at each of the 9 basis locations.  We can also define a field that will store a 3D Vector of values at each basis location:
+    struct ex_quadrature quad = (ex_quadrature){
+        .name = "2x2x2", .cardinality = 8, .xi = xi, .eta = eta, .zeta = zeta, .weight = weight};
+    ex_put_quadrature_metadata(exoid, quad);
+```
+Additional quadratures can be defined and output using code similar to above.
+
+### Reading one or more quadratures from an exodus file:
+The following code snippet illustrates reading the quadrature definition(s) from an already open exodus file.
+All quadrature that are on the model must be read, so we first determine the number of quadrature stored on the file `quad_cnt`.
+```c
+  int quad_cnt = ex_get_quadrature_metadata_count(exoid);
+```
+We then need to have `quad_cnt` instances of an `ex_quadrature` struct to contain the quadrature data.  These instances need to be initialized before being used.  The `0` argument on the `ex_initialize_quadrature_struct` call signifies that all fields of the struct should be set to an empty value.  Specifically, the array values in the struct are set to NULL which specifies that no values can currently be stored in them.  At this time, we have no information on the cardinality of the quadrature..
+```c
+  ex_quadrature *quad = malloc(quad_cnt * sizeof(ex_quadrature));
+  ex_initialize_quadrature_struct(quad, quad_cnt, 0);
+```
+We can then call the `ex_get_quadrature_metadata` function which will populate the `name` and `cardinality` fields of the quadrature struct(s):
+```c
+  ex_get_quadrature_metadata(exoid, quad, quad_cnt);
+```
+Now the cardinality is known, so we can allocate memory for the array fields of the struct and then call the `ex_get_quadrature_metadata` function again to populate all non-NULL fields of the struct(s).  The `1` argument specifies that the arrays should be allocated.
+```c
+  ex_initialize_quadrature_struct(quad, quad_cnt, 1);
+  ex_get_quadrature_metadata(exoid, quad, quad_cnt);
+```
+At this point, the `ex_quadrature` structs are fully populated.  When the information in the struct(s) is no longer needed, it can be free'd with another call to `ex_initialize_quadrature_struct` with the last argument set to `-1` which indicates that memory should be freed (NOTE: Do not do this until the information in `quad` will no longer be accessed...):
+```c
+  ex_initialize_quadrature_struct(quad, quad_cnt, -1);
+  free(quad);
+  quad = NULL;
+```
+### Defining a field that uses a quadrature:
+Here we will define a field named `Strain` which uses the above-defined quadrature.  The field will be stored on an element block with an id of `10`:
 ```c
     struct ex_field field = (ex_field){.entity_type         = EX_ELEM_BLOCK,
                                        .entity_id           = 10,
-                                       .name                = "Gradient",
-                                       .type_name           = {",HGRAD_QUAD_C2_FEM"},
-                                       .type                = {EX_VECTOR_3D, EX_BASIS},
-                                       .nesting             = 2,
-                                       .component_separator = {'-', '$'}};
+                                       .name                = "Strain",
+                                       .type_name           = {"2x2x2"},
+                                       .type                = {EX_QUADRATURE},
+                                       .nesting             = 1,
+                                       .component_separator = {'-'}};
     EXCHECK(ex_put_field_metadata(exoid, field));
 ```
-Note that the `nesting` specifies `2` meaning that this is a "composite" field consisting of a 3D vector of values at each basis point.  This is specified via the `type` entry in the struct `{EX_VECTOR_3D, EX_BASIS}`.  Also note that since the basis is the second component of the field, the `type_name` has two entries.  The first is empty and the second specifies the basis name.   The field also specifies two `component_separators` and this will result in the following 27 components being stored on the exodus file:
-```c
-      "Gradient-X$0",  "Gradient-Y$0",  "Gradient-Z$0",     
-      "Gradient-X$1",  "Gradient-Y$1",  "Gradient-Z$1",  
-     ...
-      "Gradient-X$8",  "Gradient-Y$8",  "Gradient-Z$8"
-```
+Note that the `type` field of the `ex_field` struct specifies that the field will be of type `EX_QUADRATURE` and the `type_name` field specifies the name (`2x2x2`) of the quadrature which will be used to determine the cardinality of the field and the location of each component of the field.  This field will have 8 components and they will be named: `Strain-1`, ..., `Strain-8`
+
+This field will store a scalar at each of the 8 quadrature locations.  
 ## Reading the Field metadata:
 Reading the field metadata is similar to what was done for the basis:
 ```c
