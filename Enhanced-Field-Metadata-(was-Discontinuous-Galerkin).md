@@ -297,4 +297,139 @@ const char *ex_field_type_name(const ex_field_type field_type);
 ex_field_type ex_string_to_field_type_enum(const char *field_name);
 const char   *ex_field_type_enum_to_string(const ex_field_type field_type);
 ```
-### IOSS API / Usage
+## IOSS API / Usage
+### Basis Variable Type
+```c
+namespace Ioss {
+  struct BasisComponent
+  {
+    int    subc_dim;
+    int    subc_ordinal;
+    int    subc_dof_ordinal;
+    int    subc_num_dof;
+    double xi;
+    double eta;
+    double zeta;
+  };
+
+  struct Basis
+  {
+    size_t                      size() const { return basies.size(); }
+    std::vector<BasisComponent> basies;
+  };
+
+  class IOSS_EXPORT BasisVariableType : public VariableType
+  {
+  public:
+    //  'which' is 1-based
+    IOSS_NODISCARD std::string label(int which, const char /* suffix_sep */) const override
+    {
+      assert(which > 0 && which <= component_count());
+      if (component_count() == 1) {
+        return "";
+      }
+      return VariableType::numeric_label(which - 1, component_count(), name());
+    }
+
+    BasisVariableType(const std::string &my_name, const Ioss::Basis &basis, bool delete_me)
+        : Ioss::VariableType(my_name, basis.size(), delete_me), m_basis_type_(my_name),
+          m_basis_(basis)
+    {
+    }
+
+    BasisVariableType(const BasisVariableType &) = delete;
+
+    IOSS_NODISCARD VariableType::Type type() const override { return Type::BASIS; }
+    IOSS_NODISCARD std::string type_string() const override { return "Basis"; }
+
+    IOSS_NODISCARD const Ioss::Basis &get_basis() const { return m_basis_; }
+    IOSS_NODISCARD const Ioss::BasisComponent &get_basis_component(int which) const
+    {
+      assert(which > 0 && which <= component_count());
+      return m_basis_.basies[which - 1];
+    }
+
+  private:
+    std::string m_basis_type_{};
+    Ioss::Basis m_basis_{};
+  };
+} // namespace Ioss
+```
+
+### Quadrature Variable Type
+```c
+namespace Ioss {
+  struct QuadraturePoint
+  {
+    double xi;
+    double eta;
+    double zeta;
+    double weight;
+  };
+
+  class IOSS_EXPORT QuadratureVariableType : public VariableType
+  {
+  public:
+    //  'which' is 1-based
+    IOSS_NODISCARD std::string label(int which, const char /* suffix_sep */) const override
+    {
+      assert(which > 0 && which <= component_count());
+      if (component_count() == 1) {
+        return "";
+      }
+      return VariableType::numeric_label(which, component_count(), name());
+    }
+
+    QuadratureVariableType(const std::string &my_name, int number_components, bool delete_me)
+        : Ioss::VariableType(Ioss::Utils::lowercase(my_name), number_components, delete_me),
+          m_quadratureType_(my_name)
+    {
+      m_quadrature_.resize(number_components);
+    }
+
+    QuadratureVariableType(const QuadratureVariableType &) = delete;
+
+    IOSS_NODISCARD VariableType::Type type() const override { return Type::QUADRATURE; }
+    IOSS_NODISCARD std::string type_string() const override { return "Quadrature"; }
+
+    IOSS_NODISCARD std::vector<Ioss::QuadraturePoint> get_quadrature() const
+    {
+      return m_quadrature_;
+    }
+    IOSS_NODISCARD Ioss::QuadraturePoint get_quadrature(int which) const
+    {
+      assert(which > 0 && which <= component_count());
+      return m_quadrature_[which - 1];
+    }
+
+    void add_quadrature(int which, const Ioss::QuadraturePoint &quadrature)
+    {
+      assert(which > 0 && which <= component_count());
+      m_quadrature_[which - 1] = quadrature;
+    }
+    void add_quadrature(const std::vector<Ioss::QuadraturePoint> &quadrature)
+    {
+      m_quadrature_ = quadrature;
+    }
+
+  private:
+    std::string                        m_quadratureType_{};
+    std::vector<Ioss::QuadraturePoint> m_quadrature_{};
+  };
+} // namespace Ioss
+```
+### Variable Types:
+```c
+    enum class Type {
+      UNKNOWN,
+      SCALAR,
+      STANDARD,
+      COMPOSED,
+      COMPOSITE,
+      CONSTRUCTED,
+      ELEMENT,
+      NAMED_SUFFIX,
+      BASIS,
+      QUADRATURE
+    };
+```
