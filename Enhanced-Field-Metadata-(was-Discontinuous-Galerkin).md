@@ -154,19 +154,6 @@ At this point, the `ex_basis` structs are fully populated.  When the information
   free(basis);
   basis = NULL;
 ```
-### NOTE: Alternative...
-Since the exodus API is already allocating memory and there are multiple calls needed to initialize and populate the struct, an alternative function could be created something like:
-```c
-    int bas_cnt = 0;
-    ex_basis *basis = NULL;
-    int status = ex_get_basis(exoid, &basis, &bas_cnt);
-```
-This would:
-* Determine `bas_cnt`
-* Allocate `basis` to the correct size.
-* query the database and determine the correct cardinality for each basis
-* Allocate the array entries of the basis structs.
-* Read the array data into the basis struct.
 
 ## Quadrature
 In a manner very similar to the basis API described above, zero or more quadrature rules can be defined on a database for use by the fields.
