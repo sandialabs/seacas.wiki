@@ -388,6 +388,17 @@ const char   *ex_field_type_enum_to_string(const ex_field_type field_type);
 ```
 ## IOSS API / Usage
 ### Define a basis
+```c
+      Ioss::Basis basis;
+      for (int i = 0; i < cardinality; i++) {
+        Ioss::BasisComponent bc{
+            subc_dim[i],     subc_ordinal[i], subc_dof_ordinal[i],
+            subc_num_dof[i], xi[i],           eta[i],
+            zeta[i]};
+        basis.basies.push_back(bc);
+      }
+      Ioss::VariableType::create_basis_type(name, basis);
+```
 #### Basis Variable Type
 ```c
 namespace Ioss {
@@ -427,19 +438,8 @@ namespace Ioss {
 ```
 
 ### Define a quadrature
-### Define a field that uses a quadrature
-### Define a field that uses a basis
-### Define a composite field (vector at basis points)
-### Define a user-defined field
-### Query what basis are defined
-### Query what quadrature are defined
-### Query contents of a specific basis
-### Query contents of a specific quadrature
-### Determine whether a field uses a basis or quadrature storage type
-### Determine the basis or quadrature used by a field
-
-
-### Quadrature Variable Type
+The IOSS `QuadratureVariableType` is a class containing the following information:
+#### Quadrature Variable Type
 ```c
 namespace Ioss {
   struct QuadraturePoint
@@ -468,6 +468,34 @@ namespace Ioss {
   };
 }
 ```
+When an exodus file that contains quadrature definitions is read by the IOSS library, there will be a `QuadratureVariableType` created for each quadrature definition on the exodus database.  A list of all quadrature types that have been defined can be retrieved via the `Ioss::VariableType::external_types(Ioss::VariableType::Type::QUADRATURE);` function call which will return a vector of `VariableType*` which can be dynamically cast to `QuadratureVariableType*`.
+
+To create a quadrature type in IOSS, you can use:
+```c
+      std::vector<Ioss::QuadraturePoint> quadrature;
+      quadrature.reserve(cardinality_of_quadrature);
+      for (int i = 0; i < cardinality_of_quadrature; i++) {
+        Ioss::QuadraturePoint q{xi[i], eta[i], zeta[i], weight[i]};
+        quadrature.push_back(q);
+      }
+      Ioss::VariableType::create_quadrature_type(quadrature_name, quadrature);
+```
+If this is on an output exodus database, this quadrature definition will be defined on the output database.
+
+
+### Define a field that uses a quadrature
+### Define a field that uses a basis
+### Define a composite field (vector at basis points)
+### Define a user-defined field
+### Query what basis are defined
+### Query what quadrature are defined
+### Query contents of a specific basis
+### Query contents of a specific quadrature
+### Determine whether a field uses a basis or quadrature storage type
+### Determine the basis or quadrature used by a field
+
+
+
 ### Variable Types:
 ```c
     enum class Type {
