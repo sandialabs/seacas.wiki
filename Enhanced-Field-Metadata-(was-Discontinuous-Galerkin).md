@@ -6,7 +6,7 @@ The "enhanced field metadata" which is now available in exodus attempts to solve
 
 The "enhanced field metadata" API and implememtation define several "built-in" standard types defined in the `ex_field_type` enumeration in the `exodusII.h` include file.  They are listed in the first column of the table below along with the cardinality (number of components) of the field type and the list of suffices used to map from the field type to the scalar components.
 
-## Predefined Field Types
+# Predefined Field Types
 The following field types are predefined:
 |   Enum  | Cardinality | Suffices |
 |:-------:|:---------------:|----------|
@@ -76,7 +76,7 @@ This field would refer to the scalar fields on the database named "Stress$xx", "
 
 The `nesting` entry on the field allows the definition of a field composed of 2 (or more) field types.  For example, a field can represent a 3D vector of values at each integration point -- This would be a field with nesting of 2 and the `type` would be `{EX_VECTOR_3D, EX_QUADRATURE}`.  Currnently, the nesting is limited to a maximum of 2, but that can be changed through the `EX_MAX_FIELD_NESTING` define if a higher nesting limit is needed.
 
-## Basis
+# Basis
 ### Storing one or more Basis in an exodus file:
 Multiple named basis can be defined on a database and referenced by zero or more fields.  
 * The exodus API has a `ex_basis` structure defined as:
@@ -128,7 +128,7 @@ The following code snippet shows the definition of a basis and outputting it to 
 ```
 Additional basis can be defined and output using code similar to above.
 
-### Reading one or more basis from an exodus file:
+## Reading one or more basis from an exodus file:
 The following code snippets illustrate reading the basis definition(s) from an already open exodus file.  There are two methods.  In the first example, the `ex_get_basis` function allocates all memory to store the basis:
 ```c
   int bas_cnt = 0;
@@ -149,12 +149,12 @@ At this point, the `ex_basis` structs are fully populated.  When the information
   free(basis);
   basis = NULL;
 ```
-### Additional Information
+## Additional Information
 The basis implementation borrows heavily from [Intrepid](https://docs.trilinos.org/dev/packages/intrepid/doc/html/index.html)
 
-## Quadrature
+# Quadrature
 In a manner very similar to the basis API described above, zero or more quadrature rules can be defined on a database for use by the fields.
-### Storing one or more Quadrature in an exodus file:
+## Storing one or more Quadrature in an exodus file:
 Multiple named basis can be defined on a database and referenced by zero or more fields.  
 * The exodus API has a `ex_quadrature` structure defined as:
 ```c 
@@ -183,7 +183,7 @@ The following code snippet shows the definition of a quadrature and outputting i
 ```
 Additional quadratures can be defined and output using code similar to above.
 
-### Reading one or more quadratures from an exodus file:
+## Reading one or more quadratures from an exodus file:
 The following code snippets illustrate reading the quadrature definition(s) from an already open exodus file.  In the first example, all memory for both the `quad` structures and the array members inside the `quad` structures are allocated in the function and it returns both `quad` and `quad_cnt`:
 ```c
   int quad_cnt = 0;
@@ -203,7 +203,7 @@ At this point, the `ex_quadrature` structs are fully populated.  When the inform
   free(quad);
   quad = NULL;
 ```
-### Defining a field that uses a quadrature:
+## Defining a field that uses a quadrature:
 Here we will define a field named `Strain` which uses the above-defined quadrature.  The field will be stored on an element block with an id of `10`:
 ```c
     struct ex_field field = (ex_field){.entity_type         = EX_ELEM_BLOCK,
@@ -252,12 +252,12 @@ If the field type is `EX_FIELD_USER_DEFINED`, then the `suffices` struct entry w
 ```
 This represents a field named "Species" with 4 components.  The components would be named "Species_h20", "Species_gas", "Species_ch4", and "Species_methane".
 
-## Exodus API Functions
-### Defines
+# Exodus API Functions
+## Defines
 ```c
 #define EX_MAX_FIELD_NESTING 2
 ```
-### Enumerations
+## Enumerations
 ```c
 enum ex_field_type {
   EX_FIELD_TYPE_INVALID = 0,
@@ -290,7 +290,7 @@ enum ex_field_type {
 };
 typedef enum ex_field_type ex_field_type;
 ```
-### Structures
+## Structures
 ```c
 typedef struct ex_field
 {
@@ -354,7 +354,7 @@ typedef struct ex_quadrature
   double *weight; /* weights for each point; dimension = cardinality or NULL */
 } ex_quadrature;
 ```
-### Fields
+## Fields
 ```c
 int ex_put_field_metadata(int exoid, const ex_field field);
 int ex_put_field_suffices(int exoid, const ex_field field, const char *suffices);
@@ -362,19 +362,19 @@ int ex_get_field_metadata(int exoid, ex_field *field);
 int ex_get_field_metadata_count(int exoid, ex_entity_type obj_type, ex_entity_id id);
 int ex_get_field_suffices(int exoid, const ex_field field, char *suffices);
 ```
-### Basis
+## Basis
 ```c
 int ex_get_basis_count(int exoid);
 int ex_get_basis(int exoid, ex_basis **basis, int *num_basis);
 int ex_put_basis(int exoid, const ex_basis basis);
 ```
-### Quadrature
+## Quadrature
 ```c
 int ex_get_quadrature_count(int exoid);
 int ex_get_quadrature(int exoid, ex_quadrature **quad, int *num_quad);
 int ex_put_quadrature(int exoid, const ex_quadrature quad);
 ```
-### Utility
+## Utility
 ```c
 int ex_initialize_basis_struct(ex_basis *basis, size_t num_basis, int mode);
 int ex_initialize_quadrature_struct(ex_quadrature *quad, size_t num_quad, int mode);
@@ -386,8 +386,8 @@ const char *ex_field_type_name(const ex_field_type field_type);
 ex_field_type ex_string_to_field_type_enum(const char *field_name);
 const char   *ex_field_type_enum_to_string(const ex_field_type field_type);
 ```
-## IOSS API / Usage
-### Define a basis
+# IOSS API / Usage
+## Define a basis
 ```c
       Ioss::Basis basis;
       for (int i = 0; i < cardinality; i++) {
@@ -399,7 +399,7 @@ const char   *ex_field_type_enum_to_string(const ex_field_type field_type);
       }
       Ioss::VariableType::create_basis_type(name, basis);
 ```
-#### Basis Variable Type
+### Basis Variable Type
 ```c
 namespace Ioss {
   struct BasisComponent
@@ -437,9 +437,9 @@ namespace Ioss {
 }
 ```
 
-### Define a quadrature
+## Define a quadrature
 The IOSS `QuadratureVariableType` is a class containing the following information:
-#### Quadrature Variable Type
+### Quadrature Variable Type
 ```c
 namespace Ioss {
   struct QuadraturePoint
@@ -483,20 +483,20 @@ To create a quadrature type in IOSS, you can use:
 If this is on an output exodus database, this quadrature definition will be defined on the output database.
 
 
-### Define a field that uses a quadrature
-### Define a field that uses a basis
-### Define a composite field (vector at basis points)
-### Define a user-defined field
-### Query what basis are defined
-### Query what quadrature are defined
-### Query contents of a specific basis
-### Query contents of a specific quadrature
-### Determine whether a field uses a basis or quadrature storage type
-### Determine the basis or quadrature used by a field
+## Define a field that uses a quadrature
+## Define a field that uses a basis
+## Define a composite field (vector at basis points)
+## Define a user-defined field
+## Query what basis are defined
+## Query what quadrature are defined
+## Query contents of a specific basis
+## Query contents of a specific quadrature
+## Determine whether a field uses a basis or quadrature storage type
+## Determine the basis or quadrature used by a field
 
 
 
-### Variable Types:
+## Variable Types:
 ```c
     enum class Type {
       UNKNOWN,
@@ -511,7 +511,7 @@ If this is on an output exodus database, this quadrature definition will be defi
       QUADRATURE
     };
 ```
-## What currently supports enhanced field metadata...
+# What currently supports enhanced field metadata...
 The following support the enhanced field metadata if you checkout the `discontinuous-galerkin` branch on the seacas github repository.
 * Exodus library
 * IOSS library
