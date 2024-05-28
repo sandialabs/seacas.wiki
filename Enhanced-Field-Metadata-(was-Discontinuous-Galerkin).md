@@ -468,7 +468,7 @@ namespace Ioss {
   };
 }
 ```
-When an exodus file that contains quadrature definitions is read by the IOSS library, there will be a `QuadratureVariableType` created for each quadrature definition on the exodus database.  A list of all quadrature types that have been defined can be retrieved via the `Ioss::VariableType::external_types(Ioss::VariableType::Type::QUADRATURE);` function call which will return a vector of `VariableType*` which can be dynamically cast to `QuadratureVariableType*`.
+When an exodus file that contains quadrature definitions is read by the IOSS library, there will be a `QuadratureVariableType` created for each quadrature definition on the exodus database.  
 
 To create a quadrature type in IOSS, you can use:
 ```c
@@ -496,15 +496,12 @@ A composite field, for example a field which defines a 3D vector of values at ea
 This would define a field with 3 vector components at each of the 8 quadrature points.  
 
 ## Define a user-defined field
-## Query what basis are defined
-## Query what quadrature are defined
-## Query contents of a specific basis
-## Query contents of a specific quadrature
-## Determine whether a field uses a basis or quadrature storage type
-## Determine the basis or quadrature used by a field
-
-
-
+## Query what non-internal types are defined
+The `external_types` function can be used to determine the non-internal types that are defined on an IOSS Region:
+```c
+std::vector<Ioss::VariableType*> Ioss::VariableType::external_types(Ioss::VariableType::Type type);
+```
+The valid values for the `type` argument are:
 ## Variable Types:
 ```c
     enum class Type {
@@ -520,6 +517,56 @@ This would define a field with 3 vector components at each of the 8 quadrature p
       QUADRATURE
     };
 ```
+If `UNKNOWN` is passed as the argument, then all defined types will be returned; otherwise, only types matching the argument type will be returned.  The types in the returned vector can be dynamically cast to their type in order to query their definitions.  For example, the following will retrieve all quadrature types and print their internal details:
+```c
+    auto var_list = Ioss::VariableType::external_types(Ioss::VariableType::Type::QUADRATURE);
+    for (auto &var : var_list) {
+      quad_type = dymamic_cast<Ioss::QuadratureVariableType*>(var);
+      if (quad_type != nullptr) {
+         quad_type->print();
+      }
+    }
+```
+NOTE: For this example, the dynamic_cast is not needed since `print()` is a virtual function. It is just used to illustrate getting a variable of type `QuadratureVariableType`
+
+If you have an `Ioss::VariableType` and need to know what type it is, you can call the `type()` function and it will return one of the types in the `Type` enum above.
+
+
+
+## Query contents of a specific basis
+## Query contents of a specific quadrature
+## Determine the storage type used by a field
+```c
+    Ioss::VariableType *storage = fld.raw_storage();
+    if (storage->type() == Ioss::VaribleType::Type::COMPOSED) {
+       // This is a composed field consisting of two storage types...
+       // The two types are:
+       auto *composed = dynamic_cast<Ioss::ComposedVariableType*>(storage);
+       auto *primary_type = composed->get_base_type();
+       auto *secondary_type = composed->get_secondary_type();
+       // The types of these can be determined following similar logic...
+    }
+    else if (storage->type() == Ioss::VariableType::Type::COMPOSITE) {
+       // This is a `composite` type which means that it consists of multiple copies of the primary storage type...
+       auto *composite = dynamic_cast<Ioss::CompositeVariableType*>(storage);
+       auto *primary_type = composite->get_base_type();
+       int num_copies = composite->get_num_copies();
+       // The type of `primary_type` can be determined following similar logic...
+    } 
+    else if (storage->type() == Ioss::VariableType::Type::QUADRATURE) {
+       // The field is a "single-level" field defined on a quadrature type
+       // `storage->name()` will give the name of the quadrature type.
+    }
+    else if (storage->type() == Ioss::VariableType::Type::BASIS) {
+       // The field is a "single-level" field defined on a basis type
+       // `storage->name()` will give the name of the basis type.
+    }
+    else if (storage->type() == Ioss::VariableType::Type::NAMED_SUFFIX) {
+       // The field is a "single-level" field defined on a named-suffix type
+       // `storage->name()` will give the name of the type
+    }
+```
+
 # What currently supports enhanced field metadata...
 The following support the enhanced field metadata if you checkout the `discontinuous-galerkin` branch on the seacas github repository.
 * Exodus library
