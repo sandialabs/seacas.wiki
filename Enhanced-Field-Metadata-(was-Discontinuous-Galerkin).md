@@ -434,10 +434,6 @@ namespace Ioss {
 
     const Ioss::Basis &get_basis() const { return m_basis_; }
     const Ioss::BasisComponent &get_basis_component(int which) const
-
-  private:
-    std::string m_basis_type_{};
-    Ioss::Basis m_basis_{};
   };
 } // namespace Ioss
 ```
@@ -459,7 +455,7 @@ namespace Ioss {
     //  'which' is 1-based
     std::string label(int which, const char /* suffix_sep */) const override
 
-    QuadratureVariableType(const std::string &my_name, int number_components, bool delete_me)
+    QuadratureVariableType(const std::string &my_name, const std::vector<Ioss::QuadraturePoint> &quad_points, bool delete_me);
     QuadratureVariableType(const QuadratureVariableType &) = delete;
 
     VariableType::Type type() const override { return Type::QUADRATURE; }
@@ -467,13 +463,6 @@ namespace Ioss {
 
     std::vector<Ioss::QuadraturePoint> get_quadrature() const
     Ioss::QuadraturePoint get_quadrature(int which) const
-    
-    void add_quadrature(int which, const Ioss::QuadraturePoint &quadrature)
-    void add_quadrature(const std::vector<Ioss::QuadraturePoint> &quadrature)
-    
-  private:
-    std::string                        m_quadratureType_{};
-    std::vector<Ioss::QuadraturePoint> m_quadrature_{};
   };
 } // namespace Ioss
 ```
