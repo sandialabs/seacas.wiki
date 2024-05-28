@@ -487,7 +487,9 @@ To define a single-level (non-composite) field that uses a basis or quadrature t
 ```c
      auto my_field = Ioss::Field("curl", Ioss::Field::REAL, "HGRAD_QUAD_C2_FEM", Ioss::Field::TRANSIENT, entity->entity_count());
 ```
-The Basis type `HGRAD_QUAD_C2_FEM` must already be defined prior to this call.  A composite field, for example a field which defines a 3D vector of values at each quadrature point of a `2x2x2` quadrature rule would be defined as:
+The Basis type `HGRAD_QUAD_C2_FEM` must already be defined prior to this call.  
+
+A composite field, for example a field which defines a 3D vector of values at each quadrature point of a `2x2x2` quadrature rule would be defined as:
 ```c
      auto comp_field = Ioss::Field(name, Ioss::Field::REAL, "vector3d", "2x2x2", Ioss::Field::TRANSIENT, entity->entity_count());
 ```
