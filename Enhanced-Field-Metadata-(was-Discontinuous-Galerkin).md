@@ -416,26 +416,26 @@ namespace Ioss {
 
   struct Basis
   {
-    size_t                      size() const { return basies.size(); }
+    size_t                      size() const;
     std::vector<BasisComponent> basies;
   };
 
   class BasisVariableType : public VariableType
   {
   public:
-    //  'which' is 1-based
     std::string label(int which, const char /* suffix_sep */) const override
 
-    BasisVariableType(const std::string &my_name, const Ioss::Basis &basis, bool delete_me)
+    BasisVariableType(const std::string &my_name, const Ioss::Basis &basis, bool delete_me);
     BasisVariableType(const BasisVariableType &) = delete;
 
     VariableType::Type type() const override { return Type::BASIS; }
     std::string type_string() const override { return "Basis"; }
 
-    const Ioss::Basis &get_basis() const { return m_basis_; }
-    const Ioss::BasisComponent &get_basis_component(int which) const
+    const Ioss::Basis &get_basis() const;
+    const Ioss::BasisComponent &get_basis_component(int which) const;
+    void print() const override final;
   };
-} // namespace Ioss
+}
 ```
 
 ### Quadrature Variable Type
@@ -452,7 +452,6 @@ namespace Ioss {
   class QuadratureVariableType : public VariableType
   {
   public:
-    //  'which' is 1-based
     std::string label(int which, const char /* suffix_sep */) const override
 
     QuadratureVariableType(const std::string &my_name, const std::vector<Ioss::QuadraturePoint> &quad_points, bool delete_me);
@@ -461,10 +460,12 @@ namespace Ioss {
     VariableType::Type type() const override { return Type::QUADRATURE; }
     std::string type_string() const override { return "Quadrature"; }
 
-    std::vector<Ioss::QuadraturePoint> get_quadrature() const
-    Ioss::QuadraturePoint get_quadrature(int which) const
+    std::vector<Ioss::QuadraturePoint> get_quadrature() const;
+    Ioss::QuadraturePoint get_quadrature_component(int which) const;
+    
+    void print() const override final;
   };
-} // namespace Ioss
+}
 ```
 ### Variable Types:
 ```c
