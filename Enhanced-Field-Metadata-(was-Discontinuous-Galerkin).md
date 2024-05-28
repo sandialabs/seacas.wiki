@@ -496,6 +496,13 @@ A composite field, for example a field which defines a 3D vector of values at ea
 This would define a field with 3 vector components at each of the 8 quadrature points.  
 
 ## Define a user-defined field
+A user-defined field is a field in which the cardinality and the suffices are defined by the user.  The IOSS library represents this as a field which uses a `Ioss::NamedSuffixVariableType` storage.  The storage type is defined via:
+```c
+          std::vector<std::string> suffices = {"earth", "wind", "fire", "water");
+          auto *nst = Ioss::VariableType::create_named_suffix_type("My_Type", suffices);
+```
+This creates a storage type named `nst` which can be used in the definition of an Ioss::Field.  If the field is named `Elements`, then it will have 4 components named: `Elements_earth`, `Elements_wind`, `Elements_fire`, and `Elements_water`.
+
 ## Query what non-internal types are defined
 The `external_types` function can be used to determine the non-internal types that are defined on an IOSS Region:
 ```c
