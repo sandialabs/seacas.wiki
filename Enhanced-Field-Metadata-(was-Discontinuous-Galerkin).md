@@ -420,36 +420,20 @@ namespace Ioss {
     std::vector<BasisComponent> basies;
   };
 
-  class IOSS_EXPORT BasisVariableType : public VariableType
+  class BasisVariableType : public VariableType
   {
   public:
     //  'which' is 1-based
-    IOSS_NODISCARD std::string label(int which, const char /* suffix_sep */) const override
-    {
-      assert(which > 0 && which <= component_count());
-      if (component_count() == 1) {
-        return "";
-      }
-      return VariableType::numeric_label(which - 1, component_count(), name());
-    }
+    std::string label(int which, const char /* suffix_sep */) const override
 
     BasisVariableType(const std::string &my_name, const Ioss::Basis &basis, bool delete_me)
-        : Ioss::VariableType(my_name, basis.size(), delete_me), m_basis_type_(my_name),
-          m_basis_(basis)
-    {
-    }
-
     BasisVariableType(const BasisVariableType &) = delete;
 
-    IOSS_NODISCARD VariableType::Type type() const override { return Type::BASIS; }
-    IOSS_NODISCARD std::string type_string() const override { return "Basis"; }
+    VariableType::Type type() const override { return Type::BASIS; }
+    std::string type_string() const override { return "Basis"; }
 
-    IOSS_NODISCARD const Ioss::Basis &get_basis() const { return m_basis_; }
-    IOSS_NODISCARD const Ioss::BasisComponent &get_basis_component(int which) const
-    {
-      assert(which > 0 && which <= component_count());
-      return m_basis_.basies[which - 1];
-    }
+    const Ioss::Basis &get_basis() const { return m_basis_; }
+    const Ioss::BasisComponent &get_basis_component(int which) const
 
   private:
     std::string m_basis_type_{};
@@ -469,51 +453,24 @@ namespace Ioss {
     double weight;
   };
 
-  class IOSS_EXPORT QuadratureVariableType : public VariableType
+  class QuadratureVariableType : public VariableType
   {
   public:
     //  'which' is 1-based
-    IOSS_NODISCARD std::string label(int which, const char /* suffix_sep */) const override
-    {
-      assert(which > 0 && which <= component_count());
-      if (component_count() == 1) {
-        return "";
-      }
-      return VariableType::numeric_label(which, component_count(), name());
-    }
+    std::string label(int which, const char /* suffix_sep */) const override
 
     QuadratureVariableType(const std::string &my_name, int number_components, bool delete_me)
-        : Ioss::VariableType(Ioss::Utils::lowercase(my_name), number_components, delete_me),
-          m_quadratureType_(my_name)
-    {
-      m_quadrature_.resize(number_components);
-    }
-
     QuadratureVariableType(const QuadratureVariableType &) = delete;
 
-    IOSS_NODISCARD VariableType::Type type() const override { return Type::QUADRATURE; }
-    IOSS_NODISCARD std::string type_string() const override { return "Quadrature"; }
+    VariableType::Type type() const override { return Type::QUADRATURE; }
+    std::string type_string() const override { return "Quadrature"; }
 
-    IOSS_NODISCARD std::vector<Ioss::QuadraturePoint> get_quadrature() const
-    {
-      return m_quadrature_;
-    }
-    IOSS_NODISCARD Ioss::QuadraturePoint get_quadrature(int which) const
-    {
-      assert(which > 0 && which <= component_count());
-      return m_quadrature_[which - 1];
-    }
-
+    std::vector<Ioss::QuadraturePoint> get_quadrature() const
+    Ioss::QuadraturePoint get_quadrature(int which) const
+    
     void add_quadrature(int which, const Ioss::QuadraturePoint &quadrature)
-    {
-      assert(which > 0 && which <= component_count());
-      m_quadrature_[which - 1] = quadrature;
-    }
     void add_quadrature(const std::vector<Ioss::QuadraturePoint> &quadrature)
-    {
-      m_quadrature_ = quadrature;
-    }
-
+    
   private:
     std::string                        m_quadratureType_{};
     std::vector<Ioss::QuadraturePoint> m_quadrature_{};
