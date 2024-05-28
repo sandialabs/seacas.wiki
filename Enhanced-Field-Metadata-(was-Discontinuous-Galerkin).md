@@ -387,20 +387,8 @@ ex_field_type ex_string_to_field_type_enum(const char *field_name);
 const char   *ex_field_type_enum_to_string(const ex_field_type field_type);
 ```
 ## IOSS API / Usage
-* Define a basis
-* Define a quadrature
-* Define a field that uses a quadrature
-* Define a field that uses a basis
-* Define a composite field (vector at basis points)
-* Define a user-defined field
-* Query what basis are defined
-* Query what quadrature are defined
-* Query contents of a specific basis
-* Query contents of a specific quadrature
-* Determine whether a field uses a basis or quadrature storage type
-* Determine the basis or quadrature used by a field
-
-### Basis Variable Type
+### Define a basis
+#### Basis Variable Type
 ```c
 namespace Ioss {
   struct BasisComponent
@@ -437,6 +425,19 @@ namespace Ioss {
   };
 }
 ```
+
+### Define a quadrature
+### Define a field that uses a quadrature
+### Define a field that uses a basis
+### Define a composite field (vector at basis points)
+### Define a user-defined field
+### Query what basis are defined
+### Query what quadrature are defined
+### Query contents of a specific basis
+### Query contents of a specific quadrature
+### Determine whether a field uses a basis or quadrature storage type
+### Determine the basis or quadrature used by a field
+
 
 ### Quadrature Variable Type
 ```c
