@@ -7,23 +7,17 @@ Welcome to the seacas wiki!
  * [Exodus Capacity](https://github.com/SandiaLabs/seacas/wiki/Exodus-Capacity)
 
 ## Recent extensions to Exodus format
- * [ ] [Enhanded Field Metadata (was Discontinuous-Galerkin)](https://github.com/sandialabs/seacas/wiki/Enhanced-Field-Metadata-(was-Discontinuous-Galerkin))
+ * [ ] [Enhanced Field Metadata (was Discontinuous-Galerkin)](https://github.com/sandialabs/seacas/wiki/Enhanced-Field-Metadata-(was-Discontinuous-Galerkin))  This also includes the "Non-scalar fields – Displacement is a vector; Stress is a symmetric tensor.  Currently done via naming conventions" extension.
  * [x] [Assemblies](https://github.com/SandiaLabs/seacas/wiki/Assemblies) Also known as _Groups_ [Implemented]
  * [x] [Blobs -- Arbitrary storage of "Binary Large Objects"](https://github.com/SandiaLabs/seacas/wiki/Blobs) [Implemented]
  * [x] [Entity Attributes](https://github.com/SandiaLabs/seacas/wiki/Entity-Attributes) Arbitrary “provenance” or annotation data on entities and fields. [Implemented]
 
 ## Potential extensions to Exodus format
- * [x] [Separate Transient](https://github.com/SandiaLabs/seacas/wiki/Separate-Transient) Separation of transient data from the mesh data—useful for Burst Buffer or other output methods; possibly for topology changes. [Experimental implementation currently in IOSS]
-
-
- * [Units / Dimensions](https://github.com/SandiaLabs/seacas/wiki/Units-Dimensions)
+ * [Dynamic Topology](https://github.com/SandiaLabs/seacas/wiki/Dynamic_Topology)
+ * [Units / Dimensions](https://github.com/SandiaLabs/seacas/wiki/Units-Dimensions) * [x] [Separate Transient](https://github.com/SandiaLabs/seacas/wiki/Separate-Transient) Separation of transient data from the mesh data—useful for Burst Buffer or other output methods; possibly for topology changes. [Experimental implementation currently in IOSS]
+ * [Geometry Association](https://github.com/SandiaLabs/seacas/wiki/Geometry_Association)
  * [Block-Dominant Models](https://github.com/SandiaLabs/seacas/wiki/Block-Dominant) 
    * (node block per element block with explicit contiguous node lists between blocks)
- * [Geometry Association](https://github.com/SandiaLabs/seacas/wiki/Geometry_Association)
- * [Dynamic Topology](https://github.com/SandiaLabs/seacas/wiki/Dynamic_Topology)
-
- * Non-scalar fields – Displacement is a vector; Stress is a symmetric tensor.  Currently done via naming conventions. 
-   * See [Discontinuous Galerkin](https://github.com/SandiaLabs/seacas/wiki/Discontinuous-Galerkin)
  * Integer field data – Currently handled by conversion to/from double floating point data.  OK up to about 53-bits, but won’t work for larger integers
  * Structured Mesh storage; Hybrid (structured / unstructured) mesh.
 
