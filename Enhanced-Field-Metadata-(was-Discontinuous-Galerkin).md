@@ -4,11 +4,11 @@ Another problem is that for fields stored at quadrature point locations or basis
 
 The "enhanced field metadata" which is now available in exodus attempts to solve the above issues in a backwardly compatible manner.  It is now possible to specify the "storage type" of the fields stored on an entity; either a "built-in" type such as "3D Vector" or a user-defined type such as a field stored at the 2x2x2 quadrature point locations in a hex element, or fields stored on locations defined by a particular basis function.
 
-The "enhanced field metadata" API and implememtation define several "built-in" standard types defined in the `ex_field_type` enumeration in the `exodusII.h` include file.  They are listed in the first column of the table below along with the number of components in the field type and the 
+The "enhanced field metadata" API and implememtation define several "built-in" standard types defined in the `ex_field_type` enumeration in the `exodusII.h` include file.  They are listed in the first column of the table below along with the cardinality (number of components) of the field type and the list of suffices used to map from the field type to the scalar components.
 
 ## Predefined Field Types
 The following field types are predefined:
-|   Enum  | Component Count | Suffices |
+|   Enum  | Cardinality | Suffices |
 |:-------:|:---------------:|----------|
 | EX_FIELD_TYPE_UNKNOWN | invalid | |
 | EX_FIELD_TYPE_USER_DEFINED | variable ||
@@ -39,7 +39,7 @@ The following field types are predefined:
 | EX_MATRIX_33 | 9 | 11, 12, 13, 21, 22, 23, 31, 32, 33 |
 | EX_FIELD_TYPE_INVALID | invalid |  |
 
-The types which do not have an explicit component count listed will have the component count (or cardinality) specified in the field metadata definition.  The `EX_BASIS` and `EX_QUADRATURE` field types will reference a basis or quadrature type which is defined on the database.  There can be multiple named basis and/or named quadrature types defined on the database.
+The types which do not have an explicit cardinality listed will have the component count (or cardinality) specified in the field metadata definition.  The `EX_BASIS` and `EX_QUADRATURE` field types will reference a basis or quadrature type which is defined on the database.  There can be multiple named basis and/or named quadrature types defined on the database.
 
 The field metadata is defined via the `ex_field` struct:
 ```c
