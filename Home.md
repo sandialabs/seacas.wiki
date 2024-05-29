@@ -8,7 +8,7 @@ Welcome to the seacas wiki!
 
 ## Recent extensions to Exodus format
  * [ ] [Enhanced Field Metadata](https://github.com/sandialabs/seacas/wiki/Enhanced-Field-Metadata-(was-Discontinuous-Galerkin) [Implemented on "discontinuous-galerkin" branch]
-   * Previously named "Discontinuous-Galerkin:
+   * Previously named "Discontinuous-Galerkin"
    * This also includes the "Non-scalar fields – Displacement is a vector; Stress is a symmetric tensor.  Currently done via naming conventions" extension. 
  * [x] [Assemblies](https://github.com/SandiaLabs/seacas/wiki/Assemblies) Also known as _Groups_ [Implemented]
  * [x] [Blobs -- Arbitrary storage of "Binary Large Objects"](https://github.com/SandiaLabs/seacas/wiki/Blobs) [Implemented]
