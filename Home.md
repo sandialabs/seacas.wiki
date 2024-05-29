@@ -7,7 +7,7 @@ Welcome to the seacas wiki!
  * [Exodus Capacity](https://github.com/SandiaLabs/seacas/wiki/Exodus-Capacity)
 
 ## Recent extensions to Exodus format
- * [ ] [Enhanced Field Metadata (was Discontinuous-Galerkin)](https://github.com/sandialabs/seacas/wiki/Enhanced-Field-Metadata-(was-Discontinuous-Galerkin))  This also includes the "Non-scalar fields – Displacement is a vector; Stress is a symmetric tensor.  Currently done via naming conventions" extension.
+ * [ ] [Enhanced Field Metadata (was Discontinuous-Galerkin)](https://github.com/sandialabs/seacas/wiki/Enhanced-Field-Metadata-(was-Discontinuous-Galerkin))  This also includes the "Non-scalar fields – Displacement is a vector; Stress is a symmetric tensor.  Currently done via naming conventions" extension. [Implemented on "discontinuous-galerkin" branch]
  * [x] [Assemblies](https://github.com/SandiaLabs/seacas/wiki/Assemblies) Also known as _Groups_ [Implemented]
  * [x] [Blobs -- Arbitrary storage of "Binary Large Objects"](https://github.com/SandiaLabs/seacas/wiki/Blobs) [Implemented]
  * [x] [Entity Attributes](https://github.com/SandiaLabs/seacas/wiki/Entity-Attributes) Arbitrary “provenance” or annotation data on entities and fields. [Implemented]
