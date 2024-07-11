@@ -41,7 +41,11 @@ int rootid = exoid & EX_FILE_ID_MASK;
 
 ## IOSS Functionality:
 If a database exists and is created with the property `APPEND_OUTPUT` set to `Ioss::DB_APPEND_GROUP`, then it will not be overwritten 
-and the client can add groups to the database.
+and the client can add groups to the database.  You should also add the following property:
+```
+propertyManager.add(Ioss::Property("ENABLE_FILE_GROUPS", 1));
+```
+prior to the output database creation call which will tell Exodus/netCDF to create a netCDF-4 database in "non-classic" mode which is needed for the group support.
 
 Two api functions have been added at the Ioss::DatabaseIO level. 
 
