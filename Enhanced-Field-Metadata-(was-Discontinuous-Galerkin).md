@@ -4,7 +4,7 @@ Another problem is that for fields stored at quadrature point locations or basis
 
 The "enhanced field metadata" which is now available in exodus attempts to solve the above issues in a backwardly compatible manner.  It is now possible to specify the "storage type" of the fields stored on an entity; either a "built-in" type such as "3D Vector" or a user-defined type such as a field stored at the 2x2x2 quadrature point locations in a hex element, or fields stored on locations defined by a particular basis function.
 
-The "enhanced field metadata" API and implememtation define several "built-in" standard types defined in the `ex_field_type` enumeration in the `exodusII.h` include file.  They are listed in the first column of the table below along with the cardinality (number of components) of the field type and the list of suffices used to map from the field type to the scalar components.
+The "enhanced field metadata" API and implementation define several "built-in" standard types defined in the `ex_field_type` enumeration in the `exodusII.h` include file.  They are listed in the first column of the table below along with the cardinality (number of components) of the field type and the list of suffices used to map from the field type to the scalar components.
 
 # Predefined Field Types
 The following field types are predefined:
