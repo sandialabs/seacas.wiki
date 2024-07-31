@@ -19,7 +19,6 @@ Welcome to the seacas wiki!
  * [Units / Dimensions](https://github.com/SandiaLabs/seacas/wiki/Units-Dimensions) 
  * [x] [Separate Transient](https://github.com/SandiaLabs/seacas/wiki/Separate-Transient) Separation of transient data from the mesh data—useful for Burst Buffer or other output methods; possibly for topology changes. [Experimental implementation currently in IOSS]
  * [Compression](https://github.com/SandiaLabs/seacas/wiki/Compression)
-   * Lossy / Lossless.   Serial / Parallel.  Parallel support needs chunking.  
  * [Geometry Association](https://github.com/SandiaLabs/seacas/wiki/Geometry_Association)
  * [Block-Dominant Models](https://github.com/SandiaLabs/seacas/wiki/Block-Dominant) 
    * (node block per element block with explicit contiguous node lists between blocks)
