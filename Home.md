@@ -50,7 +50,7 @@ Perhaps native mapping down to HDF5 instead of to NetCDF (Not sure of this since
      * `git restore sierra_seacas/libraries/svdi/vdi_drivers`
      * `git restore sierra_seacas/scripts/grope`
    * The SEACAS build generates the export files needed for windows.  This does not happen in sierra
-     * Do a `git status -uno sierra_seacas/libraries/ioss/src` and look for any deleted files that end in `_export.h`
+     * Do a `git status -uno seacas/libraries/ioss/src` and look for any deleted files that end in `_export.h`
        * If you see any, do a `git restore` on those.
    * You can now start adding changed files that will be committed in the merge request.
  * Changing build of aprepro_lib to use reflex instead of flex: [Use reflex instead of flex in aprepro_lib](https://github.com/SandiaLabs/seacas/wiki/Using-reflex-instead-of-flex-in-aprepro_lib)
