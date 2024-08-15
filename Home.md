@@ -44,7 +44,7 @@ Perhaps native mapping down to HDF5 instead of to NetCDF (Not sure of this since
      * `git checkout -b SEACAS-snapshot-2023-11-11`
    * cd to root of Seacas repository.  Make sure repository is clean and up-to-date with github.
    * Do the snapshot.
-     * `cmake/tribits/snapshot.py --skip-commit --orig-dir={full_path_to_seacas}/packages/seacas/ --dest-dir={full_path_to_sierra}/sierra_seacas/`
+     * `cmake/tribits/snapshot.py --skip-commit --orig-dir={full_path_to_seacas}/packages/seacas/ --dest-dir={full_path_to_sierra}/seacas/`
    * cd to {full_path_to_sierra}
    * Sierra also has some other restores needed...
      * `git restore seacas/libraries/svdi/vdi_drivers`
