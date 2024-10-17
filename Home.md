@@ -49,9 +49,13 @@ Perhaps native mapping down to HDF5 instead of to NetCDF (Not sure of this since
    * Sierra also has some other restores needed...
      * `git restore seacas/libraries/svdi/vdi_drivers`
      * `git restore seacas/scripts/grope`
+     * Some unit testing has switched from `doctest.h` to `Catch2`, but `Catch2` is not a Sierra TPL, so need to revert those changes:
+       * `git restore seacas/libraries/ioss/src/doctest.h`
+       * `git restore seacas/libraries/ioss/src/utest`
    * The SEACAS build generates the export files needed for windows.  This does not happen in sierra
      * Do a `git status -uno seacas/libraries/ioss/src` and look for any deleted files that end in `_export.h`
        * If you see any, do a `git restore` on those.
+       * can also use wildcards: `git restore seacas/libraries/ioss/src/*_export.h seacas/libraries/ioss/src/*/*_export.h`
    * You can now start adding changed files that will be committed in the merge request.
  * Changing build of aprepro_lib to use reflex instead of flex: [Use reflex instead of flex in aprepro_lib](https://github.com/SandiaLabs/seacas/wiki/Using-reflex-instead-of-flex-in-aprepro_lib)
 
