@@ -123,3 +123,14 @@ The only difference between a "normal" read and reading a group is the `dbi1->op
 
 ## See Also:
 [Efficient Storage of Adaptive Topological Meshes](https://scorec.rpi.edu/~dibanez/mds.pdf)
+
+## Adding support for change_sets (groups) to SEACAS applications:
+- [ ] io_info
+  - [ ] change `groups` to `change_sets`
+  - [ ] use new API in IOSS instead of going down to exodus level
+  - [ ] show which change_set the info is being show for and number of change_sets in file
+  - [ ] show info for multiple change sets
+- [ ] io_shell
+- [ ] exodiff
+- [ ] conjoin
+- [ ] epu
