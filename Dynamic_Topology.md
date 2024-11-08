@@ -145,3 +145,7 @@ The only difference between a "normal" read and reading a group is the `dbi1->op
   - [ ] "union" all change_sets in a file to a single file with status variables (treat the change_sets similar to how individual files are currently handled)
 - [ ] epu
   - [ ] a set of file-per-rank files with change_sets should produce a single file with the same set of change_sets.
+- [ ] aprepro
+  - [ ] create a variable containing the names of the change_sets in the file
+  - [ ] create a variable containing the count of change_sets in the file
+  - [ ] permit opening a specific change_set in an exodus file.
