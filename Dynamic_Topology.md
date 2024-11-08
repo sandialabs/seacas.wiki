@@ -1,3 +1,6 @@
+## TODO:
+* [Adding support for change_sets (groups) to SEACAS applications](https://github.com/SandiaLabs/seacas/wiki/Supporting-Change-Sets)
+
 ## Motivation
 
 ## Proof of Concept
@@ -124,4 +127,3 @@ The only difference between a "normal" read and reading a group is the `dbi1->op
 ## See Also:
 [Efficient Storage of Adaptive Topological Meshes](https://scorec.rpi.edu/~dibanez/mds.pdf)
 
-## [Adding support for change_sets (groups) to SEACAS applications](https://github.com/SandiaLabs/seacas/wiki/Supporting-Change-Sets)
