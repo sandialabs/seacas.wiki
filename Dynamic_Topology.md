@@ -135,6 +135,8 @@ The only difference between a "normal" read and reading a group is the `dbi1->op
   - [ ] If copying a file, output should have same change_sets as input
   - [ ] add option to extract all change_sets or list of change_sets to output file (Use %G in filename to substitute change_set name)
   - [ ] Use IOSS API instead of going down to exodus level
+  - [ ] `--compare` option should compare all change_sets in the file by default
+  - [ ] `--compare` option should have option to compare specified change_sets in the file
 - [ ] exodiff
   - [ ] if input and output have change_sets, do diff on each change_set
   - [ ] allow diffing a specific change_set in a file with a specific change_set in the other file
