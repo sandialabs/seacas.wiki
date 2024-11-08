@@ -124,28 +124,3 @@ The only difference between a "normal" read and reading a group is the `dbi1->op
 ## See Also:
 [Efficient Storage of Adaptive Topological Meshes](https://scorec.rpi.edu/~dibanez/mds.pdf)
 
-## Adding support for change_sets (groups) to SEACAS applications:
-- [x] io_info
-  - [x] change `groups` to `change_sets`
-  - [x] use new API in IOSS instead of going down to exodus level
-  - [x] show which change_set the info is being show for and number of change_sets in file
-  - [x] show info for multiple change sets
-- [ ] io_shell
-  - [ ] change `groups` to `change_sets`
-  - [ ] If copying a file, output should have same change_sets as input
-  - [ ] add option to extract all change_sets or list of change_sets to output file (Use %G in filename to substitute change_set name)
-  - [ ] Use IOSS API instead of going down to exodus level
-  - [ ] `--compare` option should compare all change_sets in the file by default
-  - [ ] `--compare` option should have option to compare specified change_sets in the file
-- [ ] exodiff
-  - [ ] if input and output have change_sets, do diff on each change_set
-  - [ ] allow diffing a specific change_set in a file with a specific change_set in the other file
-  - [ ] allow diffing a specific change_set in a file with a file that has no change_sets.
-- [ ] conjoin
-  - [ ] "union" all change_sets in a file to a single file with status variables (treat the change_sets similar to how individual files are currently handled)
-- [ ] epu
-  - [ ] a set of file-per-rank files with change_sets should produce a single file with the same set of change_sets.
-- [ ] aprepro
-  - [ ] create a variable containing the names of the change_sets in the file
-  - [ ] create a variable containing the count of change_sets in the file
-  - [ ] permit opening a specific change_set in an exodus file.
