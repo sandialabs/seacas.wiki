@@ -5,10 +5,9 @@
   - [x] show which change_set the info is being show for and number of change_sets in file
   - [x] show info for multiple change sets
 - [ ] io_shell
-  - [ ] change `groups` to `change_sets`
+  - [x] change `groups` to `change_sets`
   - [ ] If copying a file, output should have same change_sets as input
   - [ ] add option to extract all change_sets or list of change_sets to output file (Use %G in filename to substitute change_set name)
-  - [ ] Use IOSS API instead of going down to exodus level
   - [ ] `--compare` option should compare all change_sets in the file by default
   - [ ] `--compare` option should have option to compare specified change_sets in the file
 - [ ] exodiff
