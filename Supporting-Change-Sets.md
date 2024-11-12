@@ -6,7 +6,7 @@
   - [x] show info for multiple change sets
 - [ ] io_shell
   - [x] change `groups` to `change_sets`
-  - [ ] If copying a file, output should have same change_sets as input
+  - [x] If copying a file, output should have same change_sets as input
   - [ ] add option to copy only selected change_sets from input file to output file.
   - [ ] add option to extract all change_sets or list of change_sets to output file (Use %G in filename to substitute change_set name)
   - [ ] `--compare` option should compare all change_sets in the file by default
