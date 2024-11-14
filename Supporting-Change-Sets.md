@@ -12,7 +12,7 @@
   - [x] `--compare` option should compare all change_sets in the file by default
   - [x] `--compare` option should have option to compare specified change_sets in the file
 - [ ] exodiff
-  - [ ] if input and output have change_sets, do diff on each change_set
+  - [x] if input and output have change_sets, do diff on each change_set
   - [ ] allow diffing a specific change_set in a file with a specific change_set in the other file
   - [ ] allow diffing a specific change_set in a file with a file that has no change_sets.
 - [ ] conjoin
