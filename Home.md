@@ -65,7 +65,7 @@ Perhaps native mapping down to HDF5 instead of to NetCDF (Not sure of this since
    * Tagging the current state for use as a release -- begin tag with `v`:
      * `git tag -a -m 'Release the current set of new features' v2024-11-04`
    * Push the tag so available in the github repository:
-     * `git push origin --tags`
+     * `git push origin --tags` or if you are working with a fork of the repository `git push upstream --tags`
    * Make the tag available as a release through github:
      * click on `Tags` near top of source listing on github
      * click on the tag you want to make a release from
