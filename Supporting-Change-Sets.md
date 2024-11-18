@@ -17,8 +17,9 @@
   - [x] `--compare` option should have option to compare specified change_sets in the file
 - [ ] exodiff
   - [x] if input and output have change_sets, do diff on each change_set
-  - [ ] allow diffing a specific change_set in a file with a specific change_set in the other file
-  - [ ] allow diffing a specific change_set in a file with a file that has no change_sets.
+  - [x] allow diffing a specific change_set in a file with a specific change_set in the other file
+  - [x] allow diffing a specific change_set in a file with a file that has no change_sets.
+  - [x] allow specifying one or more change sets (index or name) to compare with the same number of specified change sets in the other file.
 - [ ] conjoin
   - [ ] "union" all change_sets in a file to a single file with status variables (treat the change_sets similar to how individual files are currently handled)
 - [ ] epu
