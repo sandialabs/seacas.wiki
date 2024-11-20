@@ -20,7 +20,7 @@
   - [x] allow diffing a specific change_set in a file with a specific change_set in the other file
   - [x] allow diffing a specific change_set in a file with a file that has no change_sets.
   - [x] allow specifying one or more change sets (index or name) to compare with the same number of specified change sets in the other file.
-  - [ ] summary mode works on files with change sets
+  - [x] summary mode works on files with change sets
 - [ ] conjoin
   - [ ] "union" all change_sets in a file to a single file with status variables (treat the change_sets similar to how individual files are currently handled)
 - [ ] epu
