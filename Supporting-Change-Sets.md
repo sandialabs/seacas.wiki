@@ -15,9 +15,9 @@
   - [ ] add option to extract all change_sets or list of change_sets to output file (Use %G in filename to substitute change_set name)
   - [x] `--compare` option should compare all change_sets in the file by default
   - [x] `--compare` option should have option to compare specified change_sets in the file
-  - [ ] parallel io_shell can decompose a file with change sets (all change sets in decomposed file)
-  - [ ] parallel io_shell can compose a file with change sets (all change sets in composed file)
-  - [x] parallel io_shell can decompose a file with change sets (specified change set in output file)
+  - [x] parallel io_shell can decompose a file with change sets (all change sets in decomposed file)
+  - [x] parallel io_shell can compose a file with change sets (all change sets in composed file)
+  - [ ] parallel io_shell can decompose a file with change sets (specified change set in output file)
   - [ ] parallel io_shell can compose a file with change sets (specified change set in composed file)
 - [ ] exodiff
   - [x] if input and output have change_sets, do diff on each change_set
