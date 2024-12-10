@@ -26,8 +26,10 @@
   - [x] allow specifying one or more change sets (index or name) to compare with the same number of specified change sets in the other file.
   - [x] summary mode works on files with change sets
   - [ ] how does the command file option work...
-- [ ] epu
-  - [ ] a set of file-per-rank files with change_sets should produce a single file with the same set of change_sets.
+- [x] epu
+  - [x] a set of file-per-rank files with change_sets should produce a single file with the same set of change_sets.
+  - [x] specify a change_set (1-based index) from the input file(s) to write to output file.
+  - [ ] specify a change_set by name from the input file(s) to write to output file
 - [ ] conjoin
   - [ ] "union" all change_sets in a file to a single file with status variables (treat the change_sets similar to how individual files are currently handled)
 - [ ] aprepro
