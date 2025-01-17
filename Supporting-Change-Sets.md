@@ -31,7 +31,7 @@
   - [x] specify a change_set (1-based index) from the input file(s) to write to output file.
   - [ ] specify a change_set by name from the input file(s) to write to output file
 - [ ] conjoin
-  - [ ] "union" all change_sets in a file to a single file with status variables (treat the change_sets similar to how individual files are currently handled)
+  - [x] "union" all change_sets in a file to a single file with status variables (treat the change_sets similar to how individual files are currently handled)
   - [ ] Handle multiple input files each containing 0 or more change sets...
 - [ ] aprepro
   - [ ] create a variable containing the names of the change_sets in the file
