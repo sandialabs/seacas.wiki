@@ -13,8 +13,8 @@ Welcome to the seacas wiki!
  * [x] [Assemblies](https://github.com/SandiaLabs/seacas/wiki/Assemblies) Also known as _Groups_ [Implemented]
  * [x] [Blobs -- Arbitrary storage of "Binary Large Objects"](https://github.com/SandiaLabs/seacas/wiki/Blobs) [Implemented]
  * [x] [Entity Attributes](https://github.com/SandiaLabs/seacas/wiki/Entity-Attributes) Arbitrary “provenance” or annotation data on entities and fields. [Implemented]
- * [Compression](https://github.com/SandiaLabs/seacas/wiki/Compression)
- * [Dynamic Topology](https://github.com/SandiaLabs/seacas/wiki/Dynamic_Topology)
+ * [x] [Compression](https://github.com/SandiaLabs/seacas/wiki/Compression)
+ * [x] [Dynamic Topology](https://github.com/SandiaLabs/seacas/wiki/Dynamic_Topology)
 
 ## Potential extensions to Exodus format
  * [Units / Dimensions](https://github.com/SandiaLabs/seacas/wiki/Units-Dimensions) 
