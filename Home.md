@@ -14,10 +14,9 @@ Welcome to the seacas wiki!
  * [x] [Blobs -- Arbitrary storage of "Binary Large Objects"](https://github.com/SandiaLabs/seacas/wiki/Blobs) [Implemented]
  * [x] [Entity Attributes](https://github.com/SandiaLabs/seacas/wiki/Entity-Attributes) Arbitrary “provenance” or annotation data on entities and fields. [Implemented]
  * [Compression](https://github.com/SandiaLabs/seacas/wiki/Compression)
-
+ * [Dynamic Topology](https://github.com/SandiaLabs/seacas/wiki/Dynamic_Topology)
 
 ## Potential extensions to Exodus format
- * [Dynamic Topology](https://github.com/SandiaLabs/seacas/wiki/Dynamic_Topology)
  * [Units / Dimensions](https://github.com/SandiaLabs/seacas/wiki/Units-Dimensions) 
  * [x] [Separate Transient](https://github.com/SandiaLabs/seacas/wiki/Separate-Transient) Separation of transient data from the mesh data—useful for Burst Buffer or other output methods; possibly for topology changes. [Experimental implementation currently in IOSS]
  * [Geometry Association](https://github.com/SandiaLabs/seacas/wiki/Geometry_Association)
