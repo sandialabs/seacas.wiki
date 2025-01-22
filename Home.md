@@ -15,6 +15,8 @@ Welcome to the seacas wiki!
  * [x] [Entity Attributes](https://github.com/SandiaLabs/seacas/wiki/Entity-Attributes) Arbitrary “provenance” or annotation data on entities and fields. [Implemented]
  * [x] [Compression](https://github.com/SandiaLabs/seacas/wiki/Compression)
  * [x] [Dynamic Topology](https://github.com/SandiaLabs/seacas/wiki/Dynamic_Topology)
+   * [Adding support for change_sets (groups) to SEACAS applications](https://github.com/SandiaLabs/seacas/wiki/Supporting-Change-Sets)
+
 
 ## Potential extensions to Exodus format
  * [Units / Dimensions](https://github.com/SandiaLabs/seacas/wiki/Units-Dimensions) 
