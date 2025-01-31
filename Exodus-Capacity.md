@@ -20,6 +20,7 @@ This should be the largest model you can create with “native” NetCDF-3 forma
 ------------------------
 There are a few ways to determine the format being used in the exodus/netcdf file:
 	`exo_format {file.g}`.
+
 	8-block.g is an EXODUS file, version 7.13
 
 		IDs are stored as 32-bit integers
@@ -53,6 +54,7 @@ Same mesh using 32-bit ints and NetCDF-4:
 		Number of vars = 107
 
 Same mesh using 64-bit integers and NetCDF-4
+
 	tmp.g is an EXODUS file, version 7.14
 
 		IDs are stored as 64-bit integers
@@ -73,7 +75,7 @@ built with a NetCDF-library with NetCDF-4 capabilities compiled in, it
 should be able to read the second mesh with no other modifications.
  
 ----------------------------------------------
-Another way to determine the file format if you don’t have ‘exo_format’ is to us the “octal dump” program ‘od’:
+Another way to determine the file format if you don’t have ‘exo_format’ is to us the “octal dump” program `od`:
 ```
 	s1018191:build(master)> od -c 8-block.g |head -1
 0000000    C   D   F 002  \0  \0  \0  \v  \0  \0  \0  \n  \0  \0  \0 
@@ -84,7 +86,7 @@ Another way to determine the file format if you don’t have ‘exo_format’ is
 In the above output, “8-block.g” is a NetCDF-3 native format with the normal “64 bit offset” option (supported by YourApp today).   ‘tmp.g’ is a NetCDF-4 HDF5-based file.  Cannot tell from above whether it uses 32-bit or 64-bit integers.
 
 ----------------------------------------------
-Yet another way to determine is using the ‘ncdump’ program:
+Yet another way to determine is using the `ncdump` program:
 
 Doing `ncdump -k {file.g}`, you will see “64-bit offsets” for the first file and “netcdf-4” for the second two files above. 
 
