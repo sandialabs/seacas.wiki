@@ -43,14 +43,13 @@
   - [x] exo2mat
   - [x] exo_format (outputs change set count only)
   - [ ] exomatlab
-  - [ ] exotec2
-  - [ ] exotxt
+  - [ ] exotxt (reads first change-set)
   - [x] explore
   - [x] grepos
-  - [ ] nem_slice
-  - [ ] nem_spread
-  - [ ] numbers
-  - [ ] slice
+  - [ ] nem_slice (fails)
+  - [ ] nem_spread (fails)
+  - [ ] numbers (reads first change-set)
+  - [ ] slice (currently just splits first change-set)
   - [ ] Add option to select a specific change-set by name(?)​
   - [x] Check change set count at file open and default to first change set if it contains change sets​
     - [x] Output a warning message that file contains change sets​
