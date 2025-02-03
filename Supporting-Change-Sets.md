@@ -37,10 +37,20 @@
   - [ ] create a variable containing the names of the change_sets in the file
   - [ ] create a variable containing the count of change_sets in the file
   - [ ] permit opening a specific change_set in an exodus file.
-- [ ] Other "fortran-based" apps (explore, grepos, …)​
-  - [ ] Add option to select a specific change-set by index​
-    - [x] explore​
-    - [x] grepos​
+- [ ] Other applications -- If an input file has change sets, either read the first change set by default, or add an option to select a specific change set by index
+  - [x] algebra
+  - [x] blot
+  - [x] exo2mat
+  - [x] exo_format (outputs change set count only)
+  - [ ] exomatlab
+  - [ ] exotec2
+  - [ ] exotxt
+  - [x] explore
+  - [x] grepos
+  - [ ] nem_slice
+  - [ ] nem_spread
+  - [ ] numbers
+  - [ ] slice
   - [ ] Add option to select a specific change-set by name(?)​
   - [x] Check change set count at file open and default to first change set if it contains change sets​
     - [x] Output a warning message that file contains change sets​
