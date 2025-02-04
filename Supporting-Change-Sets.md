@@ -33,7 +33,7 @@
 - [ ] conjoin
   - [x] "union" all change_sets in a file to a single file with status variables (treat the change_sets similar to how individual files are currently handled)
   - [ ] Handle multiple input files each containing 0 or more change sets...
-- [ ] aprepro
+- [ ] aprepro $${\color{red}\textsf{(opening an exodus file containing change sets will fail)}}$$
   - [ ] create a variable containing the names of the change_sets in the file
   - [ ] create a variable containing the count of change_sets in the file
   - [ ] permit opening a specific change_set in an exodus file.
