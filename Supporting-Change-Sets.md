@@ -46,8 +46,9 @@
   - [ ] exotxt $${\color{blue}\textsf{(reads first change set)}}$$
   - [x] explore
   - [x] grepos
-  - [ ] nem_slice $${\color{red}(fails)}$$
-  - [ ] nem_spread $${\color{red}(fails)}$$
+  - [x] decomp script
+  - [x] nem_slice
+  - [x] nem_spread 
   - [ ] numbers $${\color{blue}\textsf{(reads first change set)}}$$
   - [ ] slice $${\color{blue}\textsf{(currently just splits first change set)}}$$
   - [ ] Add option to select a specific change set by name(?)​
