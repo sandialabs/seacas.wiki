@@ -42,7 +42,7 @@
   - [x] blot
   - [x] exo2mat
   - [x] exo_format $${\color{blue}\textsf{(outputs change set count only)}}$$
-  - [ ] exomatlab $${\color{red}(fails)}$$
+  - [ ] exomatlab $${\color{blue}\textsf{(reads first change set)}}$$
   - [ ] exotxt $${\color{blue}\textsf{(reads first change set)}}$$
   - [x] explore
   - [x] grepos
