@@ -33,10 +33,13 @@
 - [ ] conjoin
   - [x] "union" all change_sets in a file to a single file with status variables (treat the change_sets similar to how individual files are currently handled)
   - [ ] Handle multiple input files each containing 0 or more change sets...
-- [ ] aprepro $${\color{red}\textsf{(opening an exodus file containing change sets will fail)}}$$
-  - [ ] create a variable containing the names of the change_sets in the file
-  - [ ] create a variable containing the count of change_sets in the file
-  - [ ] permit opening a specific change_set in an exodus file.
+- [x] aprepro 
+  - [x] create a variable containing the names of the change_sets in the file `ex_change_set_names`
+  - [x] create a variable containing the count of change_sets in the file `ex_change_set_count`
+  - [x] permit opening a specific change_set in an exodus file.
+    - [x] `exodus_meta` function takes optional `cs_index` parameter to open that change set.
+    - [x] Opens first change set if no change set index specified
+    - [x] Reports error if change set index exceeds change set count.
 - [ ] Other applications -- If an input file has change sets, either read the first change set by default, or add an option to select a specific change set by index
   - [x] algebra
   - [x] blot
