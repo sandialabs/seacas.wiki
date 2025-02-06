@@ -40,6 +40,7 @@
     - [x] `exodus_meta` function takes optional `cs_index` parameter to open that change set.
     - [x] Opens first change set if no change set index specified
     - [x] Reports error if change set index exceeds change set count.
+    - [x] Added `exodus_query_change_sets` function which sets `ex_change_set_count` and `ex_change_set_names`
 - [ ] Other applications -- If an input file has change sets, either read the first change set by default, or add an option to select a specific change set by index
   - [x] algebra
   - [x] blot
