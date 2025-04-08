@@ -125,5 +125,5 @@ The only difference between a "normal" read and reading a group is the `dbi1->op
 
 
 ## See Also:
-[Efficient Storage of Adaptive Topological Meshes](https://scorec.rpi.edu/~dibanez/mds.pdf)
+[Efficient Storage of Adaptive Topological Meshes](https://www.semanticscholar.org/paper/Efficient-Storage-of-Adaptive-Topological-Meshes-Ibanez/665896ea8bca927b090857a9a8ded03d036312ff)
 
