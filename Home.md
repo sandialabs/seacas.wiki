@@ -61,6 +61,7 @@ Perhaps native mapping down to HDF5 instead of to NetCDF (Not sure of this since
    * You can now start adding changed files that will be committed in the merge request.
  
 ### Tagging a release or intermediate state
+   * **Update the version** in `packages/seacas/libraries/ioss/src/Ioss_Version.h`
    * Just need a tag so a specific change can be pulled into Sierra -- begin tag with `i`:
      * `git tag -a -m 'Intermediate tag so Sierra can use Special PR merge' i2024-11-04`
    * Tagging the current state for use as a release -- begin tag with `v`:
