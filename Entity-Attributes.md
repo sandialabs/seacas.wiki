@@ -85,7 +85,7 @@ NOTE: is there benefit to getting all attribute names/types/size in single call,
 ## IOSS-specific details
 * An entity attribute will appear on an IOSS entity as a `Property` with an origin of `Ioss::Property::ATTRIBUTE`
 * A global entity attribute will be a Property on the `Ioss::Region`
-* An application can query the entity attribute properties of an Ioss::GroupingEntity `ge` via:
+* An application can query the entity attribute properties of an Ioss::GroupingEntity `ge` (ElementBlock, NodeBlock, Region, ...) via:
 ```
   Ioss::NameList properties = ge->property_describe(origin);
 ```
