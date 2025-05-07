@@ -87,10 +87,10 @@ NOTE: is there benefit to getting all attribute names/types/size in single call,
 * A global entity attribute will be a Property on the `Ioss::Region`
 * An application can query the entity attribute properties of an Ioss::GroupingEntity `ge` via:
 ```
-  Ioss::NameList properties;
-  ge->property_describe(origin, &properties);
+  Ioss::NameList properties = ge->property_describe(origin);
 ```
 * The `Ioss::NameList` is a `std::vector<std::string>>`
+* `origin` would be `Ioss::Property::ATTRIBUTE` to get the entity attribute properties
 * Once the application has the list of property names, the values of the properties can be accessed via code similar to:
 ```
   for (const auto &property_name : properties) {
