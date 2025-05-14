@@ -1,3 +1,6 @@
+### Script provided by a user ---
+I need a way to build SEACAS + dependencies on Windows relying on Powershell alone without Bash. I might be mistaken, but it looks like the Windows support currently relies on mingw/msys/etc, so I put together the script below to download, build and install the various dependencies. I don't have the bandwidth to port/maintain the full complexity of install_tpl.sh and support all options, but wanted to share what I have working in case it's useful. This builds everything statically and patches upstream/mainline CGNS and NetCDF to workaround https://github.com/HDFGroup/hdf5/issues/5525.
+
 ```
 # Specify installation path
 $Env:SEACAS_INSTALL_PATH="C:/seacas_install"
