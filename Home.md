@@ -36,4 +36,4 @@ Perhaps native mapping down to HDF5 instead of to NetCDF (Not sure of this since
    * Useful for postprocessors with M >> N typically.
    * Also useful for restarting a run that used FPP on a different number of ranks M != N
 
-## [Developer-Oriented things](https://github.com/SandiaLabs/seacas/wiki/Block-Dominant)
+## [Developer-Oriented things](https://github.com/sandialabs/seacas/wiki/Developer%E2%80%90Oriented)
