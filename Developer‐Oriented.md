@@ -17,6 +17,9 @@
        * SEACAS Variant builds (lots of options -- debug, threadsafe, sanitizers, gtest-enables, subsets, CATALYST2, KOKKOS, deprecated code disabled, C++20, and others)
        * Static Build 
      * The workflows use cached builds of the TPLs to avoid building them each time.  Need to update the cache version when changing to a new TPL version or build option so that the new code will be built...
+     * There are also "non-workflow" builds that get triggered by a commit or PR:
+       * [Codacy](https://app.codacy.com/gh/gsjaardema/seacas/dashboard) is a static analyzer.
+       * [Appveyor](https://ci.appveyor.com/project/gsjaardema/seacas) is a windows build.  Currently builds the non-fortran code.
    * There are also some "hardening" workflows (dependabot.yml) which check what is being used by the other workflows and updates to specific versions when new versions are released.  
 ### Release
    * Current versioning used by SEACAS is the date of the release.  For example, if releasing the code on August 25, 2025, the release version would be `v2025-08-25`
