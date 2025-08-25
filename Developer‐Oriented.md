@@ -1,4 +1,4 @@
-## Developer-Oriented Things
+## Developer-Oriented Things (Release, Analyzers, ...)
  * Codespell: `codespell -I codespell-ignore.txt --skip="*.eps,*.pdf,*.png,*.cgns,*.g"`
  * Coverity: `git checkout coverity; git merge master; git push; git checkout master`
  * Changing build of aprepro_lib to use reflex instead of flex: [Use reflex instead of flex in aprepro_lib](https://github.com/SandiaLabs/seacas/wiki/Using-reflex-instead-of-flex-in-aprepro_lib)
