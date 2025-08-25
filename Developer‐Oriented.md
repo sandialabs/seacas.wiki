@@ -7,6 +7,7 @@
        * Build and run SEACAS tests (gnu, clang, mpi compiler, HDF5 1.10.X and 1.14.X, netCDF 4.9.3, CGNS 4.4.0)
        * Build Using Ubuntu-installed libraries (don't build TPLs, use the ones Ubuntu provides)
        * Clang Format Commit Changes (run clang format on newly committed code and commit the changes)
+         * The clang format config file is at https://github.com/sandialabs/seacas/blob/master/packages/seacas/.clang-format
        * docker-seacas (build seacas and create a docker image)
        * docker-exodus (build exodus and create a docker image)
        * Intel OneAPI build (build using serial and parallel Intel compiler)
@@ -98,6 +99,7 @@
  * Coverity: `git checkout coverity; git merge master; git push; git checkout master`
    * Good static analyzer, although like all of them there are some false positives.
    * I typically ran about once every month or two.
+ * I sometimes run clang-tidy on the source code. 
  * Changing build of aprepro_lib to use reflex instead of flex: [Use reflex instead of flex in aprepro_lib](https://github.com/SandiaLabs/seacas/wiki/Using-reflex-instead-of-flex-in-aprepro_lib)
    * Not sure if this is beneficial or not or if it will even work.
 
