@@ -1,5 +1,23 @@
 ## Developer-Oriented Things (Release, Analyzers, ...)
 
+### Github CI Process
+   * When a commit is pushed or a PR started, mutiple workflows are run by github:
+     * The workflows exist in the repository in `.github/workflows`
+     * Main workflows are:
+       * Build and run SEACAS tests (gnu, clang, mpi compiler, HDF5 1.10.X and 1.14.X, netCDF 4.9.3, CGNS 4.4.0)
+       * Build Using Ubuntu-installed libraries (don't build TPLs, use the ones Ubuntu provides)
+       * Clang Format Commit Changes (run clang format on newly committed code and commit the changes)
+       * docker-seacas (build seacas and create a docker image)
+       * docker-exodus (build exodus and create a docker image)
+       * Intel OneAPI build (build using serial and parallel Intel compiler)
+       * Python Linting (run flake8 on python code)
+       * SEACAS MSYS2 Build (build using Microsoft MSYS2 compiler system)
+       * SEACAS no-hdf5-netcdf builds (build a netCDF library that does not provide HDF5 capability.  We have some customers using this configuration)
+       * SEACAS Spack build (make sure develop branch builds using spack rules)
+       * SEACAS Variant builds (lots of options -- debug, threadsafe, sanitizers, gtest-enables, subsets, CATALYST2, KOKKOS, deprecated code disabled, C++20, and others)
+       * Static Build 
+     * The workflows use cached builds of the TPLs to avoid building them each time.  Need to update the cache version when changing to a new TPL version or build option so that the new code will be built...
+   * There are also some "hardening" workflows (dependabot.yml) which check what is being used by the other workflows and updates to specific versions when new versions are released.  
 ### Release
    * Current versioning used by SEACAS is the date of the release.  For example, if releasing the code on August 25, 2025, the release version would be `v2025-08-25`
    * When the code is released, it is installed in:
