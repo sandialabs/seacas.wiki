@@ -92,6 +92,25 @@
      * Fill in the information requested and click `Publish release`
    * See https://git-scm.com/book/en/v2/Git-Basics-Tagging for more details.
 
+### TriBITS
+The Tribal Build, Integrate, and Test System (TriBITS) is a framework designed
+to handle large software development projects involving multiple independent
+development teams and multiple source repositories which is built on top of
+the open-source CMake set of tools.  TriBITS also defines a complete software
+development, testing, and deployment system supporting processes consistent
+with modern agile software development best practices.
+
+SEACAS uses TriBITS (primarily because Trilinos uses it and it is easier to not have to have two different CMakeLists.txt files or lots of ifdefs between the two systems.). The TriBITS is embedded into SEACAS at the top level in the `cmake` subdirectory.  The TriBITS version should be updated periodically when Roscoe makes significant changes...
+
+I have a checked out version of the TriBITS repository and update it and then:
+* cd to top-level directory of the seacas repository
+* `cmake/tribits/snapshot_tribits.py --skip-commit --orig-dir=/Users/gdsjaar/src/TriBITS/tribits/ --dest-dir=/Users/gdsjaar/src/seacas/cmake/tribits/`
+* look at the changes between the current SEACAS TriBITS and the new version.  SEACAS uses its own versions of some of the `FindTPLYYYY.cmake` commands, so there will probably be differences, but look at the differences and see if they should be included (not sure how to best describe that...). (I should work with Roscoe and see if he will accept our changes...)
+* commit desired changes to SEACAS repository.
+
+### Zoltan
+SEACAS repository contains a version of zoltan in its repository.  It may also need to be updated periodically; however, most development currently is in Zoltan2 and not much changes in Zoltan.
+
 ### Miscellaneous
  * Codespell: `codespell -I codespell-ignore.txt --skip="*.eps,*.pdf,*.png,*.cgns,*.g"`
    * Checks the spelling of comments and variables in the code base.  There will be lots of false positives, primarily with the Fortran variable names.  The `codespell-ignore.txt` file can be used to add frequent false positives to reduce the clutter.
