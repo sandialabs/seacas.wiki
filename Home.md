@@ -35,7 +35,7 @@ Perhaps native mapping down to HDF5 instead of to NetCDF (Not sure of this since
  * Read M files on N mpi ranks.  
    * Useful for postprocessors with M >> N typically.
    * Also useful for restarting a run that used FPP on a different number of ranks M != N
-   * Use HDF5's subfiling [Subfiling](https://github.com/SandiaLaba/seacas/wiki/Subfiling)
+   * Use HDF5's subfiling [Subfiling](https://github.com/sandialabs/seacas/wiki/Subfiling)
 
 
 ## [Developer-Oriented things](https://github.com/sandialabs/seacas/wiki/Developer%E2%80%90Oriented)
