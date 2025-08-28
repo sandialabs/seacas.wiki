@@ -92,6 +92,13 @@
      * Fill in the information requested and click `Publish release`
    * See https://git-scm.com/book/en/v2/Git-Basics-Tagging for more details.
 
+### SEACAS Documentation web site
+   * http://sandialabs.github.io/seacas/
+   * Some of this is built using doxygen running over the repository
+     * INSERT INSTRUCTIONS
+   * The exodus.py and exomerge.py API documentation is built using sphinx
+     * INSERT INSTRUCTIONS
+
 ### TriBITS
 The Tribal Build, Integrate, and Test System (TriBITS) is a framework designed
 to handle large software development projects involving multiple independent
