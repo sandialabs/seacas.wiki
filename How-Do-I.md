@@ -23,7 +23,11 @@ I think you have to make sure that `absolute` tolerances are used to get T1 – 
   * In Explore -- `precision {low|normal|high|#digits}`
   * This also controls the precision of field value output and other floating point data (coordinates, ...)
 ### Get higher precision with aprepro
-  * Run aprepro with the `--full_precision` and it will output as many digits as possible such that the printed number matches the internal in-memory value.
+  * Run aprepro with the `--full_precision` and it will output as many digits as possible such that the printed number matches the internal in-memory value [This is now the default behavior]
+### Locate a node or element at a specified location
+  * blot - `WHAT3 NODE|ELEMENT {x} {y} {z}`
+### What is the location of a node or element
+  * blot - `WHERE NODE|ELEMENT {global_id}`
 ### strip out all but the last solution from an exodus file?
   * ejoin – `steps LAST`
   * grepos … `delete step 1 to 29`
