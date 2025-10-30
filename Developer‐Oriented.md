@@ -98,6 +98,7 @@
    * http://sandialabs.github.io/seacas/
    * Some of this is built using doxygen running over the repository
      * cmake-config checks this:
+
 ```
 # Only run doxygen if me and on master branch...
 DOXYGEN=${DOXYGEN:-NO}
@@ -112,6 +113,7 @@ if [[ "$DOXYGEN" == "NO" && "$OS" == "Darwin" && "$MPI" == "NO" ]] ; then
 fi
 ```
      * The `aprepro_lib`, `zellij`, `exodus`, and `Ioss` CMakeLists.txt files have doxygen commands in them:
+
 ```
 if (${CMAKE_PROJECT_NAME} STREQUAL "Seacas")
    # add a target to generate API documentation with Doxygen
