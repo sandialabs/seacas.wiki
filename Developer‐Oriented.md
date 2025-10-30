@@ -99,7 +99,7 @@
    * Some of this is built using doxygen running over the repository
      * cmake-config checks this:
 
-```
+```sh
 # Only run doxygen if me and on master branch...
 DOXYGEN=${DOXYGEN:-NO}
 DOXYGEN=$(check_valid DOXYGEN) || exit
@@ -112,8 +112,8 @@ if [[ "$DOXYGEN" == "NO" && "$OS" == "Darwin" && "$MPI" == "NO" ]] ; then
     fi
 fi
 ```
-     * The `aprepro_lib`, `zellij`, `exodus`, and `Ioss` CMakeLists.txt files have doxygen commands in them:
-```
+   * The `aprepro_lib`, `zellij`, `exodus`, and `Ioss` CMakeLists.txt files have doxygen commands in them:
+```sh
 if (${CMAKE_PROJECT_NAME} STREQUAL "Seacas")
    # add a target to generate API documentation with Doxygen
    if(Seacas_ENABLE_DOXYGEN)
@@ -128,14 +128,14 @@ if (${CMAKE_PROJECT_NAME} STREQUAL "Seacas")
    endif()
 endif()
 ```
-     * These directories also contain a `Doxyfile` which points to the output directory:
+   * These directories also contain a `Doxyfile` which points to the output directory:
 
-```
+```sh
 OUTPUT_DIRECTORY       = ../../../../../seacas-docs
 ```
-     * I have `seacas-docs` repository checked out at the same level as `seacas` so doxygen will overwrite the files in that directory
-     * I then periodically commit the changed files and push the commit.  
-     * github then takes care of updating the documentation page at http://sandialabs.github.io/seacas/
+   * I have `seacas-docs` repository checked out at the same level as `seacas` so doxygen will overwrite the files in that directory
+   * I then periodically commit the changed files and push the commit.  
+   * github then takes care of updating the documentation page at http://sandialabs.github.io/seacas/
    * There are also pdf and markdown files in that repository.
    * The `exodus.py` and `exomerge.py` API documentation is built using sphinx
      * should be able to just run `make html` when `exodus.py` or `exomerge.py` change and it will update the documentation.
