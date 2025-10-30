@@ -113,7 +113,6 @@ if [[ "$DOXYGEN" == "NO" && "$OS" == "Darwin" && "$MPI" == "NO" ]] ; then
 fi
 ```
      * The `aprepro_lib`, `zellij`, `exodus`, and `Ioss` CMakeLists.txt files have doxygen commands in them:
-
 ```
 if (${CMAKE_PROJECT_NAME} STREQUAL "Seacas")
    # add a target to generate API documentation with Doxygen
@@ -130,6 +129,7 @@ if (${CMAKE_PROJECT_NAME} STREQUAL "Seacas")
 endif()
 ```
      * These directories also contain a `Doxyfile` which points to the output directory:
+
 ```
 OUTPUT_DIRECTORY       = ../../../../../seacas-docs
 ```
