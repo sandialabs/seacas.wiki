@@ -16,7 +16,9 @@
        * SEACAS no-hdf5-netcdf builds (build a netCDF library that does not provide HDF5 capability.  We have some customers using this configuration)
        * SEACAS Spack build (make sure develop branch builds using spack rules)
        * SEACAS Variant builds (lots of options -- debug, threadsafe, sanitizers, gtest-enables, subsets, CATALYST2, KOKKOS, deprecated code disabled, C++20, and others)
-       * Static Build 
+       * Static Build
+       * S3 enabled build (no testing)
+
      * The workflows use cached builds of the TPLs to avoid building them each time.  Need to update the cache version when changing to a new TPL version or build option so that the new code will be built...
      * There are also "non-workflow" builds that get triggered by a commit or PR:
        * [Codacy](https://app.codacy.com/gh/gsjaardema/seacas/dashboard) is a static analyzer.
