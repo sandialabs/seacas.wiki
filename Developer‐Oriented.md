@@ -97,9 +97,47 @@
 ### SEACAS Documentation web site
    * http://sandialabs.github.io/seacas/
    * Some of this is built using doxygen running over the repository
-     * INSERT INSTRUCTIONS
-   * The exodus.py and exomerge.py API documentation is built using sphinx
-     * INSERT INSTRUCTIONS
+     * cmake-config checks this:
+```
+# Only run doxygen if me and on master branch...
+DOXYGEN=${DOXYGEN:-NO}
+DOXYGEN=$(check_valid DOXYGEN) || exit
+
+if [[ "$DOXYGEN" == "NO" && "$OS" == "Darwin" && "$MPI" == "NO" ]] ; then
+    branch=$(git branch |grep \* |cut -c3-)
+    USER=$(id -nu)
+    if [ "$USER" == "gdsjaar" ] && [ "$branch" == "master" ]; then
+        DOXYGEN=YES
+    fi
+fi
+```
+     * The `aprepro_lib`, `zellij`, `exodus`, and `Ioss` CMakeLists.txt files have doxygen commands in them:
+```
+if (${CMAKE_PROJECT_NAME} STREQUAL "Seacas")
+   # add a target to generate API documentation with Doxygen
+   if(Seacas_ENABLE_DOXYGEN)
+     find_package(Doxygen)
+     if(DOXYGEN_FOUND)
+       add_custom_command(TARGET aprepro_lib POST_BUILD
+          COMMAND ${DOXYGEN_EXECUTABLE} ARGS ${CMAKE_CURRENT_SOURCE_DIR}/Doxyfile
+          WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+          COMMENT "Generating Aprepro API documentation with Doxygen" VERBATIM
+        )
+     endif(DOXYGEN_FOUND)
+   endif()
+endif()
+```
+     * These directories also contain a `Doxyfile` which points to the output directory:
+```
+OUTPUT_DIRECTORY       = ../../../../../seacas-docs
+```
+     * I have `seacas-docs` repository checked out at the same level as `seacas` so doxygen will overwrite the files in that directory
+     * I then periodically commit the changed files and push the commit.  
+     * github then takes care of updating the documentation page at http://sandialabs.github.io/seacas/
+   * There are also pdf and markdown files in that repository.
+   * The `exodus.py` and `exomerge.py` API documentation is built using sphinx
+     * should be able to just run `make html` when `exodus.py` or `exomerge.py` change and it will update the documentation.
+   * It is possible to do this as a github action.  I think Trilinos did this recently, so could look at what they did and adapt for seacas; or continue the "manual" way.
 
 ### TriBITS
 The Tribal Build, Integrate, and Test System (TriBITS) is a framework designed
